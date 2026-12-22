@@ -20,8 +20,8 @@ concurrency:
 
 jobs:
   package:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     env:
       TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
     steps:
@@ -29,10 +29,59 @@ jobs:
         shell: bash
         run: |
           [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)*([+-][A-Za-z0-9.-]+)?$ ]]
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: refs/tags/${{ env.TAG }}
           persist-credentials: false
+      - name: Check Android configuration
+        id: android
+        shell: bash
+        env:
+          STORE: ${{ secrets.NB_ANDROID_KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.NB_ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$STORE" && -z "$PASS" ]]; then
+            echo "::warning::No Android secrets configured. Packaging web files only."
+          elif [[ -z "$STORE" || -z "$PASS" ]]; then
+            echo "::error::Both NB_ANDROID_KEYSTORE_BASE64 and NB_ANDROID_KEYSTORE_PASSWORD are required."
+            exit 1
+          elif [[ -f android/build.py && "$TAG" =~ ^v[0-9]{1,3}\.[0-9]{1,2}(\.[0-9]{1,2})?$ ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Android requires a supported source tree and a numeric vMAJOR.MINOR[.PATCH] tag."
+          fi
+      - name: Build universal Android app
+        if: steps.android.outputs.enabled == 'true'
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          python3 android/build.py "$TAG"
+      - name: Sign and verify Network Builder
+        if: steps.android.outputs.enabled == 'true'
+        shell: bash
+        env:
+          STORE: ${{ secrets.NB_ANDROID_KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.NB_ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$(mktemp "$RUNNER_TEMP/nb-XXXXXX")"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$STORE" | base64 --decode > "$key"
+          unset STORE
+          build="$ANDROID_HOME/build-tools/35.0.0"
+          dest="release-assets/$TAG"
+          mkdir -p "$dest"
+          apk="$dest/Network-Builder-${TAG#v}.apk"
+          [[ ! -e "$apk" ]] || { echo "::error::Remove the manually staged APK of the same name."; exit 1; }
+          "$build/apksigner" sign --ks "$key" --ks-key-alias network-builder --ks-pass env:PASS --key-pass env:PASS --v4-signing-enabled false --out "$apk" build-android/unsigned.apk
+          unset PASS
+          "$build/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/cert.txt"
+          grep -Fxq 'Signer #1 certificate SHA-256 digest: 996c009d56e24febb4c39ae60fd315b5825d3699f74983e9a2a9f8201b8de366' "$RUNNER_TEMP/cert.txt"
+          "$build/aapt" dump badging "$apk" > "$RUNNER_TEMP/info.txt"
+          grep -F "package: name='com.jinxpil.networkbuilder'" "$RUNNER_TEMP/info.txt" | grep -F "versionName='${TAG#v}'"
       - name: Build files from the tagged revision
         run: python3 .github/scripts/package_release.py "$TAG"
       - name: Attach files or prepare a draft

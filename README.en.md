@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.10 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.11 ULTRA</h1>
 
 <p align="center">
   Network Builder turns links, files and subscriptions into configurations for FlClash and other clients. Review and edit the result in your browser.
@@ -30,6 +30,14 @@
 <p align="center">
   <a href="#start"><b>Quick start</b></a> · <a href="#profiles"><b>Profiles</b></a> · <a href="#formats"><b>Formats</b></a> · <a href="#clients"><b>Clients</b></a> · <a href="#faq"><b>FAQ</b></a> · <a href="#changes"><b>What’s new</b></a> · <a href="#tools"><b>Tools and reference</b></a>
 </p>
+
+### 📱 Android 8 or later
+
+**[Download for Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.11.apk`
+
+Version 17.11 installs alongside the 17.05 APK. Back up your data in the old app before switching. Data is not migrated automatically.
+
+If no APK is attached to the release, use the web version.
 
 <a name="start"></a>
 
@@ -270,13 +278,10 @@ Parsing runs in the browser. The page loads external dependencies and checks ver
 
 <a name="changes"></a>
 
-## ✨ What changed in v17.10
+## ✨ What changed in v17.11
 
-- Profile installation is available in six languages. A new version tag triggers release packaging.
-
-- Import processes up to four sources at once. If one fails, the others continue. Stop cancels active downloads.
-- Built-in templates no longer include third-party subscriptions. Review your sources before upgrading and add the subscriptions you want to keep.
-- All six interface languages have updated prompts and notifications. Persian now uses a right-to-left layout.
+- The APK includes offline YAML parsing and QR generation. Subscription downloads require internet access and HTTPS. Use the Android system picker to open and save files.
+- Desktop previews for INCY Tool are available through GitHub Actions. INCY Tool is a separate app.
 
 [All releases](https://github.com/JINXPIL/flclash-converter/releases)
 
@@ -284,10 +289,10 @@ Parsing runs in the browser. The page loads external dependencies and checks ver
 
 To run a page in your browser, download its HTML file under **Assets**. The ZIP contains all three pages, profiles, six READMEs and Throne guides.
 
-- `Network-Builder-17.10.html` · Network Builder
+- `Network-Builder-17.11.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.10.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.11.zip` · HTML + JSON + YAML + README
 
 JSON profiles, DEEPLINK files, Mihomo configurations and the Tauri source archive are also available separately. See `SHA256SUMS.txt` for checksums. Installers are included only when supplied for that version.
 

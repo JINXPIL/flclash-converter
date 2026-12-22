@@ -9,7 +9,7 @@
   <a href="./README.es.md"><b>🇪🇸 Español</b></a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.10 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.11 ULTRA</h1>
 
 <p align="center">
   Network Builder crea configuraciones para FlClash y otros clientes a partir de enlaces, archivos y suscripciones. Puedes revisar y editar el resultado en el navegador.
@@ -30,6 +30,14 @@
 <p align="center">
   <a href="#start"><b>Primeros pasos</b></a> · <a href="#profiles"><b>Perfiles</b></a> · <a href="#formats"><b>Formatos</b></a> · <a href="#clients"><b>Aplicaciones</b></a> · <a href="#faq"><b>Preguntas</b></a> · <a href="#changes"><b>Novedades</b></a> · <a href="#tools"><b>Herramientas y referencias</b></a>
 </p>
+
+### 📱 Android 8 o posterior
+
+**[Descargar para Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.11.apk`
+
+La versión 17.11 se instala por separado del APK 17.05. Guarda tus datos en la aplicación anterior antes de cambiar. No se transfieren automáticamente.
+
+Si la versión no incluye un APK, usa la versión web.
 
 <a name="start"></a>
 
@@ -270,13 +278,10 @@ El navegador procesa los datos. La página carga dependencias externas y consult
 
 <a name="changes"></a>
 
-## ✨ Novedades de v17.10
+## ✨ Novedades de v17.11
 
-- La página de instalación está disponible en seis idiomas. Una nueva etiqueta de versión inicia el empaquetado.
-
-- Se procesan hasta cuatro fuentes a la vez. Si una falla, las demás continúan. «Detener» cancela las descargas activas.
-- Las plantillas integradas ya no incluyen suscripciones de terceros. Revisa tus fuentes antes de actualizar y añade las suscripciones que quieras conservar.
-- Se han revisado los avisos y las indicaciones en los seis idiomas de la interfaz. El persa se muestra de derecha a izquierda.
+- El APK procesa YAML y genera códigos QR sin conexión. Para descargar suscripciones se necesita internet y HTTPS. Los archivos se abren y guardan con el selector de Android.
+- Las versiones de prueba de INCY Tool para escritorio se generan con GitHub Actions. Es una aplicación independiente.
 
 [Todas las versiones](https://github.com/JINXPIL/flclash-converter/releases)
 
@@ -284,10 +289,10 @@ El navegador procesa los datos. La página carga dependencias externas y consult
 
 Para abrir una página en el navegador, descarga su archivo HTML en **Assets**. El ZIP contiene las tres páginas, los perfiles, los seis README y las guías de Throne.
 
-- `Network-Builder-17.10.html` · Network Builder
+- `Network-Builder-17.11.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.10.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.11.zip` · HTML + JSON + YAML + README
 
 Los perfiles JSON, los archivos DEEPLINK, las configuraciones de Mihomo y el código fuente de Tauri también se ofrecen por separado. Consulta las sumas de verificación en `SHA256SUMS.txt`. Solo se incluyen instaladores preparados para esa versión.
 

@@ -1,0 +1,50 @@
+name: Android smoke test
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['android/**', 'index.html', 'install.html', '.github/workflows/android-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build using an ephemeral test key
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          version=$(python3 -c 'import re,pathlib;print(re.search(r"const APP_VERSION = \"([0-9.]+)\"",pathlib.Path("index.html").read_text())[1])')
+          python3 android/build.py "v$version"
+          keytool -genkeypair -alias preview -keyalg RSA -keysize 2048 -validity 2 -dname CN=Test -keystore "$RUNNER_TEMP/test.p12" -storepass android -keypass android
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/test.p12" --ks-pass pass:android --out "$RUNNER_TEMP/test.apk" build-android/unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$RUNNER_TEMP/test.apk"
+      - name: Enable hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch on Android 14
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-boot-timeout: 180
+          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash android/smoke.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Android-14-preview
+          path: |
+            ${{ runner.temp }}/preview.png
+            ${{ runner.temp }}/screen.xml
+          retention-days: 7
+          if-no-files-found: warn
