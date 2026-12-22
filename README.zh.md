@@ -1,3 +1,5 @@
+<a name="top"></a>
+
 <p align="center">
   <a href="./README.en.md">🇺🇸 English</a> •
   <a href="./README.md">🇷🇺 Русский</a> •
@@ -7,49 +9,120 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-# Network Builder v17.09 ULTRA
-
-Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客户端的配置。你可以直接在浏览器中检查和编辑结果。
-
-**[在浏览器中打开](https://jinxpil.github.io/flclash-converter/)** · **[下载发布版本](https://github.com/JINXPIL/flclash-converter/releases/latest)**
-
-## 快速上手
-
-1. 将文件拖入输入框，或粘贴链接，每行一个。如果输入的是仓库根目录链接，请填写分支和文件路径。
-2. 如需单独的节点，请选择“下载并提取节点”。如需在 YAML 中保留订阅地址，请选择“将订阅添加到配置”并使用内置的 FlClash 模板。
-3. 点击输入框下方的按钮，查看导入报告，选择导出格式并在下载前检查结果。
-
-## v17.09 更新内容
-
-- 可同时处理最多四个来源。某个来源失败时，其余来源不受影响。点击“停止”可取消正在进行的下载。
-- 内置模板不再预设第三方订阅。升级前请检查来源，并手动添加需要保留的订阅。
-- 更新了全部六种界面语言的提示和通知。波斯语界面采用从右到左的布局。
-
-## 支持的输入格式
-
-- **文件链接** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
-- **其他来源** · GitHub Gist, Pastebin, Rentry, Dropbox
-- **节点链接** · VLESS, VMess, Trojan, Hysteria2 (hy2), Shadowsocks, ShadowsocksR
-- **文件和文本** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
-
-每个远程文件最大为 12 MB，下载超时时间为 15 秒。如果浏览器因 CORS 限制而阻止请求，请手动下载文件并在应用中打开。
-
-> [!IMPORTANT]
-> 数据在浏览器中解析。页面会加载外部依赖并通过 GitHub 检查版本。下载和节点测试会连接相应的服务器。识别国家或地区时，节点地址会发送至 GeoJS。请勿公开私人链接、二维码和日志。
-
----
+<h1 align="center">⚡ Network Builder v17.09 ULTRA</h1>
 
 <p align="center">
-  🛠️ <b>作者项目生态系统：</b><br>
-  🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>1分钟在纯净VPS上一键自动化部署 3x-ui + VLESS Reality + BBR + 防泄漏</i><br>
-  🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>智能代理网络配置分析器与校验工具</i>
+  Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客户端的配置。你可以直接在浏览器中检查和编辑结果。
 </p>
 
----
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/%E5%9C%A8%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E6%89%93%E5%BC%80-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="在浏览器中打开"></a>
+  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E7%89%88%E6%9C%AC-263244?style=for-the-badge&logo=github&logoColor=white" alt="下载版本"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE-08795C?style=for-the-badge&logo=github&logoColor=white" alt="安装配置"></a>
+</p>
 
-### ⚡ 新特性：一键安装配置 (INCY / Happ)
+<p align="center">
+  <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%E7%89%88%E6%9C%AC" alt="版本"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0" alt="下载次数"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%E6%98%9F%E6%A0%87" alt="星标"></a><br>
+  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">所有版本</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">报告问题</a>
+</p>
 
-一个页面同时支持 **INCY** 与 **Happ**，取代原先的 `incy.html` 和 `happ.html`：选择应用，轻点一下即可添加分流配置。*（页面界面为俄语。）*
+<p align="center">
+  <a href="#start"><b>快速上手</b></a> · <a href="#profiles"><b>配置</b></a> · <a href="#formats"><b>格式</b></a> · <a href="#clients"><b>客户端</b></a> · <a href="#faq"><b>常见问题</b></a> · <a href="#changes"><b>更新内容</b></a> · <a href="#tools"><b>工具与参考资料</b></a>
+</p>
+
+<a name="start"></a>
+
+## 🚀 快速上手
+
+将文件拖入输入框，或粘贴链接，每行一个。如果输入的是仓库根目录链接，请填写分支和文件路径。
+
+| 你想做什么？ | 链接处理方式 | 结果 |
+| --- | --- | --- |
+| 筛选并编辑节点 | **下载并提取节点**<br>► 识别并添加节点 | 获得可测试、排序和导出的节点列表 |
+| 保留订阅以便更新 | **将订阅添加到配置**<br>► 添加订阅 | 将来源网址写入 YAML。请使用内置的 FlClash 模板。 |
+
+点击输入框下方的按钮，查看导入报告，选择导出格式并在下载前检查结果。
+
+<details>
+<summary><b>分支和文件路径</b></summary>
+
+如果粘贴的是仓库根目录链接，请分别填写分支和文件路径。以下示例使用 main 分支中 configs 文件夹内的文件。
+
+- 分支 → `main`
+- 相对仓库根目录的文件路径 → `configs/list.txt`
+
+如果有文件直链，请直接粘贴完整链接。
+
+</details>
+
+<details>
+<summary><b>界面截图</b></summary>
+
+<p align="center">
+  <a href="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png">
+      <img alt="JSON to YAML" src="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" width="48%">
+    </picture>
+  </a>
+
+  <a href="./media/firefox_DHEZPiG4oz.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/firefox_DHEZPiG4oz.png">
+      <img alt="Converter" src="./media/firefox_DHEZPiG4oz.png" width="48%">
+    </picture>
+  </a>
+</p>
+
+</details>
+
+<a name="profiles"></a>
+
+## 📲 配置与指南
+
+| 平台 | 操作 |
+| --- | --- |
+| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+| Throne | [Throne · 配置与指南](./Throne/Throne.zh.md) |
+| Mihomo / Clash Meta | [ULTIMATE.yml](./MIHOMO/ULTIMATE.yml) · [routing.yaml](./MIHOMO/routing.yaml) |
+| 配置编辑器 | [编辑 INCY 或 Happ 配置](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) |
+
+**手机** — 请选择应用。如果应用未打开，请点击安装页面上的按钮。
+
+在 Windows 上，请复制配置并粘贴到所选应用中。
+
+<details>
+<summary><b>复制配置或文件链接</b></summary>
+
+**INCY**
+
+```text
+https://jinxpil.github.io/flclash-converter/install.html?app=incy
+```
+
+**Happ**
+
+```text
+https://jinxpil.github.io/flclash-converter/install.html?app=happ
+```
+
+**Mihomo · ULTIMATE.yml**
+
+```text
+https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/ULTIMATE.yml
+```
+
+**Mihomo · routing.yaml**
+
+```text
+https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.yaml
+```
+
+</details>
+
+<details>
+<summary><b>安装详情</b></summary>
 
 <p align="center">
   <img src="media/install-page.png" alt="配置安装页面" width="280">
@@ -64,16 +137,10 @@ Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客�
 * 💻 **Windows 电脑通过剪贴板导入：** 完整的配置链接超出了 Windows 向应用传递的长度上限，因此按钮会复制配置，页面会提示在应用中粘贴的位置。手机端依然一键完成。也可通过「复制」按钮和文本框获取完整链接手动导入。
 * 🔒 **零依赖：** 单个 HTML 文件，无外部库（自带二维码生成器），并启用严格的 CSP —— 页面只下载配置，不会向任何地方发送数据。
 
-| 应用 | 安装链接 |
-| :--- | :--- |
-| 📱 **INCY** | [jinxpil.github.io/flclash-converter/install.html?app=incy](https://jinxpil.github.io/flclash-converter/install.html?app=incy) |
-| 📱 **Happ** | [jinxpil.github.io/flclash-converter/install.html?app=happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+</details>
 
-👉 **[打开安装页面](https://jinxpil.github.io/flclash-converter/install.html)**
-
----
-
-### 🔮 INCY Config Tool (终极 PWA 环境)
+<details>
+<summary><b>🔮 INCY Config Tool (终极 PWA 环境)</b></summary>
 
 除了全局配置转换器，本项目还提供**专为移动设备设计的独立离线开发环境 (IDE)**，用于随时随地精准修改 `incy://` 和 `happ://` 路由配置文件。
 
@@ -84,29 +151,10 @@ Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客�
 
 👉 **[立即打开 INCY Config Tool](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)**
 
----
+</details>
 
-### 📸 界面预览 (ULTRA Design)
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png">
-      <img alt="JSON to YAML" src="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" width="48%">
-    </picture>
-  </a>
-  
-  <a href="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png">
-      <img alt="Converter" src="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png" width="48%">
-    </picture>
-  </a>
-</p>
-
----
-
-### 🎯 官方精选预设
+<details>
+<summary><b>🎯 官方精选预设</b></summary>
 
 <table width="100%">
 <thead><tr><th align="left">平台</th><th align="left">配置类型</th><th align="left">导入链接</th></tr></thead>
@@ -115,8 +163,8 @@ Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客�
   <td>👑 <b>Throne</b><br><i>(桌面客户端)</i></td>
   <td>智能分流（本地服务与银行直连，受限资源走代理），内置去广告规则。</td>
   <td>
-    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/Throne/Throne_INSTALL.DEEPLINK">⚡ 复制 Deeplink</a><br>
-    <a href="https://github.com/JINXPIL/flclash-converter/blob/main/Throne/Throne.md">📄 查看说明文档</a>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/Throne/Throne_INSTALL.DEEPLINK">Throne · Deep Link</a><br>
+    <a href="./Throne/Throne.zh.md">📄 查看说明文档</a>
   </td>
 </tr>
 <tr>
@@ -151,68 +199,86 @@ Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客�
 </tbody>
 </table>
 
----
+</details>
 
-### 🖥️ 服务器基础设施：xui-bootstrap
+[↑ 返回顶部](#top)
 
-需要为我们的配置和客户端自建专属服务器？一键自动化部署节点：
+<a name="formats"></a>
 
-* 🚀 **[xui-bootstrap](https://github.com/JINXPIL/xui-bootstrap)** — 适用于纯净 VPS（Ubuntu 22.04 / 24.04、Debian 11 / 12）的 **3x-ui** 面板 60 秒一键自动化部署脚本。
-  * **Reality 与 Self-steal 伪装：** 自动检测目标伪装域名的 TLS 1.3 + H2 支持并匹配 ASN。
-  * **高速网络优化：** 深度优化 `sysctl`，启用 **BBR + fq** 拥塞控制算法及 MTU 探测。
-  * **安全防护：** 隔离 Web 面板端口（默认仅允许 SSH 隧道访问），集成 UFW 防火墙与 Fail2ban 防暴力破解。
-  * **防泄漏路由：** 在 Xray 核心层面阻断俄罗斯域名及网段（`geoip:ru`），杜绝回源泄漏风险。
+## 📂 支持的输入格式
 
----
+- **文件链接** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
+- **其他来源** · GitHub Gist, Pastebin, Rentry, Dropbox
+- **文件和文本** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
 
-### 🤝 社区开源分流规则集推荐
+| 协议 | 链接前缀 |
+| --- | --- |
+| VLESS / VMess | `vless://` · `vmess://` |
+| Trojan | `trojan://` |
+| Hysteria2 | `hysteria2://` · `hy2://` |
+| Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
 
-* [Roscomvpn-routing](https://github.com/hydraponique/roscomvpn-routing) — 由 *hydraponique* 维护的高质量分流规则仓库，持续适配 **INCY, HAPP** 及 **Clash Meta**。
+<a name="faq"></a>
 
----
+## 💡 常见问题
 
-### 🚦 分流策略逻辑
+<details>
+<summary><b>为什么链接无法加载？</b></summary>
 
-<table width="100%">
-<tbody>
-<tr>
-  <td>🔴 <b>BLOCK (阻断)</b></td>
-  <td>广告联盟、数据分析追踪、遥测服务（节约服务器流量与设备功耗）。</td>
-</tr>
-<tr>
-  <td>🟢 <b>DIRECT (直连)</b></td>
-  <td>本地运营商、本土政务系统、本地银行应用（极低延迟，避免风控）。</td>
-</tr>
-<tr>
-  <td>🔵 <b>PROXY (代理)</b></td>
-  <td>YouTube, Instagram, ChatGPT, 国际 CDN 及所有境外受限流量。</td>
-</tr>
-</tbody>
-</table>
+每个远程文件最大为 12 MB，下载超时时间为 15 秒。如果浏览器因 CORS 限制而阻止请求，请手动下载文件并在应用中打开。
 
----
+</details>
 
-### 🛡️ DNS 架构
+<details>
+<summary><b>为什么导入的节点比文件中的少？</b></summary>
 
-<table width="100%">
-<thead><tr><th align="center">流向</th><th align="left">上游 DNS</th><th align="left">设计目的</th></tr></thead>
-<tbody>
-<tr>
-  <td align="center">🏠 <b>DIRECT (本地)</b></td>
-  <td><a href="https://dns.yandex.ru/">Yandex DNS</a> <code>77.88.8.8</code></td>
-  <td>本地资源毫秒级解析，极低延迟，无需开启 VPN 即可生效。</td>
-</tr>
-<tr>
-  <td align="center">🌍 <b>PROXY (国际)</b></td>
-  <td><a href="https://developers.cloudflare.com/1.1.1.1/">Cloudflare</a> / <a href="https://developers.google.com/speed/public-dns/">Google</a></td>
-  <td>远端安全解析代理流量，彻底防范本地运营商 DNS 污染与劫持。</td>
-</tr>
-</tbody>
-</table>
+协议、服务器和端口都相同的节点会被视为重复项。预览仅显示前 300 张卡片，列表本身不会因此被截断。
 
----
-> [!NOTE]
-> **NekoBox** 与 **NekoRay** 已停止积极维护。推荐迁移至基于现代 **sing-box** 及 **Xray** 内核的最新客户端（例如 **Throne**）。
+</details>
+
+<details>
+<summary><b>节点测试没有响应怎么办？</b></summary>
+
+部分服务器不会响应浏览器请求。删除前请在客户端中测试该节点。
+
+</details>
+
+<details>
+<summary><b>FlClash 应该选哪个文件？</b></summary>
+
+手机或电脑请选择启用 TUN 的 YAML，路由器请选择禁用 TUN 的 YAML。导入前请检查文件内容。
+
+</details>
+
+<details>
+<summary><b>内置订阅去哪了？</b></summary>
+
+从 17.09 版起，请手动添加需要的来源。升级前请保存订阅地址。
+
+</details>
+
+<details>
+<summary><b>数据与网络请求</b></summary>
+
+数据在浏览器中解析。页面会加载外部依赖并通过 GitHub 检查版本。下载和节点测试会连接相应的服务器。识别国家或地区时，节点地址会发送至 GeoJS。请勿公开私人链接、二维码和日志。
+
+</details>
+
+[↑ 返回顶部](#top)
+
+<a name="changes"></a>
+
+## ✨ v17.09 更新内容
+
+- 可同时处理最多四个来源。某个来源失败时，其余来源不受影响。点击“停止”可取消正在进行的下载。
+- 内置模板不再预设第三方订阅。升级前请检查来源，并手动添加需要保留的订阅。
+- 更新了全部六种界面语言的提示和通知。波斯语界面采用从右到左的布局。
+
+[所有版本](https://github.com/JINXPIL/flclash-converter/releases)
+
+<a name="clients"></a>
+
+## 📱 客户端
 
 <details>
 <summary><b>💻 桌面端 (Win/Mac/Linux)</b></summary>
@@ -256,9 +322,83 @@ Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客�
 * [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 </details>
 
----
+[↑ 返回顶部](#top)
 
-### 🛡️ 深度包检测 (DPI) 绕过工具
+<a name="tools"></a>
+
+## 🧰 工具与参考资料
+
+<p align="center">
+  🛠️ <b>作者项目生态系统：</b><br>
+  🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>1分钟在纯净VPS上一键自动化部署 3x-ui + VLESS Reality + BBR + 防泄漏</i><br>
+  🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>智能代理网络配置分析器与校验工具</i>
+</p>
+
+<details>
+<summary><b>🚦 分流策略逻辑</b></summary>
+
+<table width="100%">
+<tbody>
+<tr>
+  <td>🔴 <b>BLOCK (阻断)</b></td>
+  <td>广告联盟、数据分析追踪、遥测服务（节约服务器流量与设备功耗）。</td>
+</tr>
+<tr>
+  <td>🟢 <b>DIRECT (直连)</b></td>
+  <td>本地运营商、本土政务系统、本地银行应用（极低延迟，避免风控）。</td>
+</tr>
+<tr>
+  <td>🔵 <b>PROXY (代理)</b></td>
+  <td>YouTube, Instagram, ChatGPT, 国际 CDN 及所有境外受限流量。</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
+<details>
+<summary><b>🛡️ DNS 架构</b></summary>
+
+<table width="100%">
+<thead><tr><th align="center">流向</th><th align="left">上游 DNS</th><th align="left">设计目的</th></tr></thead>
+<tbody>
+<tr>
+  <td align="center">🏠 <b>DIRECT (本地)</b></td>
+  <td><a href="https://dns.yandex.ru/">Yandex DNS</a> <code>77.88.8.8</code></td>
+  <td>本地资源毫秒级解析，极低延迟，无需开启 VPN 即可生效。</td>
+</tr>
+<tr>
+  <td align="center">🌍 <b>PROXY (国际)</b></td>
+  <td><a href="https://developers.cloudflare.com/1.1.1.1/">Cloudflare</a> / <a href="https://developers.google.com/speed/public-dns/">Google</a></td>
+  <td>远端安全解析代理流量，彻底防范本地运营商 DNS 污染与劫持。</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
+<details>
+<summary><b>🤝 社区开源分流规则集推荐</b></summary>
+
+* [Roscomvpn-routing](https://github.com/hydraponique/roscomvpn-routing) — 由 *hydraponique* 维护的高质量分流规则仓库，持续适配 **INCY, HAPP** 及 **Clash Meta**。
+
+</details>
+
+<details>
+<summary><b>🖥️ 服务器基础设施：xui-bootstrap</b></summary>
+
+需要为我们的配置和客户端自建专属服务器？一键自动化部署节点：
+
+* 🚀 **[xui-bootstrap](https://github.com/JINXPIL/xui-bootstrap)** — 适用于纯净 VPS（Ubuntu 22.04 / 24.04、Debian 11 / 12）的 **3x-ui** 面板 60 秒一键自动化部署脚本。
+  * **Reality 与 Self-steal 伪装：** 自动检测目标伪装域名的 TLS 1.3 + H2 支持并匹配 ASN。
+  * **高速网络优化：** 深度优化 `sysctl`，启用 **BBR + fq** 拥塞控制算法及 MTU 探测。
+  * **安全防护：** 隔离 Web 面板端口（默认仅允许 SSH 隧道访问），集成 UFW 防火墙与 Fail2ban 防暴力破解。
+  * **防泄漏路由：** 在 Xray 核心层面阻断俄罗斯域名及网段（`geoip:ru`），杜绝回源泄漏风险。
+
+</details>
+
+<details>
+<summary><b>🛡️ 深度包检测 (DPI) 绕过工具</b></summary>
 
 * [Zapret](https://github.com/bol-van/zapret) — 系统级强大的 DPI 深度对抗工具。
 * [Zapret2](https://github.com/bol-van/zapret2) — 由 `bol-van` 研发的全新实验分支。
@@ -266,19 +406,26 @@ Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客�
 * [ByeByeDPI](https://github.com/romanvht/ByeByeDPI) — Windows 端经典本地工具。
 * [tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) — 基于 WebSocket 的 Telegram 专用代理穿透工具。
 
----
+</details>
 
-### 🌐 极严白名单穿透工具 (TURN 与 WebRTC 隧道)
+<details>
+<summary><b>🌐 极严白名单穿透工具 (TURN 与 WebRTC 隧道)</b></summary>
 
 * [csqtt](https://github.com/amurcanov/csqtt) — 将任意网络流量伪装成正常音视频会议媒体流（TURN/RTP）的高性能隧道工具。
 * [olcrtc](https://github.com/openlibrecommunity/olcrtc) — 基于 TCP-over-WebRTC 的加密隧道，模拟加入大型会议服务。
 * [vk-turn-proxy](https://github.com/cacggghp/vk-turn-proxy) — 通过受信任白名单视频会议的 TURN 中继节点转发 WireGuard / Hysteria 流量。
 * [proxy-turn-vk-android](https://github.com/amurcanov/proxy-turn-vk-android) — 原生 Android 客户端 (WDTT)，通过白名单媒体中继中转 WireGuard。
 
----
+</details>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square" alt="CSS3"> <img src="https://img.shields.io/badge/JavaScript-544500?style=flat-square" alt="JavaScript"> <img src="https://img.shields.io/badge/JSON-263244?style=flat-square" alt="JSON"> <img src="https://img.shields.io/badge/YAML-CB171E?style=flat-square" alt="YAML">
+</p>
 
 ### ⭐ 赞助与支持
 
 **如果 Network Builder ULTRA、INCY Tool 或分流规则对您有所帮助，请在 GitHub 为本项目点亮一颗星！** :star2:
 
 [![Star History Chart](https://api.star-history.com/svg?repos=JINXPIL/flclash-converter&type=Date)](https://star-history.com/#JINXPIL/flclash-converter&Date)
+
+[↑ 返回顶部](#top)
