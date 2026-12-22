@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.10 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.11 ULTRA</h1>
 
 <p align="center">
   Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用戶端的設定檔。你可以直接在瀏覽器中檢查及編輯結果。
@@ -30,6 +30,14 @@
 <p align="center">
   <a href="#start"><b>快速入門</b></a> · <a href="#profiles"><b>設定檔</b></a> · <a href="#formats"><b>格式</b></a> · <a href="#clients"><b>用戶端</b></a> · <a href="#faq"><b>常見問題</b></a> · <a href="#changes"><b>更新內容</b></a> · <a href="#tools"><b>工具與參考資料</b></a>
 </p>
+
+### 📱 Android 8 以上版本
+
+**[下載 Android 版](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.11.apk`
+
+17.11 版會與 17.05 版並存。切換前請在舊應用程式中備份資料。資料不會自動移轉。
+
+若發行版本未附 APK，請使用網頁版。
 
 <a name="start"></a>
 
@@ -270,13 +278,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 <a name="changes"></a>
 
-## ✨ v17.10 更新內容
+## ✨ v17.11 更新內容
 
-- 安裝頁面現已支援六種語言。建立新版本標籤後會自動封裝發行檔案。
-
-- 可同時處理最多四個來源。單一來源失敗時，其他來源仍會繼續處理。按下「停止」即可取消進行中的下載。
-- 內建範本不再預設第三方訂閱。升級前請檢查來源，並手動加入要保留的訂閱。
-- 已更新六種介面語言的提示和通知。波斯語介面採用由右至左的版面配置。
+- APK 內建離線 YAML 解析和 QR Code 產生功能。下載訂閱需要連網並使用 HTTPS。請使用 Android 系統檔案選擇器開啟和儲存檔案。
+- 可以透過 GitHub Actions 建立 INCY Tool 桌面預覽版。這是獨立的應用程式。
 
 [所有版本](https://github.com/JINXPIL/flclash-converter/releases)
 
@@ -284,10 +289,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 在 **Assets** 下載所需的 HTML 檔案，再用瀏覽器開啟。ZIP 包含三個頁面、設定檔、六種語言的 README 和 Throne 指南。
 
-- `Network-Builder-17.10.html` · Network Builder
+- `Network-Builder-17.11.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.10.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.11.zip` · HTML + JSON + YAML + README
 
 也可單獨下載 JSON 設定檔、DEEPLINK 檔案、Mihomo 設定檔及 Tauri 原始碼壓縮檔。校驗值請見 `SHA256SUMS.txt`。只有本版本提供的安裝程式才會附上。
 

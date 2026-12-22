@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.10 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.11 ULTRA</h1>
 
 <p align="center">
   Network Builder собирает конфигурации для FlClash и других клиентов из ссылок, файлов и подписок. Результат можно редактировать прямо в браузере.
@@ -30,6 +30,14 @@
 <p align="center">
   <a href="#start"><b>Быстрый старт</b></a> · <a href="#profiles"><b>Профили</b></a> · <a href="#formats"><b>Форматы</b></a> · <a href="#clients"><b>Клиенты</b></a> · <a href="#faq"><b>Вопросы</b></a> · <a href="#changes"><b>Что нового</b></a> · <a href="#tools"><b>Инструменты и справка</b></a>
 </p>
+
+### 📱 Android 8 и новее
+
+**[Скачать для Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.11.apk`
+
+Версия 17.11 устанавливается отдельно от APK 17.05. Сохраните данные в старом приложении перед переходом. Новое приложение не переносит их автоматически.
+
+Если APK отсутствует в релизе, откройте веб-версию.
 
 <a name="start"></a>
 
@@ -270,13 +278,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 <a name="changes"></a>
 
-## ✨ Что изменилось в v17.10
+## ✨ Что изменилось в v17.11
 
-- Установка профиля доступна на шести языках. Новый тег запускает сборку файлов релиза.
-
-- Импорт обрабатывает до четырёх источников одновременно. Ошибка одного источника не прерывает остальные. Кнопка «Остановить» отменяет активные загрузки.
-- Во встроенном шаблоне больше нет предустановленных подписок. Проверьте список источников перед обновлением. Нужные подписки добавьте вручную.
-- Все шесть языков интерфейса получили новые переводы уведомлений и подсказок. Для персидского включено направление справа налево.
+- В APK встроены обработка YAML и создание QR-кодов. Для загрузки подписок нужен интернет и HTTPS. Файлы открываются и сохраняются через системное меню Android.
+- Сборки INCY Tool для компьютера доступны для проверки через GitHub Actions. Это отдельное приложение.
 
 [Все релизы](https://github.com/JINXPIL/flclash-converter/releases)
 
@@ -284,10 +289,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 Для запуска в браузере скачайте нужный HTML в разделе **Assets**. В ZIP находятся все три страницы, профили, шесть README и инструкции Throne.
 
-- `Network-Builder-17.10.html` · Network Builder
+- `Network-Builder-17.11.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.10.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.11.zip` · HTML + JSON + YAML + README
 
 Профили JSON, ссылки DEEPLINK, конфигурации Mihomo и архив исходников Tauri доступны отдельно. Контрольные суммы приведены в `SHA256SUMS.txt`. Установщики доступны, только если они подготовлены для этой версии.
 

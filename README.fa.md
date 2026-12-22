@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.10 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.11 ULTRA</h1>
 
 <p align="center">
   با Network Builder می‌توانید از پیوندها، فایل‌ها و اشتراک‌ها برای FlClash و سایر برنامه‌ها پیکربندی بسازید و نتیجه را در مرورگر بررسی و ویرایش کنید.
@@ -30,6 +30,14 @@
 <p align="center">
   <a href="#start"><b>شروع سریع</b></a> · <a href="#profiles"><b>نمایه‌ها</b></a> · <a href="#formats"><b>قالب‌ها</b></a> · <a href="#clients"><b>برنامه‌ها</b></a> · <a href="#faq"><b>پرسش‌ها</b></a> · <a href="#changes"><b>تغییرات</b></a> · <a href="#tools"><b>ابزارها و منابع</b></a>
 </p>
+
+### 📱 اندروید ۸ و بالاتر
+
+**[دانلود برای اندروید](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.11.apk`
+
+نسخهٔ 17.11 جدا از نسخهٔ 17.05 نصب می‌شود. پیش از تغییر نسخه، از داده‌ها در برنامهٔ قبلی نسخهٔ پشتیبان بگیرید. انتقال خودکار نیست.
+
+اگر APK در انتشار موجود نیست، از نسخهٔ وب استفاده کنید.
 
 <a name="start"></a>
 
@@ -270,13 +278,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 <a name="changes"></a>
 
-## ✨ تغییرات نسخهٔ v17.10
+## ✨ تغییرات نسخهٔ v17.11
 
-- صفحهٔ نصب اکنون به شش زبان در دسترس است. با ایجاد برچسب نسخهٔ جدید، بسته‌بندی فایل‌ها آغاز می‌شود.
-
-- حداکثر چهار منبع هم‌زمان پردازش می‌شوند. اگر یکی از منابع خطا بدهد، پردازش بقیه ادامه می‌یابد. با «توقف» دانلودهای جاری لغو می‌شوند.
-- الگوهای داخلی دیگر اشتراک از پیش تعیین‌شده ندارند. پیش از به‌روزرسانی منابع خود را بررسی کنید و اشتراک‌های موردنیاز را دستی اضافه کنید.
-- پیام‌ها و راهنمای هر شش زبان رابط کاربری به‌روز شده‌اند. چینش رابط فارسی اکنون راست‌به‌چپ است.
+- پردازش YAML و ساخت کد QR در برنامه آفلاین انجام می‌شوند. دانلود اشتراک به اینترنت و HTTPS نیاز دارد. برای باز کردن و ذخیرهٔ فایل از انتخابگر سیستم اندروید استفاده کنید.
+- نسخه‌های آزمایشی دسکتاپ INCY Tool از طریق GitHub Actions ساخته می‌شوند. این برنامه مستقل است.
 
 [همهٔ نسخه‌ها](https://github.com/JINXPIL/flclash-converter/releases)
 
@@ -284,10 +289,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 برای باز کردن صفحه در مرورگر، فایل HTML آن را از بخش **Assets** دریافت کنید. فایل ZIP شامل هر سه صفحه، نمایه‌ها، شش فایل README و راهنماهای Throne است.
 
-- `Network-Builder-17.10.html` · Network Builder
+- `Network-Builder-17.11.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.10.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.11.zip` · HTML + JSON + YAML + README
 
 نمایه‌های JSON، فایل‌های DEEPLINK، پیکربندی‌های Mihomo و بایگانی کد منبع Tauri جداگانه هم در دسترس‌اند. مقادیر صحت‌سنجی در `SHA256SUMS.txt` آمده‌اند. فقط نصب‌کننده‌های آماده‌شده برای همان نسخه پیوست می‌شوند.
 

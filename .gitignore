@@ -1,0 +1,12 @@
+/build-android/
+/release-files/
+/incy-tool/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.dpapi
+*.key
+.env
+.env.*
+__pycache__/

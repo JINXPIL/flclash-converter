@@ -1,0 +1,138 @@
+package com.jinxpil.networkbuilder;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.Base64;
+import android.view.WindowInsets;
+import android.webkit.*;
+import android.widget.Toast;
+import java.io.*;
+import java.util.*;
+
+public final class MainActivity extends Activity {
+    private static final String ORIGIN = "https://appassets.androidplatform.net";
+    private static final String PAGE = ORIGIN + "/index.html";
+    private static final int PICK = 31, SAVE = 32;
+    private static final int MAX = 32 * 1024 * 1024;
+    private WebView web;
+    private WebMessagePort port;
+    private ValueCallback<Uri[]> picker;
+    private String filename;
+    private ByteArrayOutputStream incoming;
+    private byte[] pending;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        web = new WebView(this);
+        setContentView(web);
+        web.setOnApplyWindowInsetsListener((v, insets) -> {
+            v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            return insets;
+        });
+        WebSettings settings = web.getSettings();
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setDomStorageEnabled(true);
+        settings.setJavaScriptEnabled(true);
+        web.setWebViewClient(new WebViewClient() {
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
+                Uri u = req.getUrl();
+                if ("appassets.androidplatform.net".equals(u.getHost())) {
+                    String p = u.getPath();
+                    if ("/index.html".equals(p) || "/yaml.js".equals(p) || "/native.js".equals(p) || "/qr.js".equals(p)) {
+                        try {
+                            String mime = p.endsWith(".js") ? "application/javascript" : "text/html";
+                            return new WebResourceResponse(mime, "UTF-8", getAssets().open(p.substring(1)));
+                        } catch(IOException ignored) {}
+                    }
+                    return new WebResourceResponse("text/plain","UTF-8",null);
+                }
+                return null;
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                Uri u = req.getUrl();
+                if (PAGE.equals(u.toString())) return false;
+                if (req.isForMainFrame() && req.hasGesture() && "https".equals(u.getScheme())) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW,u)); } catch (RuntimeException ignored) {}
+                }
+                return true;
+            }
+            @Override public void onPageFinished(WebView view,String url) {
+                if (!PAGE.equals(url) || !PAGE.equals(view.getUrl())) return;
+                if (port != null) port.close();
+                WebMessagePort[] pair = view.createWebMessageChannel();
+                port = pair[0];
+                port.setWebMessageCallback(new WebMessagePort.WebMessageCallback(){
+                    @Override public void onMessage(WebMessagePort channel, WebMessage msg) {
+                        if (PAGE.equals(view.getUrl())) receive(msg.getData());
+                    }
+                });
+                view.postWebMessage(new WebMessage("files",new WebMessagePort[]{pair[1]}),Uri.parse(ORIGIN));
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params) {
+                if (picker != null) picker.onReceiveValue(null);
+                picker = callback;
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),PICK);
+                } catch (RuntimeException e) { picker.onReceiveValue(null); picker=null; error(); }
+                return true;
+            }
+        });
+        web.loadUrl(PAGE);
+    }
+    private void error(){
+        if (!isDestroyed()) web.evaluateJavascript("showToast(tr('fail'),'error')",null);
+    }
+    private void receive(String data){
+        if (pending != null || data == null || data.length()>65540) return;
+        try {
+            if (data.startsWith("file:")){
+                filename=data.substring(5);
+                if (!filename.matches("[a-zA-Z0-9._ -]{1,140}[.](txt|json|yaml|yml|log)")) throw new IOException();
+                incoming=new ByteArrayOutputStream();
+            } else if (incoming!=null && data.startsWith("b:")) {
+                byte[] block=Base64.decode(data.substring(2),Base64.NO_WRAP);
+                if (incoming.size()+block.length>MAX) throw new IOException();
+                incoming.write(block);
+            } else if (incoming!=null && data.equals("end")){
+                pending=incoming.toByteArray(); incoming=null;
+                startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream")
+                    .putExtra(Intent.EXTRA_TITLE,filename),SAVE);
+            }
+        } catch (Exception ex) { incoming=null; pending=null; error(); }
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        Uri uri=result==RESULT_OK && data!=null ? data.getData() : null;
+        if (uri!=null && !"content".equals(uri.getScheme())) uri=null;
+        if (request==PICK && picker!=null) {
+            picker.onReceiveValue(uri==null ? null : new Uri[]{uri}); picker=null;
+        }
+        if (request==SAVE && pending!=null){
+            final byte[] bytes=pending; pending=null;
+            final Uri dest=uri;
+            if(dest!=null) new Thread(()->{
+                try(OutputStream stream=getContentResolver().openOutputStream(dest,"wt")){
+                    stream.write(bytes);
+                } catch(Exception e){runOnUiThread(this::error);}
+            }).start();
+        }
+    }
+    @Override public void onBackPressed(){
+        web.evaluateJavascript("(function(){let m=[...document.querySelectorAll('.modal-overlay')].find(x=>getComputedStyle(x).display!='none');if(m){m.style.display='none';return true}return false})()",v->{if(!"true".equals(v))moveTaskToBack(true);});
+    }
+    @Override protected void onDestroy(){
+        if(port!=null)port.close();
+        if(picker!=null)picker.onReceiveValue(null);
+        web.destroy();
+        super.onDestroy();
+    }
+}
