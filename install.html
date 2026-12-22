@@ -123,11 +123,29 @@
         .fade { animation: fadeUp .35s ease both; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+        html[dir=rtl] details > summary::after {margin-right:auto;margin-left:0}
+        .locale {display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;font-size:14px}
+        #locale {border:1px solid #536376;background:#161b22;color:#eef3fb;border-radius:10px;padding:8px 12px;font:inherit;max-width:65%;direction:ltr}
+        #raw-link,#qr-size,.qr-stage,#qr-big {direction:ltr}
+        .btn .label {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+        html[dir=rtl] body {font-family:Tahoma,Arial,sans-serif}
+        html[dir=rtl] ol {padding-inline-start:1.5em;padding-inline-end:0}
+        html[dir=rtl] .fold-body,html[dir=rtl] .notice {text-align:start}
     </style>
 </head>
 <body>
     <main>
         <header>
+            <label class="locale" for="locale">🌐 <span id="locale-label">Язык</span>
+                <select id="locale">
+                    <option lang="ru" value="ru">Русский</option>
+                    <option lang="en" value="en">English</option>
+                    <option lang="es" value="es">Español</option>
+                    <option lang="zh-CN" value="zh-CN">简体中文</option>
+                    <option lang="zh-TW" value="zh-TW">繁體中文</option>
+                    <option lang="fa" value="fa">فارسی</option>
+                </select>
+            </label>
             <h1>Установка профиля маршрутизации</h1>
             <p class="sub">Выберите приложение — профиль добавится в один клик</p>
         </header>
@@ -184,12 +202,12 @@
             <summary>❓ Как это работает</summary>
             <div class="fold-body">
                 <ol class="steps">
-                    <li>Установите <a id="help-store" href="#" target="_blank" rel="noopener noreferrer">INCY</a>, если его ещё нет.</li>
-                    <li>Нажмите зелёную кнопку «Открыть в <span class="app-name">INCY</span>».</li>
-                    <li>Подтвердите добавление профиля в приложении.</li>
+            <li><a id="help-store" href="#" target="_blank" rel="noopener noreferrer">INCY</a></li>
+            <li id="help-green"></li>
+            <li id="help-confirm"></li>
                 </ol>
-                <p class="muted">На компьютере с Windows приложение не получает профиль по кнопке: полная ссылка длиннее, чем Windows может передать программе. Поэтому там кнопка копирует профиль, а вы вставляете его в приложение из буфера обмена.</p>
-                <p class="muted">Профиль кэшируется на устройстве: если GitHub недоступен, страница возьмёт последнюю сохранённую версию.</p>
+            <p class="muted" id="help-windows"></p>
+            <p class="muted" id="help-cache"></p>
             </div>
         </details>
 
@@ -201,7 +219,7 @@
         <p>Нажмите в любом месте, чтобы закрыть</p>
     </div>
 
-    <noscript><p style="text-align:center;color:#ff7b72">Для установки профиля включите JavaScript.</p></noscript>
+    <noscript><p dir="auto">JavaScript · Включите JavaScript / Enable JavaScript / Activa JavaScript / 请启用 JavaScript / 請啟用 JavaScript / جاوااسکریپت را فعال کنید</p></noscript>
 
     <!-- ОФФЛАЙН ГЕНЕРАТОР QR-КОДА (ISO/IEC 18004, байтовый режим, без внешних библиотек) -->
     <script>
@@ -474,7 +492,7 @@
                 name: 'Happ', scheme: 'happ://',
                 file: 'HAPP/HAPP_INSTALL.DEEPLINK',
                 backupKey: 'happ_deeplink_backup',
-                site: 'https://www.happ.su/main/ru',
+                site: 'https://www.happ.su/',
                 windowsLinks: true,
                 shortLink: null,      // в документации Happ есть только happ://routing/onadd/{base64}
                 profileFile: null,
@@ -512,6 +530,310 @@
 
         // Приложение из адреса: ?app=happ или #happ (старые ссылки тоже можно перенаправить сюда)
         const params = new URLSearchParams(location.search);
+        const translations = {
+  "ru": {
+    "language": "Язык",
+    "title": "Установка профиля маршрутизации",
+    "subtitle": "Выберите приложение и добавьте профиль",
+    "app": "Приложение",
+    "loading": "Загружаем профиль…",
+    "checking": "Проверяем обновления…",
+    "ready": "Профиль загружен",
+    "offline": "Нет связи с сервером. Используем сохранённую копию.",
+    "error": "Не удалось загрузить профиль",
+    "retry": "Повторить",
+    "open": "Открыть в {app}",
+    "forApp": "Скопировать для {app}",
+    "copy": "Копировать",
+    "copyHelp": "Скопировать ссылку на профиль для ручного импорта",
+    "share": "Поделиться",
+    "shareHelp": "Поделиться ссылкой на эту страницу",
+    "qr": "QR-код для телефона",
+    "qrHelp": "Наведите камеру телефона на код. Откроется эта страница, затем приложение. В коде адрес страницы, поэтому сканер внутри INCY или Happ не подойдёт.",
+    "fullscreen": "Показать QR-код на весь экран",
+    "size": "Размер QR-кода",
+    "manual": "Ручной импорт",
+    "manualHelp": "Скопируйте ссылку целиком и импортируйте её из буфера обмена в приложении.",
+    "raw": "Ссылка на профиль",
+    "how": "Как установить профиль",
+    "install": "Установить {app}",
+    "green": "Нажмите зелёную кнопку.",
+    "confirm": "Подтвердите добавление профиля в приложении.",
+    "windows": "Если Windows не может открыть длинную ссылку, зелёная кнопка скопирует профиль. Вставьте его в приложении.",
+    "cache": "Если загрузка не удалась, страница использует последнюю копию, сохранённую на устройстве.",
+    "close": "Нажмите в любом месте, чтобы закрыть",
+    "name": "Профиль для {app}",
+    "updated": "Обновлено",
+    "unavailable": "Профиль недоступен",
+    "retryHelp": "На устройстве нет сохранённой копии. Проверьте подключение и повторите попытку.",
+    "pc": "В Windows нажмите зелёную кнопку, чтобы скопировать профиль. Откройте {app}, нажмите «+» и вставьте профиль на вкладке «Конфигурация».",
+    "short": "Если {app} не загрузит профиль с GitHub, скопируйте ссылку и импортируйте её вручную.",
+    "noApp": "Приложение не открылось? Проверьте установку или импортируйте ссылку вручную.",
+    "qrError": "Не удалось создать QR-код",
+    "copied": "Скопировано",
+    "paste": "Скопировано. Вставьте в {app}",
+    "prompt": "Скопируйте ссылку"
+  },
+  "en": {
+    "language": "Language",
+    "title": "Install a routing profile",
+    "subtitle": "Choose an app to add the profile",
+    "app": "App",
+    "loading": "Loading profile…",
+    "checking": "Checking for updates…",
+    "ready": "Profile loaded",
+    "offline": "Server unavailable. Using a saved copy.",
+    "error": "Couldn’t load the profile",
+    "retry": "Try again",
+    "open": "Open in {app}",
+    "forApp": "Copy for {app}",
+    "copy": "Copy",
+    "copyHelp": "Copy the profile link for manual import",
+    "share": "Share",
+    "shareHelp": "Share a link to this page",
+    "qr": "QR code for your phone",
+    "qrHelp": "Scan with your phone’s camera. This page will open, then the app. The code contains a page URL, so use the camera instead of the scanner in INCY or Happ.",
+    "fullscreen": "Show full-screen QR code",
+    "size": "QR code size",
+    "manual": "Manual import",
+    "manualHelp": "Copy the entire link and import it from the clipboard in your app.",
+    "raw": "Profile link",
+    "how": "How to install the profile",
+    "install": "Install {app}",
+    "green": "Select the green button.",
+    "confirm": "Confirm the new profile in the app.",
+    "windows": "If Windows cannot open a long link, the green button copies the profile. Paste it into the app.",
+    "cache": "If the download fails, the page uses the last copy saved on this device.",
+    "close": "Tap anywhere to close",
+    "name": "Profile for {app}",
+    "updated": "Updated",
+    "unavailable": "Profile unavailable",
+    "retryHelp": "No copy is saved on this device. Check your connection and try again.",
+    "pc": "On Windows, use the green button to copy the profile. Open {app}, select + and paste the profile on the Configuration tab.",
+    "short": "If {app} cannot download the profile from GitHub, copy the link and import it manually.",
+    "noApp": "App didn’t open? Check that it’s installed or import the link manually.",
+    "qrError": "Couldn’t create the QR code",
+    "copied": "Copied",
+    "paste": "Copied. Paste into {app}",
+    "prompt": "Copy the link"
+  },
+  "es": {
+    "language": "Idioma",
+    "title": "Instalar un perfil de enrutamiento",
+    "subtitle": "Elige una aplicación para añadir el perfil",
+    "app": "Aplicación",
+    "loading": "Cargando el perfil…",
+    "checking": "Buscando actualizaciones…",
+    "ready": "Perfil cargado",
+    "offline": "Servidor no disponible. Se usará la copia guardada.",
+    "error": "No se pudo cargar el perfil",
+    "retry": "Reintentar",
+    "open": "Abrir en {app}",
+    "forApp": "Copiar para {app}",
+    "copy": "Copiar",
+    "copyHelp": "Copiar el enlace del perfil para importarlo manualmente",
+    "share": "Compartir",
+    "shareHelp": "Compartir un enlace a esta página",
+    "qr": "Código QR para el móvil",
+    "qrHelp": "Escanea el código con la cámara del móvil. Se abrirá esta página y luego la aplicación. El código contiene la URL de la página, así que no uses el lector de INCY ni de Happ.",
+    "fullscreen": "Ver el código QR a pantalla completa",
+    "size": "Tamaño del código QR",
+    "manual": "Importación manual",
+    "manualHelp": "Copia el enlace completo e impórtalo desde el portapapeles en la aplicación.",
+    "raw": "Enlace del perfil",
+    "how": "Cómo instalar el perfil",
+    "install": "Instalar {app}",
+    "green": "Pulsa el botón verde.",
+    "confirm": "Confirma la incorporación del perfil en la aplicación.",
+    "windows": "Si Windows no puede abrir un enlace largo, el botón verde copia el perfil. Pégalo en la aplicación.",
+    "cache": "Si falla la descarga, se usa la última copia guardada en el dispositivo.",
+    "close": "Pulsa en cualquier lugar para cerrar",
+    "name": "Perfil para {app}",
+    "updated": "Actualizado",
+    "unavailable": "Perfil no disponible",
+    "retryHelp": "No hay una copia guardada. Comprueba tu conexión y vuelve a intentarlo.",
+    "pc": "En Windows, pulsa el botón verde para copiar el perfil. Abre {app}, pulsa + y pega el perfil en la pestaña Configuración.",
+    "short": "Si {app} no puede descargar el perfil de GitHub, copia el enlace e impórtalo manualmente.",
+    "noApp": "¿No se abrió la aplicación? Comprueba que esté instalada o importa el enlace manualmente.",
+    "qrError": "No se pudo crear el código QR",
+    "copied": "Copiado",
+    "paste": "Copiado. Pégalo en {app}",
+    "prompt": "Copia el enlace"
+  },
+  "zh-CN": {
+    "language": "语言",
+    "title": "安装路由配置",
+    "subtitle": "选择应用并添加配置",
+    "app": "应用",
+    "loading": "正在加载配置…",
+    "checking": "正在检查更新…",
+    "ready": "配置已加载",
+    "offline": "无法连接服务器，正在使用本地副本。",
+    "error": "无法加载配置",
+    "retry": "重试",
+    "open": "在 {app} 中打开",
+    "forApp": "复制到 {app}",
+    "copy": "复制",
+    "copyHelp": "复制配置链接以手动导入",
+    "share": "分享",
+    "shareHelp": "分享此页面的链接",
+    "qr": "用手机扫描二维码",
+    "qrHelp": "请用手机相机扫码。手机会先打开此页面，再打开应用。二维码包含页面网址，请勿使用 INCY 或 Happ 内置的扫码功能。",
+    "fullscreen": "全屏显示二维码",
+    "size": "二维码大小",
+    "manual": "手动导入",
+    "manualHelp": "复制完整链接，然后在应用中从剪贴板导入。",
+    "raw": "配置链接",
+    "how": "如何安装配置",
+    "install": "安装 {app}",
+    "green": "点击绿色按钮。",
+    "confirm": "在应用中确认添加配置。",
+    "windows": "如果 Windows 无法打开长链接，绿色按钮会复制配置。请在应用中粘贴。",
+    "cache": "如果下载失败，将使用此设备上最后保存的副本。",
+    "close": "点按任意位置关闭",
+    "name": "{app} 配置",
+    "updated": "更新于",
+    "unavailable": "配置不可用",
+    "retryHelp": "设备上没有保存的副本。请检查网络连接后重试。",
+    "pc": "在 Windows 上，点击绿色按钮复制配置。打开 {app}，点击“+”，然后在“配置”选项卡中粘贴。",
+    "short": "如果 {app} 无法从 GitHub 下载配置，请复制链接并手动导入。",
+    "noApp": "应用未打开？请检查是否已安装，或手动导入链接。",
+    "qrError": "无法生成二维码",
+    "copied": "已复制",
+    "paste": "已复制，请粘贴到 {app}",
+    "prompt": "请复制链接"
+  },
+  "zh-TW": {
+    "language": "語言",
+    "title": "安裝路由設定檔",
+    "subtitle": "選擇應用程式並加入設定檔",
+    "app": "應用程式",
+    "loading": "正在載入設定檔…",
+    "checking": "正在檢查更新…",
+    "ready": "已載入設定檔",
+    "offline": "無法連線至伺服器，正在使用本機副本。",
+    "error": "無法載入設定檔",
+    "retry": "重試",
+    "open": "在 {app} 中開啟",
+    "forApp": "複製到 {app}",
+    "copy": "複製",
+    "copyHelp": "複製設定檔連結以手動匯入",
+    "share": "分享",
+    "shareHelp": "分享此頁面的連結",
+    "qr": "用手機掃描 QR Code",
+    "qrHelp": "請用手機相機掃描。手機會先開啟此頁面，再開啟應用程式。QR Code 內含網頁網址，請勿使用 INCY 或 Happ 內建的掃描功能。",
+    "fullscreen": "全螢幕顯示 QR Code",
+    "size": "QR Code 大小",
+    "manual": "手動匯入",
+    "manualHelp": "複製完整連結，再於應用程式中從剪貼簿匯入。",
+    "raw": "設定檔連結",
+    "how": "如何安裝設定檔",
+    "install": "安裝 {app}",
+    "green": "按下綠色按鈕。",
+    "confirm": "在應用程式中確認加入設定檔。",
+    "windows": "若 Windows 無法開啟長連結，綠色按鈕會複製設定檔。請在應用程式中貼上。",
+    "cache": "若下載失敗，會使用此裝置上最後儲存的副本。",
+    "close": "點一下任意位置即可關閉",
+    "name": "{app} 設定檔",
+    "updated": "更新日期",
+    "unavailable": "無法取得設定檔",
+    "retryHelp": "裝置上沒有儲存的副本。請檢查網路連線後再試一次。",
+    "pc": "在 Windows 上，按綠色按鈕複製設定檔。開啟 {app}，按「+」，再到「設定檔」分頁貼上。",
+    "short": "若 {app} 無法從 GitHub 下載設定檔，請複製連結並手動匯入。",
+    "noApp": "應用程式未開啟？請確認已安裝，或手動匯入連結。",
+    "qrError": "無法產生 QR Code",
+    "copied": "已複製",
+    "paste": "已複製，請貼到 {app}",
+    "prompt": "請複製連結"
+  },
+  "fa": {
+    "language": "زبان",
+    "title": "نصب نمایهٔ مسیریابی",
+    "subtitle": "برای افزودن نمایه، برنامه را انتخاب کنید",
+    "app": "برنامه",
+    "loading": "در حال بارگیری نمایه…",
+    "checking": "در حال بررسی به‌روزرسانی‌ها…",
+    "ready": "نمایه بارگیری شد",
+    "offline": "سرور در دسترس نیست. از نسخهٔ ذخیره‌شده استفاده می‌شود.",
+    "error": "بارگیری نمایه انجام نشد",
+    "retry": "تلاش دوباره",
+    "open": "باز کردن در {app}",
+    "forApp": "کپی برای {app}",
+    "copy": "کپی",
+    "copyHelp": "کپی پیوند نمایه برای ورود دستی",
+    "share": "اشتراک‌گذاری",
+    "shareHelp": "اشتراک‌گذاری پیوند این صفحه",
+    "qr": "کد QR برای گوشی",
+    "qrHelp": "کد را با دوربین گوشی اسکن کنید. ابتدا این صفحه و سپس برنامه باز می‌شود. کد حاوی نشانی صفحه است، پس از اسکنر داخل INCY یا Happ استفاده نکنید.",
+    "fullscreen": "نمایش تمام‌صفحهٔ کد QR",
+    "size": "اندازهٔ کد QR",
+    "manual": "ورود دستی",
+    "manualHelp": "پیوند کامل را کپی و از طریق کلیپ‌بورد در برنامه وارد کنید.",
+    "raw": "پیوند نمایه",
+    "how": "راهنمای نصب نمایه",
+    "install": "نصب {app}",
+    "green": "دکمهٔ سبز را بزنید.",
+    "confirm": "افزودن نمایه را در برنامه تأیید کنید.",
+    "windows": "اگر ویندوز نتواند پیوند بلند را باز کند، دکمهٔ سبز نمایه را کپی می‌کند. آن را در برنامه جای‌گذاری کنید.",
+    "cache": "اگر دانلود انجام نشود، آخرین نسخهٔ ذخیره‌شده در این دستگاه استفاده می‌شود.",
+    "close": "برای بستن، روی صفحه بزنید",
+    "name": "نمایهٔ {app}",
+    "updated": "آخرین به‌روزرسانی",
+    "unavailable": "نمایه در دسترس نیست",
+    "retryHelp": "نسخه‌ای روی دستگاه ذخیره نشده است. اتصال را بررسی و دوباره تلاش کنید.",
+    "pc": "در ویندوز با دکمهٔ سبز نمایه را کپی کنید. {app} را باز کنید، روی «+» بزنید و نمایه را در زبانهٔ پیکربندی جای‌گذاری کنید.",
+    "short": "اگر {app} نتوانست نمایه را از GitHub دانلود کند، پیوند را کپی و دستی وارد کنید.",
+    "noApp": "برنامه باز نشد؟ نصب برنامه را بررسی کنید یا پیوند را دستی وارد کنید.",
+    "qrError": "کد QR ساخته نشد",
+    "copied": "کپی شد",
+    "paste": "کپی شد. در {app} جای‌گذاری کنید",
+    "prompt": "پیوند را کپی کنید"
+  }
+};
+        function normalizeLocale(value) {
+            const code = String(value || '').toLowerCase().replaceAll('_','-');
+            if (/^zh(-|$)/.test(code)) return /-(tw|mo|hk|hant)(-|$)/.test(code) ? 'zh-TW' : 'zh-CN';
+            const base = code.split('-')[0];
+            return Object.hasOwn(translations,base) ? base : null;
+        }
+        let locale = normalizeLocale(params.get('lang')) || normalizeLocale(store.get('install_locale'))
+            || [...(navigator.languages || []),navigator.language].map(normalizeLocale).find(Boolean) || 'en';
+        const tr = key => translations[locale][key].replace('{app}', APPS[current].name);
+        function localize() {
+            document.documentElement.lang=locale;
+            document.documentElement.dir=locale==='fa'?'rtl':'ltr';
+            $('locale').value=locale;
+            const labels={
+                '#locale-label':'language','h1':'title','.sub':'subtitle','#btn-retry':'retry',
+                '#qr-box .muted':'qrHelp','label[for="qr-size"]':'size','#raw-box .muted':'manualHelp',
+                '#help-green':'green','#help-confirm':'confirm','#help-windows':'windows',
+                '#help-cache':'cache','#qr-overlay p':'close'
+            };
+            for(const [selector,key] of Object.entries(labels)) document.querySelector(selector).textContent=tr(key);
+            document.querySelector('meta[name=description]').content=tr('subtitle');
+            document.querySelector('.switch').setAttribute('aria-label',tr('app'));
+            ui.qrCard.setAttribute('aria-label',tr('fullscreen'));
+            ui.raw.setAttribute('aria-label',tr('raw'));
+            ui.overlay.setAttribute('aria-label',tr('qr'));
+            ui.copy.title=tr('copyHelp'); ui.share.title=tr('shareHelp');
+            ui.copy.querySelector('.label').textContent='📋 '+tr('copy');
+            ui.share.querySelector('.label').textContent='📤 '+tr('share');
+            ui.qrBox.querySelector('summary').textContent='📱 '+tr('qr');
+            ui.rawBox.querySelector('summary').textContent='🔗 '+tr('manual');
+            $('help-box').querySelector('summary').textContent='❓ '+tr('how');
+            render();
+        }
+        $('locale').addEventListener('change',event=>{
+            locale=normalizeLocale(event.target.value)||'en';
+            store.set('install_locale',locale);
+            for(const btn of [ui.open,ui.copy,ui.share]) stopFlash(btn);
+            try {
+                const url=new URL(location.href);
+                url.searchParams.set('lang',locale);
+                history.replaceState(null,'',url);
+            } catch {}
+            localize();
+        });
         const urlApp = [params.get('app'), location.hash.slice(1)].map(v => (v || '').toLowerCase()).find(isApp) || null;
 
         let current = urlApp || (isApp(store.get(LAST_APP_KEY)) ? store.get(LAST_APP_KEY) : 'incy');
@@ -587,10 +909,8 @@
 
         // ---------- Отрисовка ----------
         const STATUS_TEXT = {
-            loading: s => s.link ? 'Проверяем обновления…' : 'Загружаем профиль…',
-            ready:   () => 'Актуальная версия',
-            offline: () => 'Нет связи с GitHub — сохранённая копия',
-            error:   () => 'Не удалось загрузить профиль',
+            loading: s => tr(s.link?'checking':'loading'),
+            ready: () => tr('ready'), offline: () => tr('offline'), error: () => tr('error'),
         };
 
         function render() {
@@ -598,12 +918,12 @@
             const s = state[current] || { status: 'loading', link: null, info: null };
 
             ui.tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.app === current)));
-            document.title = `Установка профиля — ${cfg.name}`;
+            document.title = tr('title')+' — '+cfg.name;
             const plan = currentPlan = launchPlan(current, s);
             if (!ui.open.classList.contains('ok'))
-                ui.openLabel.textContent = plan.mode === 'copy' ? `📋 Скопировать для ${cfg.name}` : `🚀 Открыть в ${cfg.name}`;
+                ui.openLabel.textContent = plan.mode === 'copy' ? '📋 '+tr('forApp') : '🚀 '+tr('open');
             document.querySelectorAll('.app-name').forEach(el => { el.textContent = cfg.name; });
-            ui.helpStore.textContent = cfg.name;
+            ui.helpStore.textContent = tr('install');
             ui.helpStore.href = cfg.site;
 
             ui.profile.dataset.status = s.status;
@@ -611,14 +931,14 @@
             ui.retry.hidden = !(s.status === 'offline' || s.status === 'error');
 
             if (s.link) {
-                ui.name.textContent = s.info?.name || `Профиль для ${cfg.name}`;
+                ui.name.textContent = s.info?.name || tr('name');
                 const meta = [];
-                if (s.info?.updated) meta.push('обновлён ' + s.info.updated.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }));
-                meta.push(`${Math.max(1, Math.round(s.link.length / 1024))} КБ`);
+                if (s.info?.updated) meta.push(tr('updated')+' ' + s.info.updated.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }));
+                meta.push(new Intl.NumberFormat(locale,{style:'unit',unit:'kilobyte'}).format(Math.max(1, Math.round(s.link.length / 1024))));
                 ui.meta.textContent = meta.join(' · ');
             } else if (s.status === 'error') {
-                ui.name.textContent = 'Профиль недоступен';
-                ui.meta.textContent = 'GitHub не отвечает, а сохранённой копии на этом устройстве нет. Проверьте интернет и нажмите «Повторить».';
+                ui.name.textContent = tr('unavailable');
+                ui.meta.textContent = tr('retryHelp');
             } else {
                 ui.name.innerHTML = '<span class="skeleton"></span><span class="skeleton"></span>';
                 ui.meta.textContent = '';
@@ -656,18 +976,10 @@
         function renderPcHint(cfg, s, plan) {
             const box = ui.pcHint;
             if (plan.mode === 'copy') {
-                const why = cfg.windowsLinks
-                    ? 'ссылка-профиль слишком длинная, Windows не может передать её программе'
-                    : `${cfg.name} для Windows пока не принимает ссылки из браузера`;
-                box.innerHTML = `<p><b>💻 На компьютере — через буфер обмена</b> (${why}):</p>`
-                    + '<ol><li>Нажмите зелёную кнопку — профиль скопируется.</li>'
-                    + `<li>Откройте ${cfg.name}.</li>`
-                    + '<li>Нажмите «+», откройте вкладку «Конфигурация» и вставьте скопированный профиль.</li></ol>';
+                box.textContent = '💻 '+tr('pc');
                 box.hidden = false;
             } else if (plan.short) {
-                box.innerHTML = s.status === 'offline'
-                    ? `<p>💻 ${cfg.name} скачивает профиль с GitHub сам, а GitHub сейчас недоступен. Надёжнее нажать «Копировать» и вставить ссылку в ${cfg.name} из буфера обмена.</p>`
-                    : `<p>💻 На компьютере ${cfg.name} скачает профиль сам — с GitHub. Если после открытия профиль не появился, нажмите «Копировать» и вставьте ссылку в ${cfg.name} из буфера обмена.</p>`;
+                box.textContent = '💻 '+tr('short');
                 box.hidden = false;
             } else {
                 box.hidden = true;
@@ -678,14 +990,8 @@
         function renderNoApp(cfg) {
             const a = document.createElement('a');
             a.href = cfg.site; a.target = '_blank'; a.rel = 'noopener noreferrer';
-            if (isMobile) {
-                a.textContent = `Установите ${cfg.name}`;
-                ui.noApp.replaceChildren('Приложение не открылось? ', a, ' и нажмите кнопку ещё раз.');
-            } else {
-                a.textContent = 'скачать';
-                ui.noApp.replaceChildren(`${cfg.name} не открылся? Проверьте, что он установлен (`, a,
-                    `), или нажмите «Копировать» и вставьте ссылку в ${cfg.name} из буфера обмена.`);
-            }
+            a.textContent=tr('install');
+            ui.noApp.replaceChildren(tr('noApp')+' ',a);
         }
 
         // ---------- QR: кодируем адрес страницы, а не саму ссылку ----------
@@ -693,7 +999,7 @@
         // сканирует адрес этой страницы с ?app=..., открывает её и сам запускает приложение.
         function pageUrl(app) {
             const base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : PUBLIC_URL;
-            return `${base}?app=${app}`;
+            return `${base}?app=${app}&lang=${locale}`;
         }
         const qrCache = {};
         function qrSvgFor(app) {
@@ -703,7 +1009,7 @@
         function renderQr() {
             if (!ui.qrBox.open) return;
             try { ui.qrCard.innerHTML = qrSvgFor(current); }
-            catch { ui.qrCard.textContent = 'Не удалось построить QR-код'; }
+            catch { ui.qrCard.textContent = tr('qrError'); }
         }
 
         ui.qrBox.addEventListener('toggle', renderQr);
@@ -744,7 +1050,7 @@
             if (!s?.link || currentPlan.mode === 'none') { e.preventDefault(); return; }
             if (currentPlan.mode === 'copy') {
                 e.preventDefault();
-                if (await copyText(s.link)) flash(ui.open, `✅ Скопировано — вставьте в ${APPS[current].name}`);
+                if (await copyText(s.link)) flash(ui.open, '✅ '+tr('paste'));
                 else showManualCopy(s.link);
                 return;
             }
@@ -822,7 +1128,7 @@
         ui.copy.addEventListener('click', async () => {
             const link = state[current]?.link;
             if (!link) return;
-            if (await copyText(link)) flash(ui.copy, '✅ Скопировано');
+            if (await copyText(link)) flash(ui.copy, '✅ '+tr('copied'));
             else showManualCopy(link);
         });
 
@@ -830,18 +1136,18 @@
 
         ui.share.addEventListener('click', async () => {
             const url = pageUrl(current);
-            const data = { title: 'Network Builder', text: `Профиль маршрутизации для ${APPS[current].name} в 1 клик`, url };
+            const data = {title:'Network Builder',text:tr('name'),url};
             if (navigator.share) {
                 try { await navigator.share(data); return; }
                 catch (e) { if (e.name === 'AbortError') return; }
             }
-            if (await copyText(`${data.text}: ${url}`)) flash(ui.share, '✅ Скопировано');
-            else prompt('Скопируйте ссылку:', url);
+            if (await copyText(`${data.text}: ${url}`)) flash(ui.share, '✅ '+tr('copied'));
+            else prompt(tr('prompt'),url);
         });
 
         // ---------- Старт ----------
         ui.qrBox.open = !isMobile;    // на ПК QR сразу раскрыт, на телефоне — по нажатию
-        render();
+        localize();
         Object.keys(APPS).forEach(load); // грузим оба профиля сразу — переключение мгновенное
     })();
     </script>

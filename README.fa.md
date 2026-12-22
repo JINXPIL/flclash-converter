@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.09 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.10 ULTRA</h1>
 
 <p align="center">
   با Network Builder می‌توانید از پیوندها، فایل‌ها و اشتراک‌ها برای FlClash و سایر برنامه‌ها پیکربندی بسازید و نتیجه را در مرورگر بررسی و ویرایش کنید.
@@ -19,12 +19,12 @@
   <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/%D8%A8%D8%A7%D8%B2%20%DA%A9%D8%B1%D8%AF%D9%86%20%D8%AF%D8%B1%20%D9%85%D8%B1%D9%88%D8%B1%DA%AF%D8%B1-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="باز کردن در مرورگر"></a>
   <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%20%D9%86%D8%B3%D8%AE%D9%87-263244?style=for-the-badge&logo=github&logoColor=white" alt="دانلود نسخه"></a>
   <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
-  <a href="https://jinxpil.github.io/flclash-converter/install.html"><img src="https://img.shields.io/badge/%D9%86%D8%B5%D8%A8%20%D9%86%D9%85%D8%A7%DB%8C%D9%87-08795C?style=for-the-badge&logo=github&logoColor=white" alt="نصب نمایه"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=fa"><img src="https://img.shields.io/badge/%D9%86%D8%B5%D8%A8%20%D9%86%D9%85%D8%A7%DB%8C%D9%87-08795C?style=for-the-badge&logo=github&logoColor=white" alt="نصب نمایه"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%D9%86%D8%B3%D8%AE%D9%87" alt="نسخه"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D9%87%D8%A7" alt="دانلودها"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%D8%B3%D8%AA%D8%A7%D8%B1%D9%87%E2%80%8C%D9%87%D8%A7" alt="ستاره‌ها"></a><br>
-  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">همهٔ نسخه‌ها</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">گزارش خطا</a>
+  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=fa">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=fa">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">همهٔ نسخه‌ها</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">گزارش خطا</a>
 </p>
 
 <p align="center">
@@ -81,9 +81,11 @@
 
 ## 📲 نمایه‌ها و راهنماها
 
+زبان را بالای صفحهٔ نصب INCY و Happ انتخاب کنید. کد QR و پیوند اشتراک‌گذاری، زبان و برنامهٔ انتخابی را حفظ می‌کنند.
+
 | سامانه | عملیات |
 | --- | --- |
-| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=fa) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=fa) |
 | Throne | [Throne · نمایه‌ها و راهنماها](./Throne/Throne.fa.md) |
 | Mihomo / Clash Meta | [ULTIMATE.yml](./MIHOMO/ULTIMATE.yml) · [routing.yaml](./MIHOMO/routing.yaml) |
 | ویرایشگر نمایه | [ویرایش نمایهٔ INCY یا Happ](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) |
@@ -98,13 +100,13 @@
 **INCY**
 
 ```text
-https://jinxpil.github.io/flclash-converter/install.html?app=incy
+https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=fa
 ```
 
 **Happ**
 
 ```text
-https://jinxpil.github.io/flclash-converter/install.html?app=happ
+https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=fa
 ```
 
 **Mihomo · ULTIMATE.yml**
@@ -171,7 +173,7 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
   <td>📱 <b>Happ (مسیریابی)</b></td>
   <td>قوانین بهینه‌شده همراه با AdBlock داخلی.</td>
   <td>
-    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">⚡ نصب سریع (۱ کلیک)</a><br>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=fa">⚡ نصب سریع (۱ کلیک)</a><br>
     <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/HAPP/DEFAULT.json">📄 کد JSON</a>
   </td>
 </tr>
@@ -179,7 +181,7 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
   <td>📱 <b>INCY (مسیریابی)</b></td>
   <td>قوانین بهینه‌شده همراه با AdBlock داخلی.</td>
   <td>
-    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">⚡ نصب سریع (۱ کلیک)</a><br>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=fa">⚡ نصب سریع (۱ کلیک)</a><br>
     <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/INCY/DEFAULT.json">📄 کد JSON</a>
   </td>
 </tr>
@@ -268,13 +270,28 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 <a name="changes"></a>
 
-## ✨ تغییرات نسخهٔ v17.09
+## ✨ تغییرات نسخهٔ v17.10
+
+- صفحهٔ نصب اکنون به شش زبان در دسترس است. با ایجاد برچسب نسخهٔ جدید، بسته‌بندی فایل‌ها آغاز می‌شود.
 
 - حداکثر چهار منبع هم‌زمان پردازش می‌شوند. اگر یکی از منابع خطا بدهد، پردازش بقیه ادامه می‌یابد. با «توقف» دانلودهای جاری لغو می‌شوند.
 - الگوهای داخلی دیگر اشتراک از پیش تعیین‌شده ندارند. پیش از به‌روزرسانی منابع خود را بررسی کنید و اشتراک‌های موردنیاز را دستی اضافه کنید.
 - پیام‌ها و راهنمای هر شش زبان رابط کاربری به‌روز شده‌اند. چینش رابط فارسی اکنون راست‌به‌چپ است.
 
 [همهٔ نسخه‌ها](https://github.com/JINXPIL/flclash-converter/releases)
+
+### 📦 فایل‌های انتشار
+
+برای باز کردن صفحه در مرورگر، فایل HTML آن را از بخش **Assets** دریافت کنید. فایل ZIP شامل هر سه صفحه، نمایه‌ها، شش فایل README و راهنماهای Throne است.
+
+- `Network-Builder-17.10.html` · Network Builder
+- `INCY_Tool.html` · INCY Config Tool
+- `install.html` · INCY / Happ
+- `Network-Builder-v17.10.zip` · HTML + JSON + YAML + README
+
+نمایه‌های JSON، فایل‌های DEEPLINK، پیکربندی‌های Mihomo و بایگانی کد منبع Tauri جداگانه هم در دسترس‌اند. مقادیر صحت‌سنجی در `SHA256SUMS.txt` آمده‌اند. فقط نصب‌کننده‌های آماده‌شده برای همان نسخه پیوست می‌شوند.
+
+[راهنمای انتشار (RU)](./RELEASING.md)
 
 <a name="clients"></a>
 
