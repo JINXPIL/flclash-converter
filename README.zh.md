@@ -1,62 +1,49 @@
 <p align="center">
-  <a href="/README.en.md">🇺🇸 English</a> •
-  <a href="/README.md">🇷🇺 Русский</a> •
-  <a href="/README.zh.md"><b>🇨🇳 简体中文</b></a> •
-  <a href="/README.zh-TW.md">🇹🇼 繁體中文</a> •
-  <a href="/README.fa.md">🇮🇷 فارسی</a> •
-  <a href="/README.es.md">🇪🇸 Español</a>
+  <a href="./README.en.md">🇺🇸 English</a> •
+  <a href="./README.md">🇷🇺 Русский</a> •
+  <a href="./README.zh.md"><b>🇨🇳 简体中文</b></a> •
+  <a href="./README.zh-TW.md">🇹🇼 繁體中文</a> •
+  <a href="./README.fa.md">🇮🇷 فارسی</a> •
+  <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/JINXPIL/flclash-converter/releases">
-    <img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=for-the-badge&logo=github&color=181717" alt="Release">
-  </a>
-  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest">
-    <img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=for-the-badge&color=brightgreen" alt="Downloads">
-  </a>
-  <a href="https://opensource.org/licenses/MIT">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License">
-  </a>
-  <a href="https://github.com/JINXPIL/flclash-converter/stargazers">
-    <img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=for-the-badge&color=yellow" alt="Stars">
-  </a>
-</p>
+# Network Builder v17.09 ULTRA
 
-<h1 align="center">⚡ Network Builder v17.05 ULTRA</h1>
+Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客户端的配置。你可以直接在浏览器中检查和编辑结果。
 
-<p align="center">
-  <b>极速强悍、100% 本地运行的 Web 工具，专为管理海量代理节点数据库而生。</b><br>
-  <i>针对 FlClash、Exclave、Sing-box、Clash Meta、Throne 进行配置解析、批量转换与深度优化，并内置面向 INCY / HAPP 的移动端 PWA 环境与一键配置安装页。</i>
-</p>
+**[在浏览器中打开](https://jinxpil.github.io/flclash-converter/)** · **[下载发布版本](https://github.com/JINXPIL/flclash-converter/releases/latest)**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white" alt="JSON">
-  <img src="https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white" alt="YAML">
-</p>
+## 快速上手
 
-<p align="center">
-  <a href="https://jinxpil.github.io/flclash-converter/">
-    <img src="https://img.shields.io/badge/🚀_打开_ULTRA_版本-0052FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Web Version">
-  </a>
-  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">
-    <img src="https://img.shields.io/badge/🔮_INCY_CONFIG_TOOL-8A2BE2?style=for-the-badge&logo=pwa&logoColor=white" alt="Open INCY Tool">
-  </a>
-  <a href="https://jinxpil.github.io/flclash-converter/install.html">
-    <img src="https://img.shields.io/badge/⚡_一键安装配置-238636?style=for-the-badge&logo=github&logoColor=white" alt="Install profile">
-  </a>
-</p>
+1. 将文件拖入输入框，或粘贴链接，每行一个。如果输入的是仓库根目录链接，请填写分支和文件路径。
+2. 如需单独的节点，请选择“下载并提取节点”。如需在 YAML 中保留订阅地址，请选择“将订阅添加到配置”并使用内置的 FlClash 模板。
+3. 点击输入框下方的按钮，查看导入报告，选择导出格式并在下载前检查结果。
+
+## v17.09 更新内容
+
+- 可同时处理最多四个来源。某个来源失败时，其余来源不受影响。点击“停止”可取消正在进行的下载。
+- 内置模板不再预设第三方订阅。升级前请检查来源，并手动添加需要保留的订阅。
+- 更新了全部六种界面语言的提示和通知。波斯语界面采用从右到左的布局。
+
+## 支持的输入格式
+
+- **文件链接** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
+- **其他来源** · GitHub Gist, Pastebin, Rentry, Dropbox
+- **节点链接** · VLESS, VMess, Trojan, Hysteria2 (hy2), Shadowsocks, ShadowsocksR
+- **文件和文本** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
+
+每个远程文件最大为 12 MB，下载超时时间为 15 秒。如果浏览器因 CORS 限制而阻止请求，请手动下载文件并在应用中打开。
+
+> [!IMPORTANT]
+> 数据在浏览器中解析。页面会加载外部依赖并通过 GitHub 检查版本。下载和节点测试会连接相应的服务器。识别国家或地区时，节点地址会发送至 GeoJS。请勿公开私人链接、二维码和日志。
+
+---
 
 <p align="center">
   🛠️ <b>作者项目生态系统：</b><br>
   🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>1分钟在纯净VPS上一键自动化部署 3x-ui + VLESS Reality + BBR + 防泄漏</i><br>
   🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>智能代理网络配置分析器与校验工具</i>
 </p>
-
-> [!IMPORTANT]
-> **零信任与隐私至上 (Zero-Trust & Privacy First)。** 所有运算均在您的浏览器本地进行，任何数据绝不离开您的设备。本工具仅供网络协议深度研究与技术交流使用。
 
 ---
 
@@ -116,34 +103,6 @@
     </picture>
   </a>
 </p>
-
----
-
-### 🔥 17.05 ULTRA 版本更新亮点 (高负载极致优化)
-
-* 👑 **全面支持 Throne 客户端：** 支持为现代化跨平台客户端 Throne 生成并部署加密路由配置文件 (`throne://`)。
-* 🌐 **多协议全解析：** 完整支持解析与转换 **VMess, Hysteria 2 (hy2), Shadowsocks (SS), ShadowsocksR (SSR)**。
-* 🚀 **高负载架构：** 引入异步数据切片与 `Set` 字典检索。配合 DOM 虚拟化，可在数毫秒内对 **250,000+ 节点**完成清洗去重与渲染，丝毫不卡顿浏览器。
-* 🛡️ **工业级 YAML 校验器：** 自动剔除公开订阅源中的垃圾数据与隐形字符（如非法 ASCII 控制符、伪造的 `2022-blake3` 算法、空白密码），保障 100% 导入 Mihomo。
-* ⚙️ **告别连接超时：** YAML 输出全面遵循 Mihomo 严格标准（规范 `alpn`、`skip-cert-verify: true`、`servername` 与优化的 Fake-IP DNS）。
-* 🎨 **全新 UI/UX：** 亮暗主题状态独立记忆，新增**“订阅模式切换开关”**，可将原始链接直接内嵌至 `proxy-providers`。
-
----
-
-### 🔌 支持的代理协议
-
-<table align="center" width="100%">
-  <tr>
-    <td align="center">🛡️ <b>VLESS / VMess</b><br>Reality & Vision</td>
-    <td align="center">⚡ <b>Hysteria 2</b><br>高速穿透</td>
-    <td align="center">🐎 <b>Trojan</b><br>隐匿协议</td>
-  </tr>
-  <tr>
-    <td align="center">🔒 <b>WireGuard</b><br>原生 VPN</td>
-    <td align="center">🌐 <b>SS / SSR</b><br>Shadowsocks</td>
-    <td align="center">🔌 <b>TUIC / Socks5 / HTTP</b><br>全面支持</td>
-  </tr>
-</table>
 
 ---
 
