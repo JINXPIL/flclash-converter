@@ -1,3 +1,5 @@
+<a name="top"></a>
+
 <p align="center">
   <a href="./README.en.md">🇺🇸 English</a> •
   <a href="./README.md">🇷🇺 Русский</a> •
@@ -7,49 +9,120 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-# Network Builder v17.09 ULTRA
-
-با Network Builder می‌توانید از پیوندها، فایل‌ها و اشتراک‌ها برای FlClash و سایر برنامه‌ها پیکربندی بسازید و نتیجه را در مرورگر بررسی و ویرایش کنید.
-
-**[باز کردن در مرورگر](https://jinxpil.github.io/flclash-converter/)** · **[دانلود نسخه](https://github.com/JINXPIL/flclash-converter/releases/latest)**
-
-## شروع سریع
-
-1. فایل را در کادر ورودی رها کنید یا در هر خط یک پیوند وارد کنید. برای پیوند ریشهٔ مخزن، شاخه و مسیر فایل را مشخص کنید.
-2. برای دریافت گره‌های جداگانه «دانلود و استخراج گره‌ها» را انتخاب کنید. برای نگه داشتن نشانی اشتراک در YAML، گزینهٔ «افزودن اشتراک به پیکربندی» و یکی از الگوهای داخلی FlClash را انتخاب کنید.
-3. دکمهٔ زیر کادر ورودی را بزنید. گزارش را بخوانید، قالب خروجی را انتخاب کنید و پیش از دانلود نتیجه را بررسی کنید.
-
-## تغییرات نسخهٔ v17.09
-
-- حداکثر چهار منبع هم‌زمان پردازش می‌شوند. اگر یکی از منابع خطا بدهد، پردازش بقیه ادامه می‌یابد. با «توقف» دانلودهای جاری لغو می‌شوند.
-- الگوهای داخلی دیگر اشتراک از پیش تعیین‌شده ندارند. پیش از به‌روزرسانی منابع خود را بررسی کنید و اشتراک‌های موردنیاز را دستی اضافه کنید.
-- پیام‌ها و راهنمای هر شش زبان رابط کاربری به‌روز شده‌اند. چینش رابط فارسی اکنون راست‌به‌چپ است.
-
-## قالب‌های ورودی
-
-- **پیوند فایل‌ها** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
-- **منابع دیگر** · GitHub Gist, Pastebin, Rentry, Dropbox
-- **پیوند گره‌ها** · VLESS, VMess, Trojan, Hysteria2 (hy2), Shadowsocks, ShadowsocksR
-- **فایل و متن** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
-
-حجم هر فایل راه دور حداکثر ۱۲ مگابایت و مهلت دانلود ۱۵ ثانیه است. اگر مرورگر به دلیل CORS درخواست را مسدود کرد، فایل را دستی دانلود و در برنامه باز کنید.
-
-> [!IMPORTANT]
-> پردازش داده‌ها در مرورگر انجام می‌شود. صفحه وابستگی‌های خارجی را بارگیری و نسخه‌ها را در GitHub بررسی می‌کند. دانلود و آزمایش گره‌ها با سرورهای مربوط ارتباط برقرار می‌کند. برای تشخیص کشور، نشانی گره به GeoJS ارسال می‌شود. پیوندهای خصوصی، کدهای QR و گزارش‌ها را منتشر نکنید.
-
----
+<h1 align="center">⚡ Network Builder v17.09 ULTRA</h1>
 
 <p align="center">
-  🛠️ <b>اکوسیستم پروژه‌های سازنده:</b><br>
-  🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>استقرار خودکار 3x-ui + VLESS Reality + BBR + ضد نشت روی سرور ابری خام در ۱ دقیقه</i><br>
-  🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>تحلیل‌گر و اعتبارسنج هوشمند پیکربندی‌های شبکه پروکسی</i>
+  با Network Builder می‌توانید از پیوندها، فایل‌ها و اشتراک‌ها برای FlClash و سایر برنامه‌ها پیکربندی بسازید و نتیجه را در مرورگر بررسی و ویرایش کنید.
 </p>
 
----
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/%D8%A8%D8%A7%D8%B2%20%DA%A9%D8%B1%D8%AF%D9%86%20%D8%AF%D8%B1%20%D9%85%D8%B1%D9%88%D8%B1%DA%AF%D8%B1-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="باز کردن در مرورگر"></a>
+  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%20%D9%86%D8%B3%D8%AE%D9%87-263244?style=for-the-badge&logo=github&logoColor=white" alt="دانلود نسخه"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html"><img src="https://img.shields.io/badge/%D9%86%D8%B5%D8%A8%20%D9%86%D9%85%D8%A7%DB%8C%D9%87-08795C?style=for-the-badge&logo=github&logoColor=white" alt="نصب نمایه"></a>
+</p>
 
-### ⚡ جدید: نصب پروفایل با ۱ کلیک (INCY / Happ)
+<p align="center">
+  <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%D9%86%D8%B3%D8%AE%D9%87" alt="نسخه"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D9%87%D8%A7" alt="دانلودها"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%D8%B3%D8%AA%D8%A7%D8%B1%D9%87%E2%80%8C%D9%87%D8%A7" alt="ستاره‌ها"></a><br>
+  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">همهٔ نسخه‌ها</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">گزارش خطا</a>
+</p>
 
-یک صفحه برای **INCY** و **Happ** به‌جای `incy.html` و `happ.html` قبلی: برنامه را انتخاب کنید تا پروفایل مسیریابی با یک لمس اضافه شود. *(رابط صفحه به زبان روسی است.)*
+<p align="center">
+  <a href="#start"><b>شروع سریع</b></a> · <a href="#profiles"><b>نمایه‌ها</b></a> · <a href="#formats"><b>قالب‌ها</b></a> · <a href="#clients"><b>برنامه‌ها</b></a> · <a href="#faq"><b>پرسش‌ها</b></a> · <a href="#changes"><b>تغییرات</b></a> · <a href="#tools"><b>ابزارها و منابع</b></a>
+</p>
+
+<a name="start"></a>
+
+## 🚀 شروع سریع
+
+فایل را در کادر ورودی رها کنید یا در هر خط یک پیوند وارد کنید. برای پیوند ریشهٔ مخزن، شاخه و مسیر فایل را مشخص کنید.
+
+| چه کاری می‌خواهید انجام دهید؟ | حالت پردازش پیوندها | نتیجه |
+| --- | --- | --- |
+| انتخاب و ویرایش گره‌ها | **دانلود و استخراج گره‌ها**<br>► شناسایی و افزودن گره‌ها | فهرستی از گره‌ها برای آزمایش، مرتب‌سازی و خروجی گرفتن |
+| نگه داشتن اشتراک برای به‌روزرسانی | **افزودن اشتراک به پیکربندی**<br>► افزودن اشتراک‌ها | نشانی منبع در YAML ذخیره می‌شود. از الگوی داخلی FlClash استفاده کنید. |
+
+دکمهٔ زیر کادر ورودی را بزنید. گزارش را بخوانید، قالب خروجی را انتخاب کنید و پیش از دانلود نتیجه را بررسی کنید.
+
+<details>
+<summary><b>شاخه و مسیر فایل</b></summary>
+
+اگر نشانی ریشهٔ مخزن را وارد کرده‌اید، شاخه و مسیر فایل را جداگانه بنویسید. نمونهٔ زیر مربوط به فایلی در پوشهٔ configs از شاخهٔ main است.
+
+- شاخه → `main`
+- مسیر فایل از ریشهٔ مخزن → `configs/list.txt`
+
+اگر پیوند مستقیم فایل را دارید، آن را کامل وارد کنید.
+
+</details>
+
+<details>
+<summary><b>تصاویر محیط برنامه</b></summary>
+
+<p align="center">
+  <a href="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png">
+      <img alt="JSON to YAML" src="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" width="48%">
+    </picture>
+  </a>
+
+  <a href="./media/firefox_DHEZPiG4oz.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/firefox_DHEZPiG4oz.png">
+      <img alt="Converter" src="./media/firefox_DHEZPiG4oz.png" width="48%">
+    </picture>
+  </a>
+</p>
+
+</details>
+
+<a name="profiles"></a>
+
+## 📲 نمایه‌ها و راهنماها
+
+| سامانه | عملیات |
+| --- | --- |
+| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+| Throne | [Throne · نمایه‌ها و راهنماها](./Throne/Throne.fa.md) |
+| Mihomo / Clash Meta | [ULTIMATE.yml](./MIHOMO/ULTIMATE.yml) · [routing.yaml](./MIHOMO/routing.yaml) |
+| ویرایشگر نمایه | [ویرایش نمایهٔ INCY یا Happ](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) |
+
+**گوشی** — برنامه را انتخاب کنید. اگر باز نشد، از دکمهٔ صفحهٔ نصب استفاده کنید.
+
+در ویندوز، نمایه را کپی کرده و در برنامهٔ خود جای‌گذاری کنید.
+
+<details>
+<summary><b>کپی نشانی نمایه یا فایل</b></summary>
+
+**INCY**
+
+```text
+https://jinxpil.github.io/flclash-converter/install.html?app=incy
+```
+
+**Happ**
+
+```text
+https://jinxpil.github.io/flclash-converter/install.html?app=happ
+```
+
+**Mihomo · ULTIMATE.yml**
+
+```text
+https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/ULTIMATE.yml
+```
+
+**Mihomo · routing.yaml**
+
+```text
+https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.yaml
+```
+
+</details>
+
+<details>
+<summary><b>جزئیات نصب</b></summary>
 
 <p align="center">
   <img src="media/install-page.png" alt="صفحه نصب پروفایل" width="280">
@@ -64,16 +137,10 @@
 * 💻 **در ویندوز — از طریق کلیپ‌بورد:** لینک کامل پروفایل طولانی‌تر از حدی است که ویندوز می‌تواند به برنامه بدهد؛ به همین دلیل دکمه پروفایل را کپی می‌کند و صفحه نشان می‌دهد کجای برنامه آن را بچسبانید. در گوشی همچنان با یک لمس انجام می‌شود. لینک کامل از طریق «کپی» و فیلد وارد کردن دستی نیز در دسترس است.
 * 🔒 **بدون وابستگی:** یک فایل HTML بدون کتابخانه‌های خارجی (با تولیدکننده QR اختصاصی) و CSP سخت‌گیرانه — صفحه فقط پروفایل را دانلود می‌کند و هیچ داده‌ای به جایی ارسال نمی‌کند.
 
-| برنامه | لینک نصب |
-| :--- | :--- |
-| 📱 **INCY** | [jinxpil.github.io/flclash-converter/install.html?app=incy](https://jinxpil.github.io/flclash-converter/install.html?app=incy) |
-| 📱 **Happ** | [jinxpil.github.io/flclash-converter/install.html?app=happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+</details>
 
-👉 **[باز کردن صفحه نصب](https://jinxpil.github.io/flclash-converter/install.html)**
-
----
-
-### 🔮 INCY Config Tool (محیط PWA همراه)
+<details>
+<summary><b>🔮 INCY Config Tool (محیط PWA همراه)</b></summary>
 
 علاوه بر مبدل کلی، این پروژه شامل یک **محیط توسعه اختصاصی و آفلاین (IDE) برای دستگاه‌های تلفن همراه** است که جهت ویرایش دقیق پروفایل‌های مسیریابی `incy://` و `happ://` توسعه یافته است.
 
@@ -84,29 +151,10 @@
 
 👉 **[اجرای INCY Config Tool](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)**
 
----
+</details>
 
-### 📸 نمای رابط کاربری (طراحی ULTRA)
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png">
-      <img alt="JSON to YAML" src="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" width="48%">
-    </picture>
-  </a>
-  
-  <a href="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png">
-      <img alt="Converter" src="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png" width="48%">
-    </picture>
-  </a>
-</p>
-
----
-
-### 🎯 الگوهای آماده
+<details>
+<summary><b>🎯 الگوهای آماده</b></summary>
 
 <table width="100%">
 <thead><tr><th align="left">پلتفرم</th><th align="left">نوع پیکربندی</th><th align="left">لینک دریافت</th></tr></thead>
@@ -115,8 +163,8 @@
   <td>👑 <b>Throne</b><br><i>(نسخه دسکتاپ)</i></td>
   <td>تفکیک هوشمند ترافیک (سایت‌های داخلی مستقیم، ترافیک فیلترشده از پروکسی) همراه با مسدودکننده تبلیغات.</td>
   <td>
-    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/Throne/Throne_INSTALL.DEEPLINK">⚡ کپی دیپ‌لینک</a><br>
-    <a href="https://github.com/JINXPIL/flclash-converter/blob/main/Throne/Throne.md">📄 توضیحات</a>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/Throne/Throne_INSTALL.DEEPLINK">Throne · Deep Link</a><br>
+    <a href="./Throne/Throne.fa.md">📄 توضیحات</a>
   </td>
 </tr>
 <tr>
@@ -151,68 +199,86 @@
 </tbody>
 </table>
 
----
+</details>
 
-### 🖥️ زیرساخت سرور: xui-bootstrap
+[↑ بازگشت به بالا](#top)
 
-قصد راه‌اندازی سرور اختصاصی برای پروفایل‌ها و کلاینت‌های ما را دارید؟ استقرار نودها را خودکار کنید:
+<a name="formats"></a>
 
-* 🚀 **[xui-bootstrap](https://github.com/JINXPIL/xui-bootstrap)** — اسکریپت استقرار کاملاً خودکار پنل **3x-ui** روی سرورهای خام (Ubuntu 22.04 / 24.04, Debian 11 / 12) ظرف ۶۰ ثانیه.
-  * **استتار Reality و Self-steal:** اعتبارسنجی خودکار سایت مقصد برای پشتیبانی از TLS 1.3 + H2 و تطبیق ASN.
-  * **شبکه پرسرعت:** تنظیمات پیشرفته `sysctl`، فعال‌سازی الگوریتم کنترل ازدحام **BBR + fq** و فعال‌سازی MTU Probing.
-  * **امنیت:** ایزوله‌سازی پنل وب (فقط از طریق تونل SSH قابل دسترسی است)، فایروال UFW و Fail2ban برای مقابله با حملات Brute-Force.
-  * **ضد نشت (Anti-Leak):** مسدودسازی دامنه‌ها و زیرشبکه‌های روسیه (`geoip:ru`) در سطح هسته Xray جهت جلوگیری از نشت ترافیک.
+## 📂 قالب‌های ورودی
 
----
+- **پیوند فایل‌ها** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
+- **منابع دیگر** · GitHub Gist, Pastebin, Rentry, Dropbox
+- **فایل و متن** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
 
-### 🤝 پایگاه‌های مسیریابی پیشنهادی جامعه متن‌باز
+| پروتکل | آغاز پیوند |
+| --- | --- |
+| VLESS / VMess | `vless://` · `vmess://` |
+| Trojan | `trojan://` |
+| Hysteria2 | `hysteria2://` · `hy2://` |
+| Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
 
-* [Roscomvpn-routing](https://github.com/hydraponique/roscomvpn-routing) — مخزن باکیفیت توسعه‌داده‌شده توسط *hydraponique* با به‌روزرسانی‌های مداوم برای **INCY, HAPP** و **Clash Meta**.
+<a name="faq"></a>
 
----
+## 💡 پرسش‌ها
 
-### 🚦 منطق تفکیک ترافیک
+<details>
+<summary><b>چرا پیوند بارگیری نمی‌شود؟</b></summary>
 
-<table width="100%">
-<tbody>
-<tr>
-  <td>🔴 <b>BLOCK (مسدود)</b></td>
-  <td>تبلیغات، ترکرها و تله‌متری (صرفه‌جویی در ترافیک و باتری دستگاه).</td>
-</tr>
-<tr>
-  <td>🟢 <b>DIRECT (مستقیم)</b></td>
-  <td>سرویس‌های داخلی، پورتال‌های دولتی و درگاه‌های بانکی بومی (کمترین پینگ بدون تداخل).</td>
-</tr>
-<tr>
-  <td>🔵 <b>PROXY (پروکسی)</b></td>
-  <td>YouTube، Instagram، ChatGPT، شبکه‌های توزیع محتوای بین‌المللی و ترافیک فیلترشده.</td>
-</tr>
-</tbody>
-</table>
+حجم هر فایل راه دور حداکثر ۱۲ مگابایت و مهلت دانلود ۱۵ ثانیه است. اگر مرورگر به دلیل CORS درخواست را مسدود کرد، فایل را دستی دانلود و در برنامه باز کنید.
 
----
+</details>
 
-### 🛡️ معماری DNS
+<details>
+<summary><b>چرا تعداد گره‌ها از تعداد موجود در فایل کمتر است؟</b></summary>
 
-<table width="100%">
-<thead><tr><th align="center">مسیر</th><th align="left">سرور DNS</th><th align="left">هدف</th></tr></thead>
-<tbody>
-<tr>
-  <td align="center">🏠 <b>DIRECT (داخلی)</b></td>
-  <td><a href="https://dns.yandex.ru/">Yandex DNS</a> <code>77.88.8.8</code></td>
-  <td>پاسخ‌دهی سریع به منابع محلی با کمترین تأخیر، بدون نیاز به فعال بودن VPN.</td>
-</tr>
-<tr>
-  <td align="center">🌍 <b>PROXY (بین‌المللی)</b></td>
-  <td><a href="https://developers.cloudflare.com/1.1.1.1/">Cloudflare</a> / <a href="https://developers.google.com/speed/public-dns/">Google</a></td>
-  <td>تحلیل امن دامنه‌های خارجی و مقابله با جعل و مسموم‌سازی DNS توسط ارائه‌دهندگان اینترنت.</td>
-</tr>
-</tbody>
-</table>
+گره‌هایی با پروتکل، سرور و درگاه یکسان تکراری محسوب می‌شوند. فقط ۳۰۰ کارت نخست در پیش‌نمایش دیده می‌شوند و فهرست کامل باقی می‌ماند.
 
----
-> [!NOTE]
-> کلاینت‌های قدیمی مانند **NekoBox** و **NekoRay** دیگر توسعه فعال ندارند. پیشنهاد می‌شود به ابزارهای جدید بر پایه هسته‌های **sing-box** و **Xray** (نظیر **Throne**) مهاجرت کنید.
+</details>
+
+<details>
+<summary><b>اگر گره پاسخ نداد چه کنم؟</b></summary>
+
+برخی سرورها به درخواست مرورگر پاسخ نمی‌دهند. پیش از حذف، گره را در برنامهٔ خود آزمایش کنید.
+
+</details>
+
+<details>
+<summary><b>کدام فایل را برای FlClash انتخاب کنم؟</b></summary>
+
+برای گوشی و رایانه YAML با TUN و برای روتر YAML بدون TUN را انتخاب کنید. پیش از ورود فایل، محتوای آن را بررسی کنید.
+
+</details>
+
+<details>
+<summary><b>اشتراک‌های داخلی کجا هستند؟</b></summary>
+
+در نسخهٔ 17.09 منابع دلخواه را دستی اضافه کنید. پیش از به‌روزرسانی نشانی آن‌ها را ذخیره کنید.
+
+</details>
+
+<details>
+<summary><b>داده‌ها و درخواست‌های شبکه</b></summary>
+
+پردازش داده‌ها در مرورگر انجام می‌شود. صفحه وابستگی‌های خارجی را بارگیری و نسخه‌ها را در GitHub بررسی می‌کند. دانلود و آزمایش گره‌ها با سرورهای مربوط ارتباط برقرار می‌کند. برای تشخیص کشور، نشانی گره به GeoJS ارسال می‌شود. پیوندهای خصوصی، کدهای QR و گزارش‌ها را منتشر نکنید.
+
+</details>
+
+[↑ بازگشت به بالا](#top)
+
+<a name="changes"></a>
+
+## ✨ تغییرات نسخهٔ v17.09
+
+- حداکثر چهار منبع هم‌زمان پردازش می‌شوند. اگر یکی از منابع خطا بدهد، پردازش بقیه ادامه می‌یابد. با «توقف» دانلودهای جاری لغو می‌شوند.
+- الگوهای داخلی دیگر اشتراک از پیش تعیین‌شده ندارند. پیش از به‌روزرسانی منابع خود را بررسی کنید و اشتراک‌های موردنیاز را دستی اضافه کنید.
+- پیام‌ها و راهنمای هر شش زبان رابط کاربری به‌روز شده‌اند. چینش رابط فارسی اکنون راست‌به‌چپ است.
+
+[همهٔ نسخه‌ها](https://github.com/JINXPIL/flclash-converter/releases)
+
+<a name="clients"></a>
+
+## 📱 برنامه‌ها
 
 <details>
 <summary><b>💻 نسخه دسکتاپ (ویندوز / مک / لینوکس)</b></summary>
@@ -256,9 +322,83 @@
 * [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 </details>
 
----
+[↑ بازگشت به بالا](#top)
 
-### 🛡️ ابزارهای دور زدن DPI
+<a name="tools"></a>
+
+## 🧰 ابزارها و منابع
+
+<p align="center">
+  🛠️ <b>اکوسیستم پروژه‌های سازنده:</b><br>
+  🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>استقرار خودکار 3x-ui + VLESS Reality + BBR + ضد نشت روی سرور ابری خام در ۱ دقیقه</i><br>
+  🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>تحلیل‌گر و اعتبارسنج هوشمند پیکربندی‌های شبکه پروکسی</i>
+</p>
+
+<details>
+<summary><b>🚦 منطق تفکیک ترافیک</b></summary>
+
+<table width="100%">
+<tbody>
+<tr>
+  <td>🔴 <b>BLOCK (مسدود)</b></td>
+  <td>تبلیغات، ترکرها و تله‌متری (صرفه‌جویی در ترافیک و باتری دستگاه).</td>
+</tr>
+<tr>
+  <td>🟢 <b>DIRECT (مستقیم)</b></td>
+  <td>سرویس‌های داخلی، پورتال‌های دولتی و درگاه‌های بانکی بومی (کمترین پینگ بدون تداخل).</td>
+</tr>
+<tr>
+  <td>🔵 <b>PROXY (پروکسی)</b></td>
+  <td>YouTube، Instagram، ChatGPT، شبکه‌های توزیع محتوای بین‌المللی و ترافیک فیلترشده.</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
+<details>
+<summary><b>🛡️ معماری DNS</b></summary>
+
+<table width="100%">
+<thead><tr><th align="center">مسیر</th><th align="left">سرور DNS</th><th align="left">هدف</th></tr></thead>
+<tbody>
+<tr>
+  <td align="center">🏠 <b>DIRECT (داخلی)</b></td>
+  <td><a href="https://dns.yandex.ru/">Yandex DNS</a> <code>77.88.8.8</code></td>
+  <td>پاسخ‌دهی سریع به منابع محلی با کمترین تأخیر، بدون نیاز به فعال بودن VPN.</td>
+</tr>
+<tr>
+  <td align="center">🌍 <b>PROXY (بین‌المللی)</b></td>
+  <td><a href="https://developers.cloudflare.com/1.1.1.1/">Cloudflare</a> / <a href="https://developers.google.com/speed/public-dns/">Google</a></td>
+  <td>تحلیل امن دامنه‌های خارجی و مقابله با جعل و مسموم‌سازی DNS توسط ارائه‌دهندگان اینترنت.</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
+<details>
+<summary><b>🤝 پایگاه‌های مسیریابی پیشنهادی جامعه متن‌باز</b></summary>
+
+* [Roscomvpn-routing](https://github.com/hydraponique/roscomvpn-routing) — مخزن باکیفیت توسعه‌داده‌شده توسط *hydraponique* با به‌روزرسانی‌های مداوم برای **INCY, HAPP** و **Clash Meta**.
+
+</details>
+
+<details>
+<summary><b>🖥️ زیرساخت سرور: xui-bootstrap</b></summary>
+
+قصد راه‌اندازی سرور اختصاصی برای پروفایل‌ها و کلاینت‌های ما را دارید؟ استقرار نودها را خودکار کنید:
+
+* 🚀 **[xui-bootstrap](https://github.com/JINXPIL/xui-bootstrap)** — اسکریپت استقرار کاملاً خودکار پنل **3x-ui** روی سرورهای خام (Ubuntu 22.04 / 24.04, Debian 11 / 12) ظرف ۶۰ ثانیه.
+  * **استتار Reality و Self-steal:** اعتبارسنجی خودکار سایت مقصد برای پشتیبانی از TLS 1.3 + H2 و تطبیق ASN.
+  * **شبکه پرسرعت:** تنظیمات پیشرفته `sysctl`، فعال‌سازی الگوریتم کنترل ازدحام **BBR + fq** و فعال‌سازی MTU Probing.
+  * **امنیت:** ایزوله‌سازی پنل وب (فقط از طریق تونل SSH قابل دسترسی است)، فایروال UFW و Fail2ban برای مقابله با حملات Brute-Force.
+  * **ضد نشت (Anti-Leak):** مسدودسازی دامنه‌ها و زیرشبکه‌های روسیه (`geoip:ru`) در سطح هسته Xray جهت جلوگیری از نشت ترافیک.
+
+</details>
+
+<details>
+<summary><b>🛡️ ابزارهای دور زدن DPI</b></summary>
 
 * [Zapret](https://github.com/bol-van/zapret) — ابزار سطح سیستمی برای مقابله عمیق با بازرسی بسته‌ها (DPI).
 * [Zapret2](https://github.com/bol-van/zapret2) — شاخه آزمایشی جدید از توسعه‌دهنده `bol-van`.
@@ -266,19 +406,26 @@
 * [ByeByeDPI](https://github.com/romanvht/ByeByeDPI) — راهکار محلی برای ویندوز.
 * [tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) — پروکسی تحت وب‌سوکت برای تلگرام در شرایط اختلال شدید.
 
----
+</details>
 
-### 🌐 ابزارهای عبور از لیست‌های سفید (تونل‌های TURN و WebRTC)
+<details>
+<summary><b>🌐 ابزارهای عبور از لیست‌های سفید (تونل‌های TURN و WebRTC)</b></summary>
 
 * [csqtt](https://github.com/amurcanov/csqtt) — سرور و کلاینت اندروید برای ساخت تونل روی پروتکل‌های تماس صوتی و تصویری (TURN/RTP).
 * [olcrtc](https://github.com/openlibrecommunity/olcrtc) — تونل رمزگذاری‌شده TCP روی WebRTC با شبیه‌سازی نشست‌های کنفرانس آنلاین.
 * [vk-turn-proxy](https://github.com/cacggghp/vk-turn-proxy) — عبور دادن ترافیک WireGuard / Hysteria از طریق رله‌های مجاز تماس ویدیویی.
 * [proxy-turn-vk-android](https://github.com/amurcanov/proxy-turn-vk-android) — کلاینت اندرویدی (WDTT) برای تونل‌سازی وایرگارد از طریق سرورهای واسط TURN.
 
----
+</details>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square" alt="CSS3"> <img src="https://img.shields.io/badge/JavaScript-544500?style=flat-square" alt="JavaScript"> <img src="https://img.shields.io/badge/JSON-263244?style=flat-square" alt="JSON"> <img src="https://img.shields.io/badge/YAML-CB171E?style=flat-square" alt="YAML">
+</p>
 
 ### ⭐ حمایت از پروژه
 
 **اگر Network Builder ULTRA، ابزار INCY یا الگوهای ارائه‌شده برای شما مفید واقع شده است، با دادن ستاره در گیت‌هاب از ما حمایت کنید!** :star2:
 
 [![Star History Chart](https://api.star-history.com/svg?repos=JINXPIL/flclash-converter&type=Date)](https://star-history.com/#JINXPIL/flclash-converter&Date)
+
+[↑ بازگشت به بالا](#top)

@@ -1,3 +1,5 @@
+<a name="top"></a>
+
 <p align="center">
   <a href="./README.en.md">🇺🇸 English</a> •
   <a href="./README.md">🇷🇺 Русский</a> •
@@ -7,49 +9,120 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-# Network Builder v17.09 ULTRA
-
-Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用戶端的設定檔。你可以直接在瀏覽器中檢查及編輯結果。
-
-**[在瀏覽器中開啟](https://jinxpil.github.io/flclash-converter/)** · **[下載發行版本](https://github.com/JINXPIL/flclash-converter/releases/latest)**
-
-## 快速入門
-
-1. 將檔案拖曳到輸入欄位，或貼上連結，每行一個。若輸入儲存庫根目錄的連結，請填寫分支及檔案路徑。
-2. 若要取得個別節點，請選擇「下載並擷取節點」。若要在 YAML 中保留訂閱網址，請選擇「將訂閱加入設定檔」並使用內建的 FlClash 範本。
-3. 按一下輸入欄位下方的按鈕，查看匯入報告，選擇匯出格式，並在下載前檢查結果。
-
-## v17.09 更新內容
-
-- 可同時處理最多四個來源。單一來源失敗時，其他來源仍會繼續處理。按下「停止」即可取消進行中的下載。
-- 內建範本不再預設第三方訂閱。升級前請檢查來源，並手動加入要保留的訂閱。
-- 已更新六種介面語言的提示和通知。波斯語介面採用由右至左的版面配置。
-
-## 支援的輸入格式
-
-- **檔案連結** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
-- **其他來源** · GitHub Gist, Pastebin, Rentry, Dropbox
-- **節點連結** · VLESS, VMess, Trojan, Hysteria2 (hy2), Shadowsocks, ShadowsocksR
-- **檔案與文字** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
-
-每個遠端檔案上限為 12 MB，下載逾時時間為 15 秒。若瀏覽器因 CORS 限制而封鎖要求，請手動下載檔案並在應用程式中開啟。
-
-> [!IMPORTANT]
-> 資料在瀏覽器中解析。頁面會載入外部相依套件，並透過 GitHub 檢查版本。下載與節點測試會連線至對應的伺服器。偵測國家或地區時會將節點位址傳送至 GeoJS。請勿公開私人連結、QR Code 和記錄。
-
----
+<h1 align="center">⚡ Network Builder v17.09 ULTRA</h1>
 
 <p align="center">
-  🛠️ <b>作者專案生態系：</b><br>
-  🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>1分鐘在乾淨VPS上一鍵自動化部署 3x-ui + VLESS Reality + BBR + 防洩漏</i><br>
-  🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>智慧代理網路設定分析器與驗證工具</i>
+  Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用戶端的設定檔。你可以直接在瀏覽器中檢查及編輯結果。
 </p>
 
----
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%80%8F%E8%A6%BD%E5%99%A8%E4%B8%AD%E9%96%8B%E5%95%9F-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="在瀏覽器中開啟"></a>
+  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%E7%89%88%E6%9C%AC-263244?style=for-the-badge&logo=github&logoColor=white" alt="下載版本"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%A8%AD%E5%AE%9A%E6%AA%94-08795C?style=for-the-badge&logo=github&logoColor=white" alt="安裝設定檔"></a>
+</p>
 
-### ⚡ 新特色：一鍵安裝設定檔 (INCY / Happ)
+<p align="center">
+  <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%E7%89%88%E6%9C%AC" alt="版本"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%E4%B8%8B%E8%BC%89%E6%AC%A1%E6%95%B8" alt="下載次數"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%E6%98%9F%E8%99%9F" alt="星號"></a><br>
+  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">所有版本</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">回報問題</a>
+</p>
 
-一個頁面同時支援 **INCY** 與 **Happ**，取代原先的 `incy.html` 和 `happ.html`：選擇應用程式，輕點一下即可新增分流設定檔。*（頁面介面為俄語。）*
+<p align="center">
+  <a href="#start"><b>快速入門</b></a> · <a href="#profiles"><b>設定檔</b></a> · <a href="#formats"><b>格式</b></a> · <a href="#clients"><b>用戶端</b></a> · <a href="#faq"><b>常見問題</b></a> · <a href="#changes"><b>更新內容</b></a> · <a href="#tools"><b>工具與參考資料</b></a>
+</p>
+
+<a name="start"></a>
+
+## 🚀 快速入門
+
+將檔案拖曳到輸入欄位，或貼上連結，每行一個。若輸入儲存庫根目錄的連結，請填寫分支及檔案路徑。
+
+| 你想做什麼？ | 連結處理方式 | 結果 |
+| --- | --- | --- |
+| 篩選並編輯節點 | **下載並擷取節點**<br>► 辨識並加入節點 | 取得可測試、排序及匯出的節點清單 |
+| 保留訂閱以便更新 | **將訂閱加入設定檔**<br>► 加入訂閱 | 將來源網址寫入 YAML。請使用內建的 FlClash 範本。 |
+
+按一下輸入欄位下方的按鈕，查看匯入報告，選擇匯出格式，並在下載前檢查結果。
+
+<details>
+<summary><b>分支與檔案路徑</b></summary>
+
+若貼上的是儲存庫根目錄連結，請分別填寫分支與檔案路徑。以下範例使用 main 分支中 configs 資料夾內的檔案。
+
+- 分支 → `main`
+- 相對於儲存庫根目錄的檔案路徑 → `configs/list.txt`
+
+若有檔案的直接連結，請貼上完整網址。
+
+</details>
+
+<details>
+<summary><b>介面截圖</b></summary>
+
+<p align="center">
+  <a href="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png">
+      <img alt="JSON to YAML" src="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" width="48%">
+    </picture>
+  </a>
+
+  <a href="./media/firefox_DHEZPiG4oz.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/firefox_DHEZPiG4oz.png">
+      <img alt="Converter" src="./media/firefox_DHEZPiG4oz.png" width="48%">
+    </picture>
+  </a>
+</p>
+
+</details>
+
+<a name="profiles"></a>
+
+## 📲 設定檔與指南
+
+| 平台 | 操作 |
+| --- | --- |
+| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+| Throne | [Throne · 設定檔與指南](./Throne/Throne.zh-TW.md) |
+| Mihomo / Clash Meta | [ULTIMATE.yml](./MIHOMO/ULTIMATE.yml) · [routing.yaml](./MIHOMO/routing.yaml) |
+| 設定檔編輯器 | [編輯 INCY 或 Happ 設定檔](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) |
+
+**手機** — 請選擇應用程式。若未開啟，請按安裝頁面上的按鈕。
+
+在 Windows 上，請複製設定檔並貼到所選的應用程式中。
+
+<details>
+<summary><b>複製設定檔或檔案網址</b></summary>
+
+**INCY**
+
+```text
+https://jinxpil.github.io/flclash-converter/install.html?app=incy
+```
+
+**Happ**
+
+```text
+https://jinxpil.github.io/flclash-converter/install.html?app=happ
+```
+
+**Mihomo · ULTIMATE.yml**
+
+```text
+https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/ULTIMATE.yml
+```
+
+**Mihomo · routing.yaml**
+
+```text
+https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.yaml
+```
+
+</details>
+
+<details>
+<summary><b>安裝詳細說明</b></summary>
 
 <p align="center">
   <img src="media/install-page.png" alt="設定檔安裝頁面" width="280">
@@ -64,16 +137,10 @@ Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用�
 * 💻 **Windows 電腦透過剪貼簿匯入：** 完整的設定連結超出 Windows 能傳給應用程式的長度上限，因此按鈕會複製設定檔，頁面會提示在應用程式中貼上的位置。手機端依然一鍵完成。也可透過「複製」按鈕和文字框取得完整連結手動匯入。
 * 🔒 **零依賴：** 單一 HTML 檔案，無外部函式庫（內建 QR Code 產生器），並啟用嚴格的 CSP —— 頁面只下載設定檔，不會向任何地方傳送資料。
 
-| 應用程式 | 安裝連結 |
-| :--- | :--- |
-| 📱 **INCY** | [jinxpil.github.io/flclash-converter/install.html?app=incy](https://jinxpil.github.io/flclash-converter/install.html?app=incy) |
-| 📱 **Happ** | [jinxpil.github.io/flclash-converter/install.html?app=happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+</details>
 
-👉 **[開啟安裝頁面](https://jinxpil.github.io/flclash-converter/install.html)**
-
----
-
-### 🔮 INCY Config Tool (終極 PWA 環境)
+<details>
+<summary><b>🔮 INCY Config Tool (終極 PWA 環境)</b></summary>
 
 除了全域設定轉換器，本專案還提供**專為行動裝置設計的獨立離線開發環境 (IDE)**，用於隨時隨地精準修改 `incy://` 和 `happ://` 路由設定檔。
 
@@ -84,29 +151,10 @@ Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用�
 
 👉 **[立即開啟 INCY Config Tool](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)**
 
----
+</details>
 
-### 📸 介面預覽 (ULTRA Design)
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png">
-      <img alt="JSON to YAML" src="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" width="48%">
-    </picture>
-  </a>
-  
-  <a href="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png">
-      <img alt="Converter" src="https://raw.githubusercontent.com/jinxpil/flclash-converter/main/media/firefox_DHEZPiG4oz.png" width="48%">
-    </picture>
-  </a>
-</p>
-
----
-
-### 🎯 官方精選預設
+<details>
+<summary><b>🎯 官方精選預設</b></summary>
 
 <table width="100%">
 <thead><tr><th align="left">平台</th><th align="left">設定類型</th><th align="left">匯入連結</th></tr></thead>
@@ -115,8 +163,8 @@ Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用�
   <td>👑 <b>Throne</b><br><i>(桌面客戶端)</i></td>
   <td>智慧分流（本地服務與銀行直連，受限資源走代理），內建去廣告規則。</td>
   <td>
-    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/Throne/Throne_INSTALL.DEEPLINK">⚡ 複製 Deeplink</a><br>
-    <a href="https://github.com/JINXPIL/flclash-converter/blob/main/Throne/Throne.md">📄 檢視說明文件</a>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/Throne/Throne_INSTALL.DEEPLINK">Throne · Deep Link</a><br>
+    <a href="./Throne/Throne.zh-TW.md">📄 檢視說明文件</a>
   </td>
 </tr>
 <tr>
@@ -151,68 +199,86 @@ Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用�
 </tbody>
 </table>
 
----
+</details>
 
-### 🖥️ 伺服器基礎架構：xui-bootstrap
+[↑ 回到頂端](#top)
 
-需要為我們的設定與客戶端自建專屬伺服器？一鍵自動化部署節點：
+<a name="formats"></a>
 
-* 🚀 **[xui-bootstrap](https://github.com/JINXPIL/xui-bootstrap)** — 適用於乾淨 VPS（Ubuntu 22.04 / 24.04、Debian 11 / 12）的 **3x-ui** 面板 60 秒一鍵自動化部署腳本。
-  * **Reality 與 Self-steal 偽裝：** 自動偵測目標偽裝網域的 TLS 1.3 + H2 支援並比對 ASN。
-  * **高速網路最佳化：** 深度最佳化 `sysctl`，啟用 **BBR + fq** 壅塞控制演算法及 MTU 探測。
-  * **安全防護：** 隔離 Web 面板連接埠（預設僅限 SSH 通道存取），整合 UFW 防火牆與 Fail2ban 防暴力破解。
-  * **防洩漏路由：** 於 Xray 核心層級阻斷俄羅斯網域及網段（`geoip:ru`），徹底杜絕回源洩漏風險。
+## 📂 支援的輸入格式
 
----
+- **檔案連結** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
+- **其他來源** · GitHub Gist, Pastebin, Rentry, Dropbox
+- **檔案與文字** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
 
-### 🤝 社群開源分流規則集推薦
+| 通訊協定 | 連結前綴 |
+| --- | --- |
+| VLESS / VMess | `vless://` · `vmess://` |
+| Trojan | `trojan://` |
+| Hysteria2 | `hysteria2://` · `hy2://` |
+| Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
 
-* [Roscomvpn-routing](https://github.com/hydraponique/roscomvpn-routing) — 由 *hydraponique* 維護的高品質分流規則儲存庫，持續適配 **INCY, HAPP** 及 **Clash Meta**。
+<a name="faq"></a>
 
----
+## 💡 常見問題
 
-### 🚦 分流策略邏輯
+<details>
+<summary><b>為何無法載入連結？</b></summary>
 
-<table width="100%">
-<tbody>
-<tr>
-  <td>🔴 <b>BLOCK (阻擋)</b></td>
-  <td>廣告聯盟、資料分析追蹤、遙測服務（節省伺服器流量與裝置功耗）。</td>
-</tr>
-<tr>
-  <td>🟢 <b>DIRECT (直連)</b></td>
-  <td>在地電信業者、本土政務系統、在地銀行應用（極低延遲，避免風控）。</td>
-</tr>
-<tr>
-  <td>🔵 <b>PROXY (代理)</b></td>
-  <td>YouTube, Instagram, ChatGPT, 國際 CDN 及所有境外受限流量。</td>
-</tr>
-</tbody>
-</table>
+每個遠端檔案上限為 12 MB，下載逾時時間為 15 秒。若瀏覽器因 CORS 限制而封鎖要求，請手動下載檔案並在應用程式中開啟。
 
----
+</details>
 
-### 🛡️ DNS 架構
+<details>
+<summary><b>為什麼匯入的節點比檔案中的少？</b></summary>
 
-<table width="100%">
-<thead><tr><th align="center">流向</th><th align="left">上游 DNS</th><th align="left">設計目的</th></tr></thead>
-<tbody>
-<tr>
-  <td align="center">🏠 <b>DIRECT (本地)</b></td>
-  <td><a href="https://dns.yandex.ru/">Yandex DNS</a> <code>77.88.8.8</code></td>
-  <td>本地資源毫秒級解析，極低延遲，無需開啟 VPN 即可生效。</td>
-</tr>
-<tr>
-  <td align="center">🌍 <b>PROXY (國際)</b></td>
-  <td><a href="https://developers.cloudflare.com/1.1.1.1/">Cloudflare</a> / <a href="https://developers.google.com/speed/public-dns/">Google</a></td>
-  <td>遠端安全解析代理流量，徹底防範本端網路業者 DNS 污染與劫持。</td>
-</tr>
-</tbody>
-</table>
+通訊協定、伺服器和連接埠都相同的節點會視為重複項目。預覽只顯示前 300 張卡片，不會因此截斷清單。
 
----
-> [!NOTE]
-> **NekoBox** 與 **NekoRay** 已停止積極維護。推薦遷移至基於現代 **sing-box** 及 **Xray** 核心的最新客戶端（例如 **Throne**）。
+</details>
+
+<details>
+<summary><b>節點測試沒有回應怎麼辦？</b></summary>
+
+部分伺服器不會回應瀏覽器的要求。刪除前請在用戶端測試該節點。
+
+</details>
+
+<details>
+<summary><b>FlClash 該選哪個檔案？</b></summary>
+
+手機或電腦請選擇啟用 TUN 的 YAML，路由器請選擇停用 TUN 的 YAML。匯入前請檢查檔案內容。
+
+</details>
+
+<details>
+<summary><b>內建訂閱去哪了？</b></summary>
+
+從 17.09 版起，請手動加入需要的來源。升級前請儲存訂閱網址。
+
+</details>
+
+<details>
+<summary><b>資料與網路要求</b></summary>
+
+資料在瀏覽器中解析。頁面會載入外部相依套件，並透過 GitHub 檢查版本。下載與節點測試會連線至對應的伺服器。偵測國家或地區時會將節點位址傳送至 GeoJS。請勿公開私人連結、QR Code 和記錄。
+
+</details>
+
+[↑ 回到頂端](#top)
+
+<a name="changes"></a>
+
+## ✨ v17.09 更新內容
+
+- 可同時處理最多四個來源。單一來源失敗時，其他來源仍會繼續處理。按下「停止」即可取消進行中的下載。
+- 內建範本不再預設第三方訂閱。升級前請檢查來源，並手動加入要保留的訂閱。
+- 已更新六種介面語言的提示和通知。波斯語介面採用由右至左的版面配置。
+
+[所有版本](https://github.com/JINXPIL/flclash-converter/releases)
+
+<a name="clients"></a>
+
+## 📱 用戶端
 
 <details>
 <summary><b>💻 桌面端 (Win/Mac/Linux)</b></summary>
@@ -256,9 +322,83 @@ Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用�
 * [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 </details>
 
----
+[↑ 回到頂端](#top)
 
-### 🛡️ 深度封包檢測 (DPI) 繞過工具
+<a name="tools"></a>
+
+## 🧰 工具與參考資料
+
+<p align="center">
+  🛠️ <b>作者專案生態系：</b><br>
+  🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>1分鐘在乾淨VPS上一鍵自動化部署 3x-ui + VLESS Reality + BBR + 防洩漏</i><br>
+  🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>智慧代理網路設定分析器與驗證工具</i>
+</p>
+
+<details>
+<summary><b>🚦 分流策略邏輯</b></summary>
+
+<table width="100%">
+<tbody>
+<tr>
+  <td>🔴 <b>BLOCK (阻擋)</b></td>
+  <td>廣告聯盟、資料分析追蹤、遙測服務（節省伺服器流量與裝置功耗）。</td>
+</tr>
+<tr>
+  <td>🟢 <b>DIRECT (直連)</b></td>
+  <td>在地電信業者、本土政務系統、在地銀行應用（極低延遲，避免風控）。</td>
+</tr>
+<tr>
+  <td>🔵 <b>PROXY (代理)</b></td>
+  <td>YouTube, Instagram, ChatGPT, 國際 CDN 及所有境外受限流量。</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
+<details>
+<summary><b>🛡️ DNS 架構</b></summary>
+
+<table width="100%">
+<thead><tr><th align="center">流向</th><th align="left">上游 DNS</th><th align="left">設計目的</th></tr></thead>
+<tbody>
+<tr>
+  <td align="center">🏠 <b>DIRECT (本地)</b></td>
+  <td><a href="https://dns.yandex.ru/">Yandex DNS</a> <code>77.88.8.8</code></td>
+  <td>本地資源毫秒級解析，極低延遲，無需開啟 VPN 即可生效。</td>
+</tr>
+<tr>
+  <td align="center">🌍 <b>PROXY (國際)</b></td>
+  <td><a href="https://developers.cloudflare.com/1.1.1.1/">Cloudflare</a> / <a href="https://developers.google.com/speed/public-dns/">Google</a></td>
+  <td>遠端安全解析代理流量，徹底防範本端網路業者 DNS 污染與劫持。</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
+<details>
+<summary><b>🤝 社群開源分流規則集推薦</b></summary>
+
+* [Roscomvpn-routing](https://github.com/hydraponique/roscomvpn-routing) — 由 *hydraponique* 維護的高品質分流規則儲存庫，持續適配 **INCY, HAPP** 及 **Clash Meta**。
+
+</details>
+
+<details>
+<summary><b>🖥️ 伺服器基礎架構：xui-bootstrap</b></summary>
+
+需要為我們的設定與客戶端自建專屬伺服器？一鍵自動化部署節點：
+
+* 🚀 **[xui-bootstrap](https://github.com/JINXPIL/xui-bootstrap)** — 適用於乾淨 VPS（Ubuntu 22.04 / 24.04、Debian 11 / 12）的 **3x-ui** 面板 60 秒一鍵自動化部署腳本。
+  * **Reality 與 Self-steal 偽裝：** 自動偵測目標偽裝網域的 TLS 1.3 + H2 支援並比對 ASN。
+  * **高速網路最佳化：** 深度最佳化 `sysctl`，啟用 **BBR + fq** 壅塞控制演算法及 MTU 探測。
+  * **安全防護：** 隔離 Web 面板連接埠（預設僅限 SSH 通道存取），整合 UFW 防火牆與 Fail2ban 防暴力破解。
+  * **防洩漏路由：** 於 Xray 核心層級阻斷俄羅斯網域及網段（`geoip:ru`），徹底杜絕回源洩漏風險。
+
+</details>
+
+<details>
+<summary><b>🛡️ 深度封包檢測 (DPI) 繞過工具</b></summary>
 
 * [Zapret](https://github.com/bol-van/zapret) — 系統級強大的 DPI 深度對抗工具。
 * [Zapret2](https://github.com/bol-van/zapret2) — 由 `bol-van` 研發的全新實驗分支。
@@ -266,19 +406,26 @@ Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用�
 * [ByeByeDPI](https://github.com/romanvht/ByeByeDPI) — Windows 端經典本地工具。
 * [tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) — 基於 WebSocket 的 Telegram 專用代理穿透工具。
 
----
+</details>
 
-### 🌐 極嚴白名單穿透工具 (TURN 與 WebRTC 隧道)
+<details>
+<summary><b>🌐 極嚴白名單穿透工具 (TURN 與 WebRTC 隧道)</b></summary>
 
 * [csqtt](https://github.com/amurcanov/csqtt) — 將任意網路流量偽裝成正常語音視訊會議媒體流（TURN/RTP）的高效能隧道工具。
 * [olcrtc](https://github.com/openlibrecommunity/olcrtc) — 基於 TCP-over-WebRTC 的加密隧道，模擬加入大型會議服務。
 * [vk-turn-proxy](https://github.com/cacggghp/vk-turn-proxy) — 透過受信任白名單視訊會議的 TURN 中繼節點轉發 WireGuard / Hysteria 流量。
 * [proxy-turn-vk-android](https://github.com/amurcanov/proxy-turn-vk-android) — 原生 Android 客戶端 (WDTT)，透過白名單媒體中繼轉發 WireGuard。
 
----
+</details>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square" alt="CSS3"> <img src="https://img.shields.io/badge/JavaScript-544500?style=flat-square" alt="JavaScript"> <img src="https://img.shields.io/badge/JSON-263244?style=flat-square" alt="JSON"> <img src="https://img.shields.io/badge/YAML-CB171E?style=flat-square" alt="YAML">
+</p>
 
 ### ⭐ 贊助與支援
 
 **如果 Network Builder ULTRA、INCY Tool 或分流規則對您有所幫助，請在 GitHub 為本專案點亮一顆星！** :star2:
 
 [![Star History Chart](https://api.star-history.com/svg?repos=JINXPIL/flclash-converter&type=Date)](https://star-history.com/#JINXPIL/flclash-converter&Date)
+
+[↑ 回到頂端](#top)
