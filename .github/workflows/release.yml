@@ -1,0 +1,61 @@
+name: Release files
+on:
+  push:
+    tags: ['v[0-9]*']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag (e.g. v17.10)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-assets-${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+    steps:
+      - name: Validate tag
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)*([+-][A-Za-z0-9.-]+)?$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - name: Build files from the tagged revision
+        run: python3 .github/scripts/package_release.py "$TAG"
+      - name: Attach files or prepare a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --json id >/dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --draft --title "Network Builder $TAG ULTRA" --generate-notes
+          fi
+          gh release view "$TAG" --json assets > "$RUNNER_TEMP/assets.json"
+          for file in release-files/*; do
+            [[ "$file" != release-files/SHA256SUMS.txt ]] || continue
+            name="${file##*/}"
+            if jq -e --arg n "$name" '.assets[] | select(.name == $n)' "$RUNNER_TEMP/assets.json" >/dev/null; then
+              echo "Keeping existing asset: $name"
+              continue
+            fi
+            gh release upload "$TAG" "$file"
+          done
+          if ! jq -e '.assets[] | select(.name == "SHA256SUMS.txt")' "$RUNNER_TEMP/assets.json" >/dev/null; then
+            gh release upload "$TAG" release-files/SHA256SUMS.txt
+          fi
+          gh release view "$TAG" --json url,assets --jq '.url, (.assets[].name)' >> "$GITHUB_STEP_SUMMARY"

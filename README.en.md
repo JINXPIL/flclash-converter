@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.09 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.10 ULTRA</h1>
 
 <p align="center">
   Network Builder turns links, files and subscriptions into configurations for FlClash and other clients. Review and edit the result in your browser.
@@ -19,12 +19,12 @@
   <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/Open%20in%20browser-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open in browser"></a>
   <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/Download%20release-263244?style=for-the-badge&logo=github&logoColor=white" alt="Download release"></a>
   <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
-  <a href="https://jinxpil.github.io/flclash-converter/install.html"><img src="https://img.shields.io/badge/Install%20profile-08795C?style=for-the-badge&logo=github&logoColor=white" alt="Install profile"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=en"><img src="https://img.shields.io/badge/Install%20profile-08795C?style=for-the-badge&logo=github&logoColor=white" alt="Install profile"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=Release" alt="Release"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=Downloads" alt="Downloads"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=Stars" alt="Stars"></a><br>
-  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">All releases</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">Report a bug</a>
+  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=en">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=en">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">All releases</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">Report a bug</a>
 </p>
 
 <p align="center">
@@ -81,9 +81,11 @@ If you have a direct file URL, paste the full link.
 
 ## 📲 Profiles and guides
 
+Choose a language at the top of the INCY and Happ installation page. The QR code and Share button keep the selected language and app.
+
 | Platform | Action |
 | --- | --- |
-| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=en) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=en) |
 | Throne | [Throne · Profiles and guides](./Throne/Throne.en.md) |
 | Mihomo / Clash Meta | [ULTIMATE.yml](./MIHOMO/ULTIMATE.yml) · [routing.yaml](./MIHOMO/routing.yaml) |
 | Profile editor | [Edit an INCY or Happ profile](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) |
@@ -98,13 +100,13 @@ On Windows, copy the profile and paste it into your app.
 **INCY**
 
 ```text
-https://jinxpil.github.io/flclash-converter/install.html?app=incy
+https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=en
 ```
 
 **Happ**
 
 ```text
-https://jinxpil.github.io/flclash-converter/install.html?app=happ
+https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=en
 ```
 
 **Mihomo · ULTIMATE.yml**
@@ -171,7 +173,7 @@ In addition to the global converter, the project includes a **dedicated offline 
   <td>📱 <b>Happ (Routing)</b></td>
   <td>Optimized routing rules with built-in ad blocking.</td>
   <td>
-    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">⚡ Quick Install (1-Click)</a><br>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=en">⚡ Quick Install (1-Click)</a><br>
     <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/HAPP/DEFAULT.json">📄 View JSON</a>
   </td>
 </tr>
@@ -179,7 +181,7 @@ In addition to the global converter, the project includes a **dedicated offline 
   <td>📱 <b>INCY (Routing)</b></td>
   <td>Optimized routing rules with built-in ad blocking.</td>
   <td>
-    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">⚡ Quick Install (1-Click)</a><br>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=en">⚡ Quick Install (1-Click)</a><br>
     <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/INCY/DEFAULT.json">📄 View JSON</a>
   </td>
 </tr>
@@ -268,13 +270,28 @@ Parsing runs in the browser. The page loads external dependencies and checks ver
 
 <a name="changes"></a>
 
-## ✨ What changed in v17.09
+## ✨ What changed in v17.10
+
+- Profile installation is available in six languages. A new version tag triggers release packaging.
 
 - Import processes up to four sources at once. If one fails, the others continue. Stop cancels active downloads.
 - Built-in templates no longer include third-party subscriptions. Review your sources before upgrading and add the subscriptions you want to keep.
 - All six interface languages have updated prompts and notifications. Persian now uses a right-to-left layout.
 
 [All releases](https://github.com/JINXPIL/flclash-converter/releases)
+
+### 📦 Release files
+
+To run a page in your browser, download its HTML file under **Assets**. The ZIP contains all three pages, profiles, six READMEs and Throne guides.
+
+- `Network-Builder-17.10.html` · Network Builder
+- `INCY_Tool.html` · INCY Config Tool
+- `install.html` · INCY / Happ
+- `Network-Builder-v17.10.zip` · HTML + JSON + YAML + README
+
+JSON profiles, DEEPLINK files, Mihomo configurations and the Tauri source archive are also available separately. See `SHA256SUMS.txt` for checksums. Installers are included only when supplied for that version.
+
+[Release guide (RU)](./RELEASING.md)
 
 <a name="clients"></a>
 

@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.09 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.10 ULTRA</h1>
 
 <p align="center">
   Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用戶端的設定檔。你可以直接在瀏覽器中檢查及編輯結果。
@@ -19,12 +19,12 @@
   <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%80%8F%E8%A6%BD%E5%99%A8%E4%B8%AD%E9%96%8B%E5%95%9F-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="在瀏覽器中開啟"></a>
   <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%E7%89%88%E6%9C%AC-263244?style=for-the-badge&logo=github&logoColor=white" alt="下載版本"></a>
   <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
-  <a href="https://jinxpil.github.io/flclash-converter/install.html"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%A8%AD%E5%AE%9A%E6%AA%94-08795C?style=for-the-badge&logo=github&logoColor=white" alt="安裝設定檔"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=zh-TW"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%9D%E8%A8%AD%E5%AE%9A%E6%AA%94-08795C?style=for-the-badge&logo=github&logoColor=white" alt="安裝設定檔"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%E7%89%88%E6%9C%AC" alt="版本"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%E4%B8%8B%E8%BC%89%E6%AC%A1%E6%95%B8" alt="下載次數"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%E6%98%9F%E8%99%9F" alt="星號"></a><br>
-  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">所有版本</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">回報問題</a>
+  <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=zh-TW">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=zh-TW">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">所有版本</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">回報問題</a>
 </p>
 
 <p align="center">
@@ -81,9 +81,11 @@
 
 ## 📲 設定檔與指南
 
+在 INCY 和 Happ 安裝頁面頂端選擇語言。QR Code 和分享連結會保留所選的語言和應用程式。
+
 | 平台 | 操作 |
 | --- | --- |
-| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ) |
+| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=zh-TW) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=zh-TW) |
 | Throne | [Throne · 設定檔與指南](./Throne/Throne.zh-TW.md) |
 | Mihomo / Clash Meta | [ULTIMATE.yml](./MIHOMO/ULTIMATE.yml) · [routing.yaml](./MIHOMO/routing.yaml) |
 | 設定檔編輯器 | [編輯 INCY 或 Happ 設定檔](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) |
@@ -98,13 +100,13 @@
 **INCY**
 
 ```text
-https://jinxpil.github.io/flclash-converter/install.html?app=incy
+https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=zh-TW
 ```
 
 **Happ**
 
 ```text
-https://jinxpil.github.io/flclash-converter/install.html?app=happ
+https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=zh-TW
 ```
 
 **Mihomo · ULTIMATE.yml**
@@ -171,7 +173,7 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
   <td>📱 <b>Happ (分流路由)</b></td>
   <td>最佳化路由規則，整合去廣告。</td>
   <td>
-    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ">⚡ 一鍵快速安裝</a><br>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=zh-TW">⚡ 一鍵快速安裝</a><br>
     <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/HAPP/DEFAULT.json">📄 檢視 JSON 原始碼</a>
   </td>
 </tr>
@@ -179,7 +181,7 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
   <td>📱 <b>INCY (分流路由)</b></td>
   <td>最佳化路由規則，整合去廣告。</td>
   <td>
-    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy">⚡ 一鍵快速安裝</a><br>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=zh-TW">⚡ 一鍵快速安裝</a><br>
     <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/INCY/DEFAULT.json">📄 檢視 JSON 原始碼</a>
   </td>
 </tr>
@@ -268,13 +270,28 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 <a name="changes"></a>
 
-## ✨ v17.09 更新內容
+## ✨ v17.10 更新內容
+
+- 安裝頁面現已支援六種語言。建立新版本標籤後會自動封裝發行檔案。
 
 - 可同時處理最多四個來源。單一來源失敗時，其他來源仍會繼續處理。按下「停止」即可取消進行中的下載。
 - 內建範本不再預設第三方訂閱。升級前請檢查來源，並手動加入要保留的訂閱。
 - 已更新六種介面語言的提示和通知。波斯語介面採用由右至左的版面配置。
 
 [所有版本](https://github.com/JINXPIL/flclash-converter/releases)
+
+### 📦 發行檔案
+
+在 **Assets** 下載所需的 HTML 檔案，再用瀏覽器開啟。ZIP 包含三個頁面、設定檔、六種語言的 README 和 Throne 指南。
+
+- `Network-Builder-17.10.html` · Network Builder
+- `INCY_Tool.html` · INCY Config Tool
+- `install.html` · INCY / Happ
+- `Network-Builder-v17.10.zip` · HTML + JSON + YAML + README
+
+也可單獨下載 JSON 設定檔、DEEPLINK 檔案、Mihomo 設定檔及 Tauri 原始碼壓縮檔。校驗值請見 `SHA256SUMS.txt`。只有本版本提供的安裝程式才會附上。
+
+[發行指南 (RU)](./RELEASING.md)
 
 <a name="clients"></a>
 

@@ -67,16 +67,7 @@ jobs:
           printf 'throne://route/%s\n' "$THRONE_BASE64" > Throne/Throne_INSTALL.DEEPLINK
           rm Throne/throne_temp.json
 
-          # 7. 🔥 ОБНОВЛЕНИЕ ССЫЛОК ТОЛЬКО НА СТАТИЧНЫХ СТРАНИЦАХ 🔥
-          # Мы больше не трогаем INCY_Tool.html, чтобы не сломать его JavaScript-логику!
-          
-          if [ -f "happ.html" ]; then
-            sed -i -E 's|happ://routing/onadd/[A-Za-z0-9+/=]+|happ://routing/onadd/'"$HAPP_BASE64"'|g' happ.html
-          fi
-
-          if [ -f "incy.html" ]; then
-            sed -i -E 's|incy://routing/onadd/[A-Za-z0-9+/=]+|incy://routing/onadd/'"$HAPP_BASE64"'|g' incy.html
-          fi
+          cp HAPP/HAPP_INSTALL.DEEPLINK HAPP_INSTALL.DEEPLINK
 
       - name: 🚀 Commit and push changes
         shell: bash
@@ -87,7 +78,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           
           # Индексируем изменения
-          git add HAPP/ INCY/ Throne/ happ.html incy.html
+          git add HAPP/ INCY/ Throne/ HAPP_INSTALL.DEEPLINK
           
           if git diff --cached --quiet; then
             echo "No changes to commit."
