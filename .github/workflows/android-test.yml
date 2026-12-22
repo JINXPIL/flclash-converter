@@ -7,17 +7,17 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Build using an ephemeral test key
         run: |
           set -euo pipefail
           export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64"
           version=$(python3 -c 'import re,pathlib;print(re.search(r"const APP_VERSION = \"([0-9.]+)\"",pathlib.Path("index.html").read_text())[1])')
           python3 android/build.py "v$version"
@@ -27,7 +27,8 @@ jobs:
       - name: Launch on Android 14
         run: |
           set -euo pipefail
-          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          sudo chown "$USER" /dev/kvm
           echo no | avdmanager create avd -n test -k "system-images;android-34;google_apis;x86_64" --force
           "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
           trap 'adb emu kill || true' EXIT
@@ -46,7 +47,7 @@ jobs:
           done
           adb logcat -d -b crash
           exit 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Android-14-preview
           path: ${{ runner.temp }}/preview.png

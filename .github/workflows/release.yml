@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)*([+-][A-Za-z0-9.-]+)?$ ]]
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: refs/tags/${{ env.TAG }}
           persist-credentials: false
@@ -55,7 +55,7 @@ jobs:
         if: steps.android.outputs.enabled == 'true'
         run: |
           export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
           python3 android/build.py "$TAG"
       - name: Sign and verify Network Builder
