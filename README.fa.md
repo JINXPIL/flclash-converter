@@ -1,62 +1,49 @@
 <p align="center">
-  <a href="/README.en.md">🇺🇸 English</a> •
-  <a href="/README.md">🇷🇺 Русский</a> •
-  <a href="/README.zh.md">🇨🇳 简体中文</a> •
-  <a href="/README.zh-TW.md">🇹🇼 繁體中文</a> •
-  <a href="/README.fa.md"><b>🇮🇷 فارسی</b></a> •
-  <a href="/README.es.md">🇪🇸 Español</a>
+  <a href="./README.en.md">🇺🇸 English</a> •
+  <a href="./README.md">🇷🇺 Русский</a> •
+  <a href="./README.zh.md">🇨🇳 简体中文</a> •
+  <a href="./README.zh-TW.md">🇹🇼 繁體中文</a> •
+  <a href="./README.fa.md"><b>🇮🇷 فارسی</b></a> •
+  <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/JINXPIL/flclash-converter/releases">
-    <img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=for-the-badge&logo=github&color=181717" alt="Release">
-  </a>
-  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest">
-    <img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=for-the-badge&color=brightgreen" alt="Downloads">
-  </a>
-  <a href="https://opensource.org/licenses/MIT">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License">
-  </a>
-  <a href="https://github.com/JINXPIL/flclash-converter/stargazers">
-    <img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=for-the-badge&color=yellow" alt="Stars">
-  </a>
-</p>
+# Network Builder v17.09 ULTRA
 
-<h1 align="center">⚡ Network Builder v17.05 ULTRA</h1>
+با Network Builder می‌توانید از پیوندها، فایل‌ها و اشتراک‌ها برای FlClash و سایر برنامه‌ها پیکربندی بسازید و نتیجه را در مرورگر بررسی و ویرایش کنید.
 
-<p align="center">
-  <b>ابزار تحت وب فوق‌العاده قدرتمند و ۱۰۰٪ محلی برای مدیریت پایگاه‌های داده عظیم سرورهای پروکسی.</b><br>
-  <i>تجزیه، تبدیل و بهینه‌سازی پیشرفته پیکربندی‌ها برای FlClash، Exclave، Sing-box، Clash Meta، Throne و محیط موبایل PWA و نصب پروفایل با ۱ کلیک برای INCY / HAPP.</i>
-</p>
+**[باز کردن در مرورگر](https://jinxpil.github.io/flclash-converter/)** · **[دانلود نسخه](https://github.com/JINXPIL/flclash-converter/releases/latest)**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white" alt="JSON">
-  <img src="https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white" alt="YAML">
-</p>
+## شروع سریع
 
-<p align="center">
-  <a href="https://jinxpil.github.io/flclash-converter/">
-    <img src="https://img.shields.io/badge/🚀_اجرای_نسخه_ULTRA-0052FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Web Version">
-  </a>
-  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">
-    <img src="https://img.shields.io/badge/🔮_INCY_CONFIG_TOOL-8A2BE2?style=for-the-badge&logo=pwa&logoColor=white" alt="Open INCY Tool">
-  </a>
-  <a href="https://jinxpil.github.io/flclash-converter/install.html">
-    <img src="https://img.shields.io/badge/⚡_نصب_با_۱_کلیک-238636?style=for-the-badge&logo=github&logoColor=white" alt="Install profile">
-  </a>
-</p>
+1. فایل را در کادر ورودی رها کنید یا در هر خط یک پیوند وارد کنید. برای پیوند ریشهٔ مخزن، شاخه و مسیر فایل را مشخص کنید.
+2. برای دریافت گره‌های جداگانه «دانلود و استخراج گره‌ها» را انتخاب کنید. برای نگه داشتن نشانی اشتراک در YAML، گزینهٔ «افزودن اشتراک به پیکربندی» و یکی از الگوهای داخلی FlClash را انتخاب کنید.
+3. دکمهٔ زیر کادر ورودی را بزنید. گزارش را بخوانید، قالب خروجی را انتخاب کنید و پیش از دانلود نتیجه را بررسی کنید.
+
+## تغییرات نسخهٔ v17.09
+
+- حداکثر چهار منبع هم‌زمان پردازش می‌شوند. اگر یکی از منابع خطا بدهد، پردازش بقیه ادامه می‌یابد. با «توقف» دانلودهای جاری لغو می‌شوند.
+- الگوهای داخلی دیگر اشتراک از پیش تعیین‌شده ندارند. پیش از به‌روزرسانی منابع خود را بررسی کنید و اشتراک‌های موردنیاز را دستی اضافه کنید.
+- پیام‌ها و راهنمای هر شش زبان رابط کاربری به‌روز شده‌اند. چینش رابط فارسی اکنون راست‌به‌چپ است.
+
+## قالب‌های ورودی
+
+- **پیوند فایل‌ها** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
+- **منابع دیگر** · GitHub Gist, Pastebin, Rentry, Dropbox
+- **پیوند گره‌ها** · VLESS, VMess, Trojan, Hysteria2 (hy2), Shadowsocks, ShadowsocksR
+- **فایل و متن** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
+
+حجم هر فایل راه دور حداکثر ۱۲ مگابایت و مهلت دانلود ۱۵ ثانیه است. اگر مرورگر به دلیل CORS درخواست را مسدود کرد، فایل را دستی دانلود و در برنامه باز کنید.
+
+> [!IMPORTANT]
+> پردازش داده‌ها در مرورگر انجام می‌شود. صفحه وابستگی‌های خارجی را بارگیری و نسخه‌ها را در GitHub بررسی می‌کند. دانلود و آزمایش گره‌ها با سرورهای مربوط ارتباط برقرار می‌کند. برای تشخیص کشور، نشانی گره به GeoJS ارسال می‌شود. پیوندهای خصوصی، کدهای QR و گزارش‌ها را منتشر نکنید.
+
+---
 
 <p align="center">
   🛠️ <b>اکوسیستم پروژه‌های سازنده:</b><br>
   🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>استقرار خودکار 3x-ui + VLESS Reality + BBR + ضد نشت روی سرور ابری خام در ۱ دقیقه</i><br>
   🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>تحلیل‌گر و اعتبارسنج هوشمند پیکربندی‌های شبکه پروکسی</i>
 </p>
-
-> [!IMPORTANT]
-> **اعتماد صفر و حفظ حریم خصوصی (Zero-Trust & Privacy First).** تمامی محاسبات به‌صورت کاملاً محلی در مرورگر شما انجام می‌شود. هیچ داده‌ای از دستگاه شما خارج نمی‌شود. این ابزار صرفاً برای اهداف آموزشی و بررسی پروتکل‌های شبکه توسعه داده شده است.
 
 ---
 
@@ -116,34 +103,6 @@
     </picture>
   </a>
 </p>
-
----
-
-### 🔥 تغییرات نسخه 17.05 ULTRA (بهینه‌سازی ترافیک بالا)
-
-* 👑 **یکپارچگی با Throne:** پشتیبانی کامل از ایجاد و انتشار پروفایل‌های مسیریابی رمزگذاری‌شده (`throne://`) برای کلاینت مدرن Throne.
-* 🌐 **پشتیبانی گسترده از پروتکل‌ها:** تجزیه و تبدیل کامل **VMess، Hysteria 2 (hy2)، Shadowsocks (SS) و ShadowsocksR (SSR)**.
-* 🚀 **معماری HighLoad:** پردازش ناهمگام و مجازی‌سازی DOM جهت پاکسازی و حذف تکراری‌ها در میان **بیش از ۲۵۰٬۰۰۰ نود** در چند میلی‌ثانیه بدون افت سرعت مرورگر.
-* 🛡️ **پالایشگر قدرتمند YAML:** حذف خودکار خطاهای ناشی از لیست‌های عمومی (کاراکترهای مخفی ASCII، الگوریتم‌های نامعتبر `2022-blake3` و کلمات عبور خالی).
-* ⚙️ **رفع مشکل قطعی و Timeout:** سازگاری کامل با استانداردهای سخت‌گیرانه هسته Mihomo (تنظیم `alpn`، `skip-cert-verify: true`، `servername` و Fake-IP DNS بهینه‌شده).
-* 🎨 **رابط کاربری ارتقایافته:** حالت تاریک/روشن مجزا و **کلید "حالت اشتراک"** برای درج مستقیم لینک‌های خام در بخش `proxy-providers`.
-
----
-
-### 🔌 پروتکل‌های پشتیبانی‌شده
-
-<table align="center" width="100%">
-  <tr>
-    <td align="center">🛡️ <b>VLESS / VMess</b><br>Reality & Vision</td>
-    <td align="center">⚡ <b>Hysteria 2</b><br>سرعت فوق‌العاده</td>
-    <td align="center">🐎 <b>Trojan</b><br>پروتکل نامرئی</td>
-  </tr>
-  <tr>
-    <td align="center">🔒 <b>WireGuard</b><br>VPN بومی</td>
-    <td align="center">🌐 <b>SS / SSR</b><br>Shadowsocks</td>
-    <td align="center">🔌 <b>TUIC / Socks5 / HTTP</b><br>پشتیبانی کامل</td>
-  </tr>
-</table>
 
 ---
 

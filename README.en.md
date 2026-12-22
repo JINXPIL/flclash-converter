@@ -1,62 +1,49 @@
 <p align="center">
-  <a href="/README.en.md"><b>🇺🇸 English</b></a> •
-  <a href="/README.md">🇷🇺 Русский</a> •
-  <a href="/README.zh.md">🇨🇳 简体中文</a> •
-  <a href="/README.zh-TW.md">🇹🇼 繁體中文</a> •
-  <a href="/README.fa.md">🇮🇷 فارسی</a> •
-  <a href="/README.es.md">🇪🇸 Español</a>
+  <a href="./README.en.md"><b>🇺🇸 English</b></a> •
+  <a href="./README.md">🇷🇺 Русский</a> •
+  <a href="./README.zh.md">🇨🇳 简体中文</a> •
+  <a href="./README.zh-TW.md">🇹🇼 繁體中文</a> •
+  <a href="./README.fa.md">🇮🇷 فارسی</a> •
+  <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/JINXPIL/flclash-converter/releases">
-    <img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=for-the-badge&logo=github&color=181717" alt="Release">
-  </a>
-  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest">
-    <img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=for-the-badge&color=brightgreen" alt="Downloads">
-  </a>
-  <a href="https://opensource.org/licenses/MIT">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License">
-  </a>
-  <a href="https://github.com/JINXPIL/flclash-converter/stargazers">
-    <img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=for-the-badge&color=yellow" alt="Stars">
-  </a>
-</p>
+# Network Builder v17.09 ULTRA
 
-<h1 align="center">⚡ Network Builder v17.05 ULTRA</h1>
+Network Builder turns links, files and subscriptions into configurations for FlClash and other clients. Review and edit the result in your browser.
 
-<p align="center">
-  <b>Extremely powerful and 100% local web tool for managing massive proxy server databases.</b><br>
-  <i>Parsing, converting, and deep optimization of configurations for FlClash, Exclave, Sing-box, Clash Meta, Throne, plus a mobile PWA environment and 1-click profile install for INCY / HAPP.</i>
-</p>
+**[Open in browser](https://jinxpil.github.io/flclash-converter/)** · **[Download release](https://github.com/JINXPIL/flclash-converter/releases/latest)**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white" alt="JSON">
-  <img src="https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white" alt="YAML">
-</p>
+## Quick start
 
-<p align="center">
-  <a href="https://jinxpil.github.io/flclash-converter/">
-    <img src="https://img.shields.io/badge/🚀_OPEN_ULTRA--VERSION-0052FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Web Version">
-  </a>
-  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">
-    <img src="https://img.shields.io/badge/🔮_INCY_CONFIG_TOOL-8A2BE2?style=for-the-badge&logo=pwa&logoColor=white" alt="Open INCY Tool">
-  </a>
-  <a href="https://jinxpil.github.io/flclash-converter/install.html">
-    <img src="https://img.shields.io/badge/⚡_1--CLICK_INSTALL-238636?style=for-the-badge&logo=github&logoColor=white" alt="Install profile">
-  </a>
-</p>
+1. Drop a file into the input area or paste one link per line. For a repository root URL, enter the branch and file path.
+2. Choose “Download and extract nodes” for individual nodes. To keep the subscription URL in YAML, select “Add subscription to configuration” and use a built-in FlClash template.
+3. Click the button below the input. Check the report, choose an export format and review the result before downloading.
+
+## What changed in v17.09
+
+- Import processes up to four sources at once. If one fails, the others continue. Stop cancels active downloads.
+- Built-in templates no longer include third-party subscriptions. Review your sources before upgrading and add the subscriptions you want to keep.
+- All six interface languages have updated prompts and notifications. Persian now uses a right-to-left layout.
+
+## Supported inputs
+
+- **File links** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
+- **Other sources** · GitHub Gist, Pastebin, Rentry, Dropbox
+- **Node links** · VLESS, VMess, Trojan, Hysteria2 (hy2), Shadowsocks, ShadowsocksR
+- **Files and text** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
+
+Remote downloads have a 12 MB limit and a 15-second timeout per file. If CORS blocks a request, download the file yourself and open it in the app.
+
+> [!IMPORTANT]
+> Parsing runs in the browser. The page loads external dependencies and checks versions on GitHub. Downloads and node tests contact the relevant servers. Country detection sends node addresses to GeoJS. Keep private links, QR codes and logs out of public posts.
+
+---
 
 <p align="center">
   🛠️ <b>Author's Project Ecosystem:</b><br>
   🚀 <a href="https://github.com/JINXPIL/xui-bootstrap"><b>xui-bootstrap</b></a> — <i>Automated 3x-ui + VLESS Reality + BBR + Anti-Leak deployment on clean VPS in 1 minute</i><br>
   🤖 <a href="https://github.com/JINXPIL/json-yaml-ai"><b>JSON-YAML-AI</b></a> — <i>Intelligent analyzer and validator for proxy network configurations</i>
 </p>
-
-> [!IMPORTANT]
-> **Zero-Trust & Privacy First.** All computations are performed strictly locally in your browser. No data ever leaves your device. This tool is created solely for educational purposes and in-depth study of network protocols. Provider restrictions causing timeouts during subscription updates are easily bypassed by local profile copying.
 
 ---
 
@@ -116,34 +103,6 @@ In addition to the global converter, the project includes a **dedicated offline 
     </picture>
   </a>
 </p>
-
----
-
-### 🔥 What's New in Version 17.05 ULTRA? (The HighLoad Perfection)
-
-* 👑 **Throne Integration:** Native support for generating and deploying encrypted routing profiles (`throne://`) for the modern Throne desktop client.
-* 🌐 **Global Protocol Expansion:** Full parsing and validation support for **VMess, Hysteria 2 (hy2), Shadowsocks (SS), and ShadowsocksR (SSR)**.
-* 🚀 **HighLoad Architecture:** Asynchronous data chunking and `Set`-based lookups with DOM virtualization allow deduplicating and rendering **250,000+ nodes** in milliseconds without UI freezes.
-* 🛡️ **Hardened YAML Sanitizer:** Automatic stripping of corrupt artifacts from public node scrapers (invisible ASCII codes, fake `2022-blake3` ciphers, empty passwords), ensuring 100% valid imports into Mihomo.
-* ⚙️ **Timeout Mitigation:** Engine rewritten to comply with strict Mihomo schema rules (`alpn`, `skip-cert-verify: true`, `servername`, and tuned Fake-IP DNS).
-* 🎨 **Refined UI/UX:** Independent light/dark mode color persistence and **Subscription Mode Toggle** for direct embedding of raw URLs into `proxy-providers`.
-
----
-
-### 🔌 Supported Protocols
-
-<table align="center" width="100%">
-  <tr>
-    <td align="center">🛡️ <b>VLESS / VMess</b><br>Reality & Vision</td>
-    <td align="center">⚡ <b>Hysteria 2</b><br>Brutal Speed</td>
-    <td align="center">🐎 <b>Trojan</b><br>Stealth Protocol</td>
-  </tr>
-  <tr>
-    <td align="center">🔒 <b>WireGuard</b><br>Native VPN</td>
-    <td align="center">🌐 <b>SS / SSR</b><br>Shadowsocks</td>
-    <td align="center">🔌 <b>TUIC / Socks5 / HTTP</b><br>Full Support</td>
-  </tr>
-</table>
 
 ---
 
