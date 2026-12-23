@@ -1,0 +1,53 @@
+name: Docker web
+on:
+  pull_request:
+    paths: ['Dockerfile', '.dockerignore', 'compose.yaml', 'docker/**', '.github/workflows/docker.yml', 'index.html', 'INCY_Tool.html', 'install.html', 'sw.js', 'pwa/**']
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  image:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag || 'preview' }}
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          persist-credentials: false
+      - name: Build and start with restricted permissions
+        run: |
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 90
+          test "$(docker image inspect flclash-converter:local --format '{{.Architecture}}')" = "$ARCH"
+      - name: Test web pages, install files and PWA
+        run: python3 docker/test.py
+      - name: Export image
+        run: |
+          set -euo pipefail
+          docker tag flclash-converter:local "flclash-converter:$TAG"
+          docker save "flclash-converter:$TAG" | gzip -1 > "flclash-converter-$TAG-linux-$ARCH.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-${{ matrix.arch }}
+          path: flclash-converter-*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: |
+          docker compose logs --tail 20
+          docker compose down

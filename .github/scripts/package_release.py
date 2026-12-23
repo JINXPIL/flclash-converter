@@ -42,15 +42,17 @@ docs = ["README.md", "README.en.md", "README.es.md", "README.fa.md",
 paths = [Path(p) for p in assets if not p.endswith(".zip")]
 paths += [Path("RELEASING.md"),Path("sw.js"),*sorted(Path("pwa").glob("*.webmanifest")),*sorted(Path("pwa").glob("*.png"))]
 paths += [Path(name) for name in docs]
+paths += [Path(name) for name in ("Dockerfile", ".dockerignore", "compose.yaml",
+    "docker/web.py", "docker/test.py", "docker/nginx.conf", "docker/js-yaml.LICENSE", "docker/yaml.js", "docker/README.md")]
 paths += [Path("Throne") / name.replace("README", "Throne") for name in docs]
-paths += sorted(p for p in Path("media").iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"})
+paths += sorted(p for p in Path("media").iterdir() if p.name.endswith(".tar.gz") or p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"})
 with zipfile.ZipFile(out / f"Network-Builder-{tag}.zip", "x", zipfile.ZIP_DEFLATED) as z:
     for p in paths:
         z.writestr(zipfile.ZipInfo(p.as_posix()), regular(p).read_bytes(), zipfile.ZIP_DEFLATED)
 
 # Only explicitly staged installers for this tag. Never copy binaries from an older release.
 for p in sorted((Path("release-assets") / tag).glob("*")):
-    if p.suffix.lower() in {".apk", ".msi", ".exe", ".dmg", ".deb", ".appimage", ".zip"}:
+    if p.name.endswith(".tar.gz") or p.suffix.lower() in {".apk", ".msi", ".exe", ".dmg", ".deb", ".appimage", ".zip"}:
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", p.name):
             raise SystemExit(f"Use an ASCII asset name without spaces: {p.name}")
         copy(p, p.name)

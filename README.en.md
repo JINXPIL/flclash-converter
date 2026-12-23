@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.13 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.14 ULTRA</h1>
 
 <p align="center">
   Network Builder turns links, files and subscriptions into configurations for FlClash and other clients. Review and edit the result in your browser.
@@ -31,6 +31,10 @@
 | Network Builder | APK | EXE · MSI | AppImage · DEB | DMG |
 | INCY Tool | APK | EXE · MSI | AppImage · DEB | DMG |
 
+**Docker · AMD64 / ARM64**
+
+Run `docker compose up -d --build --wait` in the project folder, then open [localhost:8080](http://localhost:8080/).
+
 Open either web app and choose Install app or Add to Home Screen in your browser. Go online for the first visit.
 
 
@@ -45,7 +49,7 @@ Open either web app and choose Install app or Add to Home Screen in your browser
 
 ### 📱 Android 8 or later
 
-**[Download for Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.13.apk`
+**[Download for Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.14.apk`
 
 Version 17.11 installs alongside the 17.05 APK. Back up your data in the old app before switching. Data is not migrated automatically.
 
@@ -301,10 +305,10 @@ Parsing runs in the browser. The page loads external dependencies and checks ver
 
 To run a page in your browser, download its HTML file under **Assets**. The ZIP contains all three pages, profiles, six READMEs and Throne guides.
 
-- `Network-Builder-17.13.html` · Network Builder
+- `Network-Builder-17.14.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.13.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.14.zip` · HTML + JSON + YAML + README
 
 JSON profiles, DEEPLINK files, Mihomo configurations and the Tauri source archive are also available separately. See `SHA256SUMS.txt` for checksums. Installers are included only when supplied for that version.
 
