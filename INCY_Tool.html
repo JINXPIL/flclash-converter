@@ -7,8 +7,17 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0a0d14" id="theme-color-meta">
 
-    <link rel="manifest" href='data:application/manifest+json;utf8,{"name":"INCY Tool","short_name":"INCY","display":"standalone","background_color":"#0a0d14","theme_color":"#3b82f6"}'>
 
+    <!-- PWA -->
+    <link rel="manifest" href="./pwa/incy.webmanifest">
+    <link rel="apple-touch-icon" href="./pwa/incy-192.png">
+    <script>
+    if (location.protocol === 'https:' || location.hostname === 'localhost') {
+        if ('serviceWorker' in navigator && !window.__TAURI_INTERNALS__ && location.hostname !== 'appassets.androidplatform.net')
+            navigator.serviceWorker.register('./sw.js').catch(console.warn);
+    }
+    </script>
+    <!-- /PWA -->
     <title>INCY Config | Absolute Builder</title>
 
     <style>

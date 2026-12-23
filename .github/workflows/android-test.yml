@@ -2,12 +2,27 @@ name: Android smoke test
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['android/**', 'index.html', 'install.html', '.github/workflows/android-test.yml']
+    paths: ['incy-android/**', 'INCY_Tool.html', 'android/**', 'index.html', 'install.html', '.github/workflows/android-test.yml']
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: android
+            build: build-android
+            package: com.jinxpil.networkbuilder
+            title: Network Builder
+          - dir: incy-android
+            build: build-incy
+            package: io.github.jinxpil.incytool
+            title: INCY
+    env:
+      APP_PACKAGE: ${{ matrix.package }}
+      APP_TITLE: ${{ matrix.title }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -20,9 +35,9 @@ jobs:
           export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
           version=$(python3 -c 'import re,pathlib;print(re.search(r"const APP_VERSION = \"([0-9.]+)\"",pathlib.Path("index.html").read_text())[1])')
-          python3 android/build.py "v$version"
+          python3 ${{ matrix.dir }}/build.py "v$version"
           keytool -genkeypair -alias preview -keyalg RSA -keysize 2048 -validity 2 -dname CN=Test -keystore "$RUNNER_TEMP/test.p12" -storepass android -keypass android
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/test.p12" --ks-pass pass:android --out "$RUNNER_TEMP/test.apk" build-android/unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/test.p12" --ks-pass pass:android --out "$RUNNER_TEMP/test.apk" ${{ matrix.build }}/unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$RUNNER_TEMP/test.apk"
       - name: Enable hardware acceleration
         run: |
@@ -42,7 +57,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: Android-14-preview
+          name: Android-14-preview-${{ matrix.dir }}
           path: |
             ${{ runner.temp }}/preview.png
             ${{ runner.temp }}/screen.xml

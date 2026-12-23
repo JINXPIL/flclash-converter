@@ -1,0 +1,68 @@
+name: Desktop packages
+on:
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/desktop.yml', '.github/scripts/desktop.py', 'incy-tool-tauri.zip']
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [Network-Builder, INCY-Tool]
+        os: [windows-latest, ubuntu-22.04, macos-latest]
+        include:
+          - os: windows-latest
+            bundles: msi
+          - os: ubuntu-22.04
+            bundles: deb,appimage
+          - os: macos-latest
+            bundles: dmg
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      APP: ${{ matrix.app }}
+      TAG: ${{ inputs.tag || 'v17.13' }}
+      CARGO_PROFILE_RELEASE_LTO: 'false'
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare desktop app
+        run: python .github/scripts/desktop.py
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libxdo-dev
+      - run: rustup default stable
+      - run: npm ci
+        working-directory: incy-tool
+      - if: matrix.app == 'Network-Builder'
+        run: npm run icon
+        working-directory: incy-tool
+      - name: Build native bundles
+        working-directory: incy-tool
+        run: npm run build -- --bundles ${{ matrix.bundles }}
+      - name: Collect and verify formats
+        run: python .github/scripts/collect.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.app }}-${{ runner.os }}
+          path: packages/*
+          if-no-files-found: error
+          retention-days: 7

@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.11 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.13 ULTRA</h1>
 
 <p align="center">
   با Network Builder می‌توانید از پیوندها، فایل‌ها و اشتراک‌ها برای FlClash و سایر برنامه‌ها پیکربندی بسازید و نتیجه را در مرورگر بررسی و ویرایش کنید.
@@ -22,6 +22,18 @@
   <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=fa"><img src="https://img.shields.io/badge/%D9%86%D8%B5%D8%A8%20%D9%86%D9%85%D8%A7%DB%8C%D9%87-08795C?style=for-the-badge&logo=github&logoColor=white" alt="نصب نمایه"></a>
 </p>
 
+### نصب برنامه‌ها
+
+[Network Builder ↗](https://jinxpil.github.io/flclash-converter/) · [INCY Tool ↗](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) · **[دانلود برنامه‌ها](https://github.com/JINXPIL/flclash-converter/releases/latest)**
+
+| Web / PWA | Android | Windows x64 | Linux x64 | macOS |
+|---|---|---|---|---|
+| Network Builder | APK | EXE · MSI | AppImage · DEB | DMG |
+| INCY Tool | APK | EXE · MSI | AppImage · DEB | DMG |
+
+نسخهٔ وب را باز کنید و در منوی مرورگر «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را بزنید. برای بار اول به اینترنت نیاز دارید.
+
+
 <p align="center">
   <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%D9%86%D8%B3%D8%AE%D9%87" alt="نسخه"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D9%87%D8%A7" alt="دانلودها"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%D8%B3%D8%AA%D8%A7%D8%B1%D9%87%E2%80%8C%D9%87%D8%A7" alt="ستاره‌ها"></a><br>
   <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=fa">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=fa">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">همهٔ نسخه‌ها</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">گزارش خطا</a>
@@ -33,7 +45,7 @@
 
 ### 📱 اندروید ۸ و بالاتر
 
-**[دانلود برای اندروید](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.11.apk`
+**[دانلود برای اندروید](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.13.apk`
 
 نسخهٔ 17.11 جدا از نسخهٔ 17.05 نصب می‌شود. پیش از تغییر نسخه، از داده‌ها در برنامهٔ قبلی نسخهٔ پشتیبان بگیرید. انتقال خودکار نیست.
 
@@ -289,10 +301,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 برای باز کردن صفحه در مرورگر، فایل HTML آن را از بخش **Assets** دریافت کنید. فایل ZIP شامل هر سه صفحه، نمایه‌ها، شش فایل README و راهنماهای Throne است.
 
-- `Network-Builder-17.11.html` · Network Builder
+- `Network-Builder-17.13.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.11.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.13.zip` · HTML + JSON + YAML + README
 
 نمایه‌های JSON، فایل‌های DEEPLINK، پیکربندی‌های Mihomo و بایگانی کد منبع Tauri جداگانه هم در دسترس‌اند. مقادیر صحت‌سنجی در `SHA256SUMS.txt` آمده‌اند. فقط نصب‌کننده‌های آماده‌شده برای همان نسخه پیوست می‌شوند.
 
