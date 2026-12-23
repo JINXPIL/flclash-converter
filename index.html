@@ -6,7 +6,17 @@
     <meta name="theme-color" content="#0d1117">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Network Builder v17.11 ULTRA</title>
+    <!-- PWA -->
+    <link rel="manifest" href="./pwa/network.webmanifest">
+    <link rel="apple-touch-icon" href="./pwa/network-192.png">
+    <script>
+    if (location.protocol === 'https:' || location.hostname === 'localhost') {
+        if ('serviceWorker' in navigator && !window.__TAURI_INTERNALS__ && location.hostname !== 'appassets.androidplatform.net')
+            navigator.serviceWorker.register('./sw.js').catch(console.warn);
+    }
+    </script>
+    <!-- /PWA -->
+    <title>Network Builder v17.13 ULTRA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -215,7 +225,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.11 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.13 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -1652,7 +1662,7 @@ rules:
     </script>
 
     <script>
-        const APP_VERSION = "17.11";
+        const APP_VERSION = "17.13";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)

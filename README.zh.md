@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.11 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.13 ULTRA</h1>
 
 <p align="center">
   Network Builder 可将链接、文件和订阅转换为适用于 FlClash 等客户端的配置。你可以直接在浏览器中检查和编辑结果。
@@ -22,6 +22,18 @@
   <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=zh-CN"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE-08795C?style=for-the-badge&logo=github&logoColor=white" alt="安装配置"></a>
 </p>
 
+### 应用安装
+
+[Network Builder ↗](https://jinxpil.github.io/flclash-converter/) · [INCY Tool ↗](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) · **[下载应用](https://github.com/JINXPIL/flclash-converter/releases/latest)**
+
+| Web / PWA | Android | Windows x64 | Linux x64 | macOS |
+|---|---|---|---|---|
+| Network Builder | APK | EXE · MSI | AppImage · DEB | DMG |
+| INCY Tool | APK | EXE · MSI | AppImage · DEB | DMG |
+
+打开相应的网页版，在浏览器菜单中选择“安装应用”或“添加到主屏幕”。首次打开需要联网。
+
+
 <p align="center">
   <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%E7%89%88%E6%9C%AC" alt="版本"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0" alt="下载次数"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%E6%98%9F%E6%A0%87" alt="星标"></a><br>
   <a href="https://jinxpil.github.io/flclash-converter/">Network Builder</a> · <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html">INCY Config Tool</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=zh-CN">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=zh-CN">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">所有版本</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">报告问题</a>
@@ -33,7 +45,7 @@
 
 ### 📱 Android 8 及以上版本
 
-**[下载 Android 版](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.11.apk`
+**[下载 Android 版](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.13.apk`
 
 17.11 版会与 17.05 版并存。切换前请在旧应用中备份数据。数据不会自动迁移。
 
@@ -289,10 +301,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 在 **Assets** 中下载所需的 HTML 文件并用浏览器打开。ZIP 包含三个页面、配置、六种语言的 README 和 Throne 指南。
 
-- `Network-Builder-17.11.html` · Network Builder
+- `Network-Builder-17.13.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.11.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.13.zip` · HTML + JSON + YAML + README
 
 也可以单独下载 JSON 配置、DEEPLINK 文件、Mihomo 配置和 Tauri 源码压缩包。校验值见 `SHA256SUMS.txt`。仅当本版本提供了安装包时，才会附加安装包。
 

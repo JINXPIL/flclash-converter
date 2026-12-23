@@ -40,7 +40,7 @@ for source, target in assets.items():
 docs = ["README.md", "README.en.md", "README.es.md", "README.fa.md",
         "README.zh.md", "README.zh-TW.md"]
 paths = [Path(p) for p in assets if not p.endswith(".zip")]
-paths.append(Path("RELEASING.md"))
+paths += [Path("RELEASING.md"),Path("sw.js"),*sorted(Path("pwa").glob("*.webmanifest")),*sorted(Path("pwa").glob("*.png"))]
 paths += [Path(name) for name in docs]
 paths += [Path("Throne") / name.replace("README", "Throne") for name in docs]
 paths += sorted(p for p in Path("media").iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"})

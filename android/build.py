@@ -11,11 +11,12 @@ version=tag[1:]
 major,minor,patch=([int(x) for x in version.split('.')]+[0])[:3]
 code=major*10000+minor*100+patch
 if code<=0: raise SystemExit('Invalid Android versionCode')
-sdk=Path(os.environ['ANDROID_HOME']).resolve()
+desktop=os.environ.get('NB_DESKTOP')=='1'
+sdk=Path(os.environ.get('ANDROID_HOME','.')).resolve()
 tools=Path(os.getenv('NB_BUILD_TOOLS',sdk/'build-tools/35.0.0')).resolve()
 platform=Path(os.getenv('NB_ANDROID_JAR',sdk/'platforms/android-35/android.jar')).resolve()
 exe='.exe' if os.name=='nt' else ''
-java=Path(os.environ['JAVA_HOME'])/'bin'
+java=Path(os.environ.get('JAVA_HOME','.'))/'bin'
 def run(*args):
     subprocess.run([str(x) for x in args],check=True)
 out=root/'build-android'
@@ -32,8 +33,9 @@ dependency('LICENSE','https://cdn.jsdelivr.net/npm/js-yaml@4.1.1/LICENSE','a07bc
 installer=Path('install.html').read_text(encoding='utf8')
 qr=installer.split('const QR =',1)[1].split('</script>',1)[0]
 (assets/'qr.js').write_text('const QR ='+qr,encoding='utf8')
-shutil.copyfile('android/native.js',assets/'native.js')
+shutil.copyfile('desktop/save.js' if desktop else 'android/native.js',assets/'native.js')
 html=Path('index.html').read_text(encoding='utf8')
+html=re.sub(r'<!-- PWA -->.*?<!-- /PWA -->','',html,flags=re.S)
 html=re.sub(r'Network Builder v[0-9.]+ ULTRA','Network Builder '+tag+' ULTRA',html)
 html=re.sub(r'v[0-9.]+ ULTRA</span>',tag+' ULTRA</span>',html)
 html=re.sub(r'const APP_VERSION = "[^"]+";',f'const APP_VERSION = "{version}";',html)
@@ -46,6 +48,10 @@ html=html[:start]+"document.getElementById('qrCanvas').innerHTML=QR.toSvg(proxy.
 html=html.replace('<head>',"""<head>
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https: wss:; img-src data: blob:; frame-src 'none'; base-uri 'none'; form-action 'none'">""",1)
 assert all(f'src="/{n}.js"' in html for n in ('native','qr','yaml')) and 'src="https://' not in html
+if desktop:
+    html=re.sub('<meta http-equiv="Content-Security-Policy"[^>]+>', '', html)
+    (assets/'index.html').write_text(html,encoding='utf8')
+    sys.exit(0)
 (assets/'index.html').write_text(html,encoding='utf8')
 aapt=tools/('aapt2'+exe)
 run(aapt,'compile','--dir','android/res','-o',out/'res.zip')

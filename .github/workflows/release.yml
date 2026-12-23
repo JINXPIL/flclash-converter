@@ -7,23 +7,53 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing version tag (e.g. v17.10)
+        description: Existing version tag (e.g. v17.13)
         required: true
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-assets-${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
-  package:
+  desktop:
+    uses: ./.github/workflows/desktop.yml
+    with:
+      tag: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+  android:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Network-Builder
+            dir: android
+            build: build-android
+            package: com.jinxpil.networkbuilder
+            alias: network-builder
+            store: NB_ANDROID_KEYSTORE_BASE64
+            password: NB_ANDROID_KEYSTORE_PASSWORD
+            cert: 996c009d56e24febb4c39ae60fd315b5825d3699f74983e9a2a9f8201b8de366
+          - app: INCY-Tool
+            dir: incy-android
+            build: build-incy
+            package: io.github.jinxpil.incytool
+            alias: incy-tool
+            store: INCY_ANDROID_KEYSTORE_BASE64
+            password: INCY_ANDROID_KEYSTORE_PASSWORD
+            cert: 045e03f403873dc77d0a6d676716269c5dba63547fecef4df30f8378b969eaae
     env:
       TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+      APP: ${{ matrix.app }}
+      APP_DIR: ${{ matrix.dir }}
+      BUILD_DIR: ${{ matrix.build }}
+      ALIAS: ${{ matrix.alias }}
+      PACKAGE: ${{ matrix.package }}
+      CERT: ${{ matrix.cert }}
     steps:
       - name: Validate tag
         shell: bash
@@ -37,16 +67,16 @@ jobs:
         id: android
         shell: bash
         env:
-          STORE: ${{ secrets.NB_ANDROID_KEYSTORE_BASE64 }}
-          PASS: ${{ secrets.NB_ANDROID_KEYSTORE_PASSWORD }}
+          STORE: ${{ secrets[matrix.store] }}
+          PASS: ${{ secrets[matrix.password] }}
         run: |
           set -euo pipefail
           if [[ -z "$STORE" && -z "$PASS" ]]; then
-            echo "::warning::No Android secrets configured. Packaging web files only."
+            echo "::warning::No Android secrets configured. Skipping this APK."
           elif [[ -z "$STORE" || -z "$PASS" ]]; then
-            echo "::error::Both NB_ANDROID_KEYSTORE_BASE64 and NB_ANDROID_KEYSTORE_PASSWORD are required."
+            echo "::error::Both signing secrets are required."
             exit 1
-          elif [[ -f android/build.py && "$TAG" =~ ^v[0-9]{1,3}\.[0-9]{1,2}(\.[0-9]{1,2})?$ ]]; then
+          elif [[ -f $APP_DIR/build.py && "$TAG" =~ ^v[0-9]{1,3}\.[0-9]{1,2}(\.[0-9]{1,2})?$ ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "::warning::Android requires a supported source tree and a numeric vMAJOR.MINOR[.PATCH] tag."
@@ -57,13 +87,13 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-          python3 android/build.py "$TAG"
-      - name: Sign and verify Network Builder
+          python3 $APP_DIR/build.py "$TAG"
+      - name: Sign and verify app
         if: steps.android.outputs.enabled == 'true'
         shell: bash
         env:
-          STORE: ${{ secrets.NB_ANDROID_KEYSTORE_BASE64 }}
-          PASS: ${{ secrets.NB_ANDROID_KEYSTORE_PASSWORD }}
+          STORE: ${{ secrets[matrix.store] }}
+          PASS: ${{ secrets[matrix.password] }}
         run: |
           set -euo pipefail
           umask 077
@@ -74,14 +104,43 @@ jobs:
           build="$ANDROID_HOME/build-tools/35.0.0"
           dest="release-assets/$TAG"
           mkdir -p "$dest"
-          apk="$dest/Network-Builder-${TAG#v}.apk"
+          apk="$dest/${APP}-${TAG#v}.apk"
           [[ ! -e "$apk" ]] || { echo "::error::Remove the manually staged APK of the same name."; exit 1; }
-          "$build/apksigner" sign --ks "$key" --ks-key-alias network-builder --ks-pass env:PASS --key-pass env:PASS --v4-signing-enabled false --out "$apk" build-android/unsigned.apk
+          "$build/apksigner" sign --ks "$key" --ks-key-alias "$ALIAS" --ks-pass env:PASS --key-pass env:PASS --v4-signing-enabled false --out "$apk" "$BUILD_DIR/unsigned.apk"
           unset PASS
           "$build/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/cert.txt"
-          grep -Fxq 'Signer #1 certificate SHA-256 digest: 996c009d56e24febb4c39ae60fd315b5825d3699f74983e9a2a9f8201b8de366' "$RUNNER_TEMP/cert.txt"
+          grep -Fxq "Signer #1 certificate SHA-256 digest: $CERT" "$RUNNER_TEMP/cert.txt"
           "$build/aapt" dump badging "$apk" > "$RUNNER_TEMP/info.txt"
-          grep -F "package: name='com.jinxpil.networkbuilder'" "$RUNNER_TEMP/info.txt" | grep -F "versionName='${TAG#v}'"
+          grep -F "package: name='$PACKAGE'" "$RUNNER_TEMP/info.txt" | grep -F "versionName='${TAG#v}'"
+      - uses: actions/upload-artifact@v4
+        if: steps.android.outputs.enabled == 'true'
+        with:
+          name: apk-${{ matrix.app }}
+          path: release-assets/${{ env.TAG }}/${{ matrix.app }}-*.apk
+          if-no-files-found: error
+          retention-days: 7
+  package:
+    needs: [desktop, android]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+    steps:
+      - name: Validate tag
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)*([+-][A-Za-z0-9.-]+)?$ ]]
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '{desktop-*,apk-*}'
+          merge-multiple: true
+          path: release-assets/${{ env.TAG }}
       - name: Build files from the tagged revision
         run: python3 .github/scripts/package_release.py "$TAG"
       - name: Attach files or prepare a draft
@@ -104,7 +163,13 @@ jobs:
             fi
             gh release upload "$TAG" "$file"
           done
-          if ! jq -e '.assets[] | select(.name == "SHA256SUMS.txt")' "$RUNNER_TEMP/assets.json" >/dev/null; then
-            gh release upload "$TAG" release-files/SHA256SUMS.txt
+          # Preserve manually uploaded files and hash what GitHub actually serves.
+          gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -s -e --arg tag "$TAG" 'add | map(select(.tag_name == $tag)) | first' > "$RUNNER_TEMP/actual.json"
+          if [[ -f .github/scripts/checksums.py ]]; then
+            python3 .github/scripts/checksums.py "$RUNNER_TEMP/actual.json"
+          else
+            echo "::warning::Legacy release. Keeping the original checksums."
+            exit 0
           fi
+          gh release upload "$TAG" release-files/SHA256SUMS.txt --clobber
           gh release view "$TAG" --json url,assets --jq '.url, (.assets[].name)' >> "$GITHUB_STEP_SUMMARY"
