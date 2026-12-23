@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.13 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.14 ULTRA</h1>
 
 <p align="center">
   با Network Builder می‌توانید از پیوندها، فایل‌ها و اشتراک‌ها برای FlClash و سایر برنامه‌ها پیکربندی بسازید و نتیجه را در مرورگر بررسی و ویرایش کنید.
@@ -31,6 +31,10 @@
 | Network Builder | APK | EXE · MSI | AppImage · DEB | DMG |
 | INCY Tool | APK | EXE · MSI | AppImage · DEB | DMG |
 
+**Docker · AMD64 / ARM64**
+
+در پوشهٔ پروژه دستور `docker compose up -d --build --wait` را اجرا کنید و سپس [localhost:8080](http://localhost:8080/) را باز کنید.
+
 نسخهٔ وب را باز کنید و در منوی مرورگر «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را بزنید. برای بار اول به اینترنت نیاز دارید.
 
 
@@ -45,7 +49,7 @@
 
 ### 📱 اندروید ۸ و بالاتر
 
-**[دانلود برای اندروید](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.13.apk`
+**[دانلود برای اندروید](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.14.apk`
 
 نسخهٔ 17.11 جدا از نسخهٔ 17.05 نصب می‌شود. پیش از تغییر نسخه، از داده‌ها در برنامهٔ قبلی نسخهٔ پشتیبان بگیرید. انتقال خودکار نیست.
 
@@ -301,10 +305,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 برای باز کردن صفحه در مرورگر، فایل HTML آن را از بخش **Assets** دریافت کنید. فایل ZIP شامل هر سه صفحه، نمایه‌ها، شش فایل README و راهنماهای Throne است.
 
-- `Network-Builder-17.13.html` · Network Builder
+- `Network-Builder-17.14.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.13.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.14.zip` · HTML + JSON + YAML + README
 
 نمایه‌های JSON، فایل‌های DEEPLINK، پیکربندی‌های Mihomo و بایگانی کد منبع Tauri جداگانه هم در دسترس‌اند. مقادیر صحت‌سنجی در `SHA256SUMS.txt` آمده‌اند. فقط نصب‌کننده‌های آماده‌شده برای همان نسخه پیوست می‌شوند.
 
