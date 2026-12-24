@@ -58,7 +58,7 @@ run(aapt,'compile','--dir','android/res','-o',out/'res.zip')
 run(aapt,'link','-I',platform,'--manifest','android/AndroidManifest.xml','--version-name',version,'--version-code',code,'-A',assets,'-o',out/'base.apk',out/'res.zip')
 classes=out/'classes'
 classes.mkdir()
-run(java/('javac'+exe),'-encoding','UTF-8','--release','8','-classpath',platform,'-d',classes,'android/MainActivity.java')
+run(java/('javac'+exe),'-encoding','UTF-8','--release','8','-classpath',platform,'-d',classes,'android/MainActivity.java','android/common/Mobile.java')
 run(java/('java'+exe),'-cp',tools/'lib/d8.jar','com.android.tools.r8.D8','--min-api','26','--lib',platform,'--output',out,*classes.rglob('*.class'))
 with zipfile.ZipFile(out/'base.apk','a') as apk: apk.write(out/'classes.dex','classes.dex',zipfile.ZIP_DEFLATED)
 run(tools/('zipalign'+exe),'-f','4',out/'base.apk',out/'unsigned.apk')

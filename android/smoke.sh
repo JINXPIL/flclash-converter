@@ -9,6 +9,7 @@ for i in {1..12}; do
   adb shell uiautomator dump /sdcard/screen.xml || continue
   adb exec-out cat /sdcard/screen.xml > "$RUNNER_TEMP/screen.xml"
   if grep -Fq "$APP_TITLE" "$RUNNER_TEMP/screen.xml" && grep -q 'android.webkit.WebView' "$RUNNER_TEMP/screen.xml"; then
+    python3 android/mobile_test.py
     exit 0
   fi
 done

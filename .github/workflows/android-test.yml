@@ -61,5 +61,8 @@ jobs:
           path: |
             ${{ runner.temp }}/preview.png
             ${{ runner.temp }}/screen.xml
+            ${{ runner.temp }}/mobile.xml
+            ${{ runner.temp }}/landscape.png
+            ${{ runner.temp }}/update.png
           retention-days: 7
           if-no-files-found: warn
