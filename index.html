@@ -259,6 +259,23 @@ html.pc .header-actions button {padding:5px 8px;font-size:12px;min-height:34px}
 @media(max-width:960px){
  .header-actions .tooltip:not(:hover) .tooltiptext {display:none}.header-actions .tooltip .tooltiptext {position:fixed;left:50%;right:auto;transform:translateX(-50%);margin:0;top:auto;bottom:10px;width:min(75vw,320px);z-index:20}
 }
+@media (hover:none), (pointer:coarse) {
+ .header-actions .tooltip .tooltiptext {display:none!important}
+ .container button, .container select, .container h2 {font-family:system-ui,sans-serif}
+}
+@media (max-width:600px) {
+ .container h2>div:first-child {display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+ .container h2>div:first-child span {white-space:nowrap;font-size:12px!important}
+ .container h2 .badges-wrapper {width:100%;gap:5px}
+ .badges-wrapper #langSwitcher {flex:1 1 98px;width:auto;min-width:0;padding:7px}
+}
+@media (min-width:601px){
+ html.pc .container h2 {gap:5px;font-size:18px}
+ html.pc .container h2 .badges-wrapper {gap:4px}
+ html.pc #langSwitcher {width:auto;padding:6px;max-width:135px}
+ html.pc .container h2>div:first-child span {font-size:12px!important}
+ html.pc .header-actions {margin-top:0}
+}
 #configPane {min-width:0}
 #configPane.focused {position:fixed;inset:0;background:var(--container-bg);display:flex;flex-direction:column;z-index:90;padding:5px;max-height:100dvh;box-sizing:border-box}
 #configPane.focused .editor-header {margin:0 0 5px;gap:3px}
