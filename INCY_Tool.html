@@ -348,7 +348,51 @@ body {padding:12px 10px 24px;min-height:100dvh}
 @media(max-height:230px){.fullscreen .fs-header {display:flex}}
 #extraTools .toolbar-btn {min-height:38px}
 
-    </style>
+    html.pc body {overflow:hidden!important;padding:0}
+html.pc body .container {
+ --edge:var(--border-gray,var(--border-color));--tint:var(--accent-blue,var(--primary-color));
+ --surface:var(--bg-card,var(--container-bg));--canvas:var(--bg-body,var(--input-bg));
+ position:fixed;inset:0;display:grid;grid-template-columns:52px auto minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:0;
+ background:var(--canvas);border:0;border-radius:0;margin:0;width:100%;max-width:none;
+ height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ box-sizing:border-box;box-shadow:none
+}
+html.pc .container>.screen-tools {grid-column:1/-1;grid-row:1;display:flex;justify-content:flex-end;align-items:center;margin:0;padding:4px 6px;gap:4px;background:var(--surface);border-bottom:1px solid var(--edge)}
+html.pc .screen-tools::before {content:'INCY Tool';color:var(--tint);font:bold 13px system-ui;margin-inline-end:auto}
+html.pc .screen-tools button {flex:none;width:auto;font-size:12px;min-height:34px;padding:4px 7px;border-radius:6px;margin:0}
+html.pc #deskRail {grid-column:1;grid-row:2;display:flex;flex-direction:column;overflow:auto;gap:3px;padding:4px 2px;background:var(--surface);border-inline-end:1px solid var(--edge)}
+#deskRail button {flex:none;display:grid;place-content:center;gap:3px;width:100%;min-height:51px;border:0;border-radius:6px;margin:0;padding:2px;background:transparent;color:inherit;font:500 10px system-ui;overflow-wrap:anywhere;cursor:pointer}
+#deskRail button b {font:600 19px/21px monospace}
+#deskRail button[aria-pressed=true] {background:var(--canvas);color:var(--tint);box-shadow:inset 3px 0 var(--tint)}
+html.pc #deskPanel {grid-column:2;grid-row:2;overflow:auto;overscroll-behavior:contain;width:clamp(268px,34vw,420px);box-sizing:border-box;padding:8px;background:var(--canvas);border-inline-end:1px solid var(--edge)}
+#deskPanel[hidden],#deskPanel section[hidden]{display:none!important}
+#deskPanel section>* {min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 10px}
+#deskPanel button {overflow-wrap:anywhere;white-space:normal;min-width:0}
+@media(max-width:619px){
+ html.pc #deskPanel {grid-column:2/4;width:100%;z-index:5}
+ html.pc .container:has(#deskPanel:not([hidden]))>.deskEditor {visibility:hidden}
+}
+@media(max-height:400px){#deskRail button {min-height:41px;gap:0}}
+@media(max-width:359px){html.pc .screen-tools::before{font-size:11px}}
+
+html.pc .container>#editorBlockWrapper:not(.fullscreen) {grid-column:3;grid-row:2;position:static;display:flex!important;flex-direction:column;min-height:0;min-width:0;gap:0;padding:4px;margin:0;border:0;border-radius:0}
+html.pc #editorBlockWrapper:not(.fullscreen) .editor-container {height:auto!important;flex:1;min-height:0;margin:0;border-radius:6px}
+html.pc .editor-workspace {flex:1;min-height:0;height:auto!important}
+html.pc .resizer,html.pc #edBadge {display:none}
+html.pc .fs-header,html.pc .editor-actions,html.pc .toolbar {margin:0;gap:4px;padding:3px}
+html.pc #profileNameInput {padding:2px;margin:0;font-size:13px;width:100%}
+html.pc #editorBlockWrapper :is(.toolbar-btn,.editor-actions button,#btnToggleFs) {font-size:12px!important;min-height:34px;padding:4px!important}
+html.pc #deskPanel .main-header {position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+html.pc #deskPanel .main-header-content {flex-basis:100%;order:-1}
+html.pc #deskPanel .icon-btn {position:static;transform:none}
+html.pc #deskPanel .format-tabs {display:flex;flex-wrap:wrap}
+html.pc #deskPanel .card {padding:8px}
+html.pc #deskPanel .abs-buttons {position:static;display:flex;flex-wrap:wrap;gap:4px}
+html.pc #deskPanel .abs-buttons button {flex:auto;padding:6px}
+html.pc #deskPanel .platform-box>div:first-child {flex-direction:column;align-items:stretch!important}
+
+</style>
 </head>
 <body>
 
@@ -388,7 +432,7 @@ body {padding:12px 10px 24px;min-height:100dvh}
         </div>
 
         <!-- РЕДАКТОР КОДА -->
-        <div id="editorBlockWrapper" class="card">
+        <div id="editorBlockWrapper" class="card deskEditor">
 
             <div id="fsHeader" class="fs-header">
                 <div class="fs-header-info">
@@ -761,7 +805,70 @@ body {padding:12px 10px 24px;min-height:100dvh}
     let port,requested=false;
     const language=()=>words[root.lang]?root.lang:root.lang.startsWith('zh')?'zh':'en';
     const more=document.getElementById('moreTools');
+    const captions={
+        ru:['Код','Ввод','Опции','Экспорт','Перенос','Узлы'],
+        en:['Code','Input','Tools','Export','Wrap','Nodes'],
+        es:['Código','Entrada','Ajustes','Exportar','Ajustar líneas','Nodos'],
+        zh:['代码','输入','工具','导出','自动换行','节点'],
+        'zh-TW':['程式碼','輸入','工具','匯出','自動換行','節點'],
+        fa:['کد','ورودی','ابزار','خروجی','شکستن خط','گره‌ها']
+    };
+    const shell=document.querySelector('.container');
+    const rail=document.createElement('nav'), inspector=document.createElement('aside');
+    rail.id='deskRail'; inspector.id='deskPanel';
+    const wide=matchMedia('(min-width:620px)');
+    const tabs=[[0,'</>',null],[1,'⇥','#step1-card,#historyCard'],[2,'⚙','.main-header'],[3,'⇩','#resultBlockWrapper']];
+    const anchors=new Map();
+    function selectPanel(id){
+        const selected=Number(inspector.dataset.active)===id?0:id;
+        inspector.dataset.active=selected;
+        inspector.hidden=!selected;
+        for(const section of inspector.children) section.hidden=Number(section.dataset.tab)!==selected;
+        for(const button of rail.children) button.setAttribute('aria-pressed',String(Number(button.dataset.tab)===selected));
+        inspector.scrollTop=0;
+    }
+    function workspace(active){
+        if(!active){
+            for(const [element,anchor] of anchors) anchor.replaceWith(element);
+            anchors.clear();
+            rail.remove(); inspector.remove();
+            return;
+        }
+        const tools=pc.parentElement; if(tools.parentElement!==shell){const anchor=document.createComment('tools'); anchors.set(tools,anchor);tools.before(anchor);shell.prepend(tools);}
+        rail.replaceChildren(); inspector.replaceChildren();
+        for(const [id,icon,selectors] of tabs){
+            const button=document.createElement('button');
+            button.type='button';button.dataset.tab=id;
+            button.innerHTML='<b aria-hidden="true"></b><span></span>';
+            button.firstChild.textContent=icon;
+            button.onclick=()=>selectPanel(id);
+            rail.append(button);
+            if(!selectors)continue;
+            const section=document.createElement('section');
+            section.dataset.tab=id;
+            for(const element of shell.querySelectorAll(selectors)){
+                const anchor=document.createComment('mobile');
+                anchors.set(element,anchor);element.before(anchor);section.append(element);
+            }
+            inspector.append(section);
+        }
+        shell.append(rail,inspector);
+        inspector.dataset.active=0;
+        selectPanel(wide.matches?1:0);
+    }
+    wide.addEventListener('change',()=>{
+        if(root.classList.contains('pc'))selectPanel(wide.matches && inspector.hidden?1:0);
+    });
+    function deskLabels(){
+        const names=captions[language()];
+        for(const button of rail.children)button.lastChild.textContent=names[button.dataset.tab];
+        const wrap=document.getElementById('wrapLines');
+        if(wrap)wrap.textContent='↩ '+names[4];
+    }
+
+
     function labels(){
+        deskLabels();
         const [on,off,up,extra]=words[language()];
         pc.textContent='⛶ '+(root.classList.contains('pc')?off:on);
         update.textContent='↻ '+up;
@@ -788,15 +895,16 @@ body {padding:12px 10px 24px;min-height:100dvh}
     }
     window.syncScreen=sync;
     function mode(active) {
+        workspace(active);
         root.classList.toggle('pc',active);
         pc.setAttribute('aria-pressed',String(active)); labels();sync();
     }
     pc.onclick=()=>mode(!root.classList.contains('pc'));
-    window.leavePc=()=>{if(!root.classList.contains('pc'))return false;mode(false);return true};
+    window.leavePc=()=>{if(!root.classList.contains('pc'))return false;if(!inspector.hidden){selectPanel(0);return true;}mode(false);return true};
     document.addEventListener('fullscreenchange',()=>{
         if(!document.fullscreenElement && requested){
             requested=false;
-            root.classList.remove('pc');pc.setAttribute('aria-pressed','false');labels();
+            workspace(false);root.classList.remove('pc');pc.setAttribute('aria-pressed','false');labels();
             if(document.querySelector('#editorBlockWrapper.fullscreen'))closeFullscreen();
         }
     });

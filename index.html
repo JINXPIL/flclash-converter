@@ -16,7 +16,7 @@
     }
     </script>
     <!-- /PWA -->
-    <title>Network Builder v17.15 ULTRA</title>
+    <title>Network Builder v17.16 ULTRA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -287,7 +287,60 @@ html.pc .header-actions button {padding:5px 8px;font-size:12px;min-height:34px}
 #configPane.focused #outputActions button {min-width:0;flex:1 1 124px;padding:6px;font-size:12px;min-height:36px;margin:0}
 @media(max-height:240px){#configPane.focused #outputActions {display:none!important}}
 
-    </style>
+    html.pc body {overflow:hidden!important;padding:0}
+html.pc body .container {
+ --edge:var(--border-gray,var(--border-color));--tint:var(--accent-blue,var(--primary-color));
+ --surface:var(--bg-card,var(--container-bg));--canvas:var(--bg-body,var(--input-bg));
+ position:fixed;inset:0;display:grid;grid-template-columns:52px auto minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:0;
+ background:var(--canvas);border:0;border-radius:0;margin:0;width:100%;max-width:none;
+ height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ box-sizing:border-box;box-shadow:none
+}
+html.pc .container>.screen-tools {grid-column:1/-1;grid-row:1;display:flex;justify-content:flex-end;align-items:center;margin:0;padding:4px 6px;gap:4px;background:var(--surface);border-bottom:1px solid var(--edge)}
+html.pc .screen-tools::before {content:'Builder';color:var(--tint);font:bold 13px system-ui;margin-inline-end:auto}
+html.pc .screen-tools button {flex:none;width:auto;font-size:12px;min-height:34px;padding:4px 7px;border-radius:6px;margin:0}
+html.pc #deskRail {grid-column:1;grid-row:2;display:flex;flex-direction:column;overflow:auto;gap:3px;padding:4px 2px;background:var(--surface);border-inline-end:1px solid var(--edge)}
+#deskRail button {flex:none;display:grid;place-content:center;gap:3px;width:100%;min-height:51px;border:0;border-radius:6px;margin:0;padding:2px;background:transparent;color:inherit;font:500 10px system-ui;overflow-wrap:anywhere;cursor:pointer}
+#deskRail button b {font:600 19px/21px monospace}
+#deskRail button[aria-pressed=true] {background:var(--canvas);color:var(--tint);box-shadow:inset 3px 0 var(--tint)}
+html.pc #deskPanel {grid-column:2;grid-row:2;overflow:auto;overscroll-behavior:contain;width:clamp(268px,34vw,420px);box-sizing:border-box;padding:8px;background:var(--canvas);border-inline-end:1px solid var(--edge)}
+#deskPanel[hidden],#deskPanel section[hidden]{display:none!important}
+#deskPanel section>* {min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 10px}
+#deskPanel button {overflow-wrap:anywhere;white-space:normal;min-width:0}
+@media(max-width:619px){
+ html.pc #deskPanel {grid-column:2/4;width:100%;z-index:5}
+ html.pc .container:has(#deskPanel:not([hidden]))>.deskEditor {visibility:hidden}
+}
+@media(max-height:400px){#deskRail button {min-height:41px;gap:0}}
+@media(max-width:359px){html.pc .screen-tools::before{font-size:11px}}
+
+#configPane.wrap pre#outputEditor {flex:1 1 0;min-width:0;white-space:pre-wrap!important;overflow-wrap:anywhere!important;height:auto!important;max-height:none;overflow:visible}
+#configPane.wrap .code-editor-wrapper {overflow-x:hidden}
+#wrapLines[aria-pressed=true] {border-color:var(--primary-color);color:var(--primary-color);background:color-mix(in srgb,var(--primary-color) 14%,transparent)}
+#configPane .editor-header button {font-size:12px;padding:6px;min-height:34px}
+@media(max-width:600px){
+ #configPane #lineNumbers {min-width:37px;padding:10px 4px!important;font-size:11px!important}
+ #configPane pre#outputEditor {padding:10px 7px!important}
+ #configPane .editor-header>span:first-child {flex-basis:100%}
+}
+html.pc .container>#configPane:not(.focused) {grid-column:3;grid-row:2;display:flex;flex-direction:column;min-height:0;padding:4px}
+html.pc #configPane .editor-header {margin:0 0 4px;gap:4px}
+html.pc #configPane .editor-header>span:first-child {display:none}
+html.pc #configPane .code-editor-wrapper {flex:1;min-height:0;overflow:auto;margin:0}
+html.pc #configPane pre#outputEditor {align-self:flex-start;min-height:100%;height:auto!important;overflow:visible}
+html.pc #configPane #lineNumbers {align-self:flex-start;min-height:100%}
+html.pc #deskPanel :is(.settings-panel,.cards-grid,.header-actions){grid-template-columns:minmax(0,1fr)}
+html.pc #deskPanel .header-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html.pc #deskPanel .input-group {flex-direction:column}
+html.pc #deskPanel section[data-tab="1"] {display:flex;flex-direction:column}
+html.pc #deskPanel section>p {order:1;font-size:11px}
+html.pc #deskPanel .controls-group {flex-direction:row}
+html.pc #deskPanel .badges-wrapper {width:100%;flex-wrap:wrap}
+html.pc #deskPanel #outputActions button {width:100%;flex:auto;margin:0}
+@media(max-width:420px){html.pc #linesCounterBadge {font-size:10px;padding:2px}}
+
+</style>
     
 <style>
 #outputEditor:empty::before{content:attr(data-empty);color:var(--text-muted);pointer-events:none}
@@ -301,7 +354,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.15 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.16 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -420,10 +473,11 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 
         <div id="cardsContainer" class="cards-grid"></div>
 
-        <section id="configPane"><div class="editor-header">
+        <section id="configPane" class="deskEditor wrap"><div class="editor-header">
     <span data-i18n="lblEditor">📝 Конфигурация · правки сохраняются автоматически</span>
     <!-- Счётчик строк в шапке -->
     <button type="button" class="icon-btn" id="focusConfig">⛶</button>
+    <button type="button" class="icon-btn" id="wrapLines" aria-pressed="true"></button>
     <span id="linesCounterBadge" class="status-badge" style="background: var(--border-color); color: var(--text-muted);">Строк · 0</span>
 </div>
 
@@ -1760,13 +1814,80 @@ rules:
     const language=()=>words[root.lang]?root.lang:root.lang.startsWith('zh')?'zh':'en';
     const pane=document.getElementById('configPane'), focusButton=document.getElementById('focusConfig');
     function editor(active){
+        const actions=document.getElementById('outputActions');
+        if(root.classList.contains('pc')){
+            (active?pane:inspector.querySelector('[data-tab="3"]')).append(actions);
+        }
         pane.classList.toggle('focused',active);
         document.body.style.overflow=active?'hidden':'';
         labels();sync();
     }
     focusButton.onclick=()=>editor(!pane.classList.contains('focused'));
     document.addEventListener('keydown',e=>{ if(e.key==='Escape' && pane.classList.contains('focused'))editor(false); });
+    const captions={
+        ru:['Код','Ввод','Опции','Экспорт','Перенос','Узлы'],
+        en:['Code','Input','Tools','Export','Wrap','Nodes'],
+        es:['Código','Entrada','Ajustes','Exportar','Ajustar líneas','Nodos'],
+        zh:['代码','输入','工具','导出','自动换行','节点'],
+        'zh-TW':['程式碼','輸入','工具','匯出','自動換行','節點'],
+        fa:['کد','ورودی','ابزار','خروجی','شکستن خط','گره‌ها']
+    };
+    const shell=document.querySelector('.container');
+    const rail=document.createElement('nav'), inspector=document.createElement('aside');
+    rail.id='deskRail'; inspector.id='deskPanel';
+    const wide=matchMedia('(min-width:620px)');
+    const tabs=[[0,'</>',null],[1,'⇥','.input-group,.btn-convert,.container>p'],[5,'☷','#cardsToolbar,#cardsContainer'],[2,'⚙','h2,.header-actions,.settings-panel,#customTemplateWrapper'],[3,'⇩','#outputActions']];
+    const anchors=new Map();
+    function selectPanel(id){
+        const selected=Number(inspector.dataset.active)===id?0:id;
+        inspector.dataset.active=selected;
+        inspector.hidden=!selected;
+        for(const section of inspector.children) section.hidden=Number(section.dataset.tab)!==selected;
+        for(const button of rail.children) button.setAttribute('aria-pressed',String(Number(button.dataset.tab)===selected));
+        inspector.scrollTop=0;
+    }
+    function workspace(active){
+        if(!active){
+            for(const [element,anchor] of anchors) anchor.replaceWith(element);
+            anchors.clear();
+            rail.remove(); inspector.remove();
+            return;
+        }
+        const tools=pc.parentElement; if(tools.parentElement!==shell){const anchor=document.createComment('tools'); anchors.set(tools,anchor);tools.before(anchor);shell.prepend(tools);}
+        rail.replaceChildren(); inspector.replaceChildren();
+        for(const [id,icon,selectors] of tabs){
+            const button=document.createElement('button');
+            button.type='button';button.dataset.tab=id;
+            button.innerHTML='<b aria-hidden="true"></b><span></span>';
+            button.firstChild.textContent=icon;
+            button.onclick=()=>selectPanel(id);
+            rail.append(button);
+            if(!selectors)continue;
+            const section=document.createElement('section');
+            section.dataset.tab=id;
+            for(const element of shell.querySelectorAll(selectors)){
+                const anchor=document.createComment('mobile');
+                anchors.set(element,anchor);element.before(anchor);section.append(element);
+            }
+            inspector.append(section);
+        }
+        shell.append(rail,inspector);
+        inspector.dataset.active=0;
+        selectPanel(wide.matches?1:0);
+    }
+    wide.addEventListener('change',()=>{
+        if(root.classList.contains('pc'))selectPanel(wide.matches && inspector.hidden?1:0);
+    });
+    function deskLabels(){
+        const names=captions[language()];
+        for(const button of rail.children)button.lastChild.textContent=names[button.dataset.tab];
+        const wrap=document.getElementById('wrapLines');
+        if(wrap)wrap.textContent='↩ '+names[4];
+    }
+
+
     function labels(){
+        deskLabels();
         const [on,off,up,extra]=words[language()];
         pc.textContent='⛶ '+(root.classList.contains('pc')?off:on);
         update.textContent='↻ '+up;
@@ -1794,15 +1915,16 @@ rules:
     }
     window.syncScreen=sync;
     function mode(active) {
+        workspace(active);
         root.classList.toggle('pc',active);
         pc.setAttribute('aria-pressed',String(active)); labels();sync();
     }
     pc.onclick=()=>mode(!root.classList.contains('pc'));
-    window.leavePc=()=>{if(pane.classList.contains('focused')){editor(false);return true;}if(!root.classList.contains('pc'))return false;mode(false);return true};
+    window.leavePc=()=>{if(pane.classList.contains('focused')){editor(false);return true;}if(!root.classList.contains('pc'))return false;if(!inspector.hidden){selectPanel(0);return true;}mode(false);return true};
     document.addEventListener('fullscreenchange',()=>{
         if(!document.fullscreenElement && requested){
             requested=false;
-            root.classList.remove('pc');pc.setAttribute('aria-pressed','false');labels();
+            workspace(false);root.classList.remove('pc');pc.setAttribute('aria-pressed','false');labels();
             if(pane.classList.contains('focused'))editor(false);
         }
     });
@@ -1814,7 +1936,7 @@ rules:
 })();
 </script>
 <script>
-        const APP_VERSION = "17.15";
+        const APP_VERSION = "17.16";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -2968,38 +3090,59 @@ function toggleAppTheme() {
         };
 
         window.autoResize = function(el) {
-            if (!el) return;
+            if (!el || el.id==='outputEditor') return;
             el.style.height = '120px';
             el.style.height = (el.scrollHeight + 2) + 'px';
         };
 
         // Функция пересчёта номеров строк
+    let gutterFrame;
     function updateLineNumbers() {
-    const editor = document.getElementById('outputEditor');
-    const gutter = document.getElementById('lineNumbers');
-    const badge = document.getElementById('linesCounterBadge');
-    if (!editor || !gutter) return;
-
-    // trim() убирает случайные пустые переносы в начале и в самом конце
-    const text = (editor.innerText || '').trim();
-    if (!text) {
-        gutter.innerHTML = '1';
-        if (badge) badge.textContent = countLabel('lines',0);
-        return;
+        cancelAnimationFrame(gutterFrame);
+        gutterFrame=requestAnimationFrame(renderGutter);
     }
+    function renderGutter(){
+        const editor=document.getElementById('outputEditor');
+        const gutter=document.getElementById('lineNumbers');
+        const text=editor.innerText;
+        const lines=text.split(/\r\n?|\n/);
+        document.getElementById('linesCounterBadge').textContent=countLabel('lines',text?lines.length:0);
+        const numbers=document.createDocumentFragment();
+        for(let i=0;i<lines.length;i++){
+            const row=document.createElement('div');
+            row.textContent=i+1;
+            numbers.append(row);
+        }
+        gutter.replaceChildren(numbers);
+        if(!editor.closest('.wrap') || !editor.clientWidth)return;
 
-    const lineCount = text.split(/\r\n|\r|\n/).length;
-
-    let linesHtml = '';
-    for (let i = 1; i <= lineCount; i++) {
-        linesHtml += i + '<br>';
+        // Measure soft wraps without inserting line breaks or moving the caret.
+        const style=getComputedStyle(editor);
+        const mirror=document.createElement('div');
+        mirror.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;contain:layout style paint;direction:ltr';
+        for(const key of ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','whiteSpace','wordBreak','overflowWrap','tabSize'])
+            mirror.style[key]=style[key];
+        mirror.style.width=(editor.getBoundingClientRect().width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))+'px';
+        for(const line of lines){
+            const row=document.createElement('div');
+            row.textContent=line||'\u200b';
+            mirror.append(row);
+        }
+        document.body.append(mirror);
+        const heights=Array.from(mirror.children,row=>row.offsetHeight);
+        mirror.remove();
+        heights.forEach((height,i)=>gutter.children[i].style.height=height+'px');
     }
-    gutter.innerHTML = linesHtml;
-
-    if (badge) {
-        badge.textContent = countLabel('lines',lineCount);
-    }
-}
+    const outputNode=document.getElementById('outputEditor');
+    new ResizeObserver(updateLineNumbers).observe(outputNode);
+    new MutationObserver(updateLineNumbers).observe(outputNode,{childList:true,subtree:true,characterData:true});
+    document.fonts.ready.then(updateLineNumbers);
+    document.getElementById('wrapLines').onclick=function(){
+        const wrap=document.getElementById('configPane').classList.toggle('wrap');
+        this.setAttribute('aria-pressed',String(wrap));
+        outputNode.parentElement.scrollLeft=0;
+        updateLineNumbers();
+    };
 
 // Обработчик ручного ввода в редакторе
 function handleEditorInput(el) {
