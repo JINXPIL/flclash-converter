@@ -17,6 +17,12 @@ public final class MainActivity extends Activity {
     private static final int PICK = 31, SAVE = 32;
     private static final int MAX = 32 * 1024 * 1024;
     private WebView web;
+    private io.github.jinxpil.mobile.Mobile mobile;
+
+    @Override public void onWindowFocusChanged(boolean focused){
+        super.onWindowFocusChanged(focused);
+        if(focused && mobile!=null)mobile.restore();
+    }
     private WebMessagePort port;
     private ValueCallback<Uri[]> picker;
     private String filename;
@@ -26,12 +32,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
-        setContentView(web);
-        web.setOnApplyWindowInsetsListener((v, insets) -> {
-            v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
-            return insets;
-        });
+        mobile=new io.github.jinxpil.mobile.Mobile(this,web);
         WebSettings settings = web.getSettings();
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
@@ -96,6 +97,7 @@ public final class MainActivity extends Activity {
         if (!isDestroyed()) web.evaluateJavascript("showT(t('m.saveFail'),1)",null);
     }
     private void receive(String data){
+        if(mobile.handle(data))return;
         if (pending != null || data == null || data.length()>65540) return;
         try {
             if (data.startsWith("file:")){
@@ -116,6 +118,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        mobile.result(request);
         Uri uri=result==RESULT_OK && data!=null ? data.getData() : null;
         if (uri!=null && !"content".equals(uri.getScheme())) uri=null;
         if (request==PICK && picker!=null) {
@@ -133,9 +136,10 @@ public final class MainActivity extends Activity {
         }
     }
     @Override public void onBackPressed(){
-        web.evaluateJavascript("(()=>{if(!document.querySelector('.modal-overlay.active') && !window.incyFull())return false;document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return true})()",v->{if(!"true".equals(v))moveTaskToBack(true);});
+        web.evaluateJavascript("(()=>{if(window.closeTools && window.closeTools())return true;if(!document.querySelector('.modal-overlay.active') && !window.incyFull())return window.leavePc();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return true})()",v->{if(!"true".equals(v))moveTaskToBack(true);});
     }
     @Override protected void onDestroy(){
+        mobile.destroy();
         if(port!=null)port.close();
         if(picker!=null)picker.onReceiveValue(null);
         web.destroy();

@@ -1,7 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.jinxpil.networkbuilder">
   <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
   <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Network Builder" android:icon="@drawable/logo" android:theme="@android:style/Theme.Material.NoActionBar">
+    <receiver android:name="io.github.jinxpil.mobile.Mobile$InstallResult" android:exported="false"/>
     <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>

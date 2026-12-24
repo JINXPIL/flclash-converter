@@ -16,7 +16,7 @@
     }
     </script>
     <!-- /PWA -->
-    <title>Network Builder v17.14 ULTRA</title>
+    <title>Network Builder v17.15 ULTRA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -211,6 +211,65 @@ pre#outputEditor {
         input:checked + .slider { background-color: var(--accent-color); }
         input:checked + .slider:before { transform: translateX(18px); }
 
+
+html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
+html.switching *,html.switching *::before,html.switching *::after,html.switching body { transition:none!important; animation:none!important }
+.screen-tools {display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center}
+.screen-tools button {border:1px solid var(--border-gray,var(--border-color)); background:var(--bg-input,var(--input-bg));color:inherit; font:600 13px/1.2 system-ui; padding:8px 12px;border-radius:10px;min-height:40px;cursor:pointer}
+.screen-tools button[hidden] {display:none!important}
+.screen-tools button[aria-pressed=true] {border-color:currentColor;color:var(--accent-blue,var(--primary-color))}
+html.pc body {padding:6px}
+html.pc .container {max-width:none;min-width:0}
+.container {box-sizing:border-box;min-width:0}
+.screen-tools {justify-content:flex-start}
+.editor-header,.badges-wrapper,.cards-toolbar,.controls-group {flex-wrap:wrap}
+.container button {overflow-wrap:anywhere;white-space:normal;min-width:0}
+.header-actions .icon-btn {min-height:40px;transition-property:background-color,border-color,color}
+.settings-panel>* {min-width:0}
+html.pc .container {padding:10px}
+html.pc .header-actions {gap:4px}
+html.pc .header-actions button {padding:5px 8px;font-size:12px;min-height:34px}
+@media(max-width:600px){
+ body {padding:8px 6px}
+ .container {padding:12px}
+ h2 {font-size:18px}
+ .header-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .header-actions button {padding:7px;font-size:12px}
+ .header-actions button:last-child {grid-column:1/-1}
+ .settings-panel,.cards-grid {grid-template-columns:minmax(0,1fr)}
+ .editor-header {gap:6px}
+ .container .action-btn {box-sizing:border-box;max-width:100%;padding:10px;font-size:13px}
+ #outputActions button {flex:1 1 128px}
+ .container .paste-btn {padding:8px;min-width:0}
+}
+@media(min-width:601px){
+ html.pc .container {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;align-items:start}
+ html.pc .container>* {grid-column:1/-1;min-width:0}
+ html.pc .container>.input-group {grid-column:1;grid-row:3}
+ html.pc .container>.settings-panel {grid-column:2;grid-row:3;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+ html.pc h2,html.pc .container>p {margin:0}
+ html.pc .container>p {font-size:12px}
+}
+@media(max-width:600px){
+ html.pc .header-actions {grid-template-columns:repeat(3,minmax(0,1fr))}
+ html.pc .header-actions button:last-child {grid-column:auto}
+ html.pc .header-actions button {font-size:11px;padding:4px}
+ html.pc .container {padding:7px}
+}
+@media(max-width:960px){
+ .header-actions .tooltip:not(:hover) .tooltiptext {display:none}.header-actions .tooltip .tooltiptext {position:fixed;left:50%;right:auto;transform:translateX(-50%);margin:0;top:auto;bottom:10px;width:min(75vw,320px);z-index:20}
+}
+#configPane {min-width:0}
+#configPane.focused {position:fixed;inset:0;background:var(--container-bg);display:flex;flex-direction:column;z-index:90;padding:5px;max-height:100dvh;box-sizing:border-box}
+#configPane.focused .editor-header {margin:0 0 5px;gap:3px}
+#configPane.focused .editor-header>span:first-child {display:none}
+#configPane.focused .code-editor-wrapper {flex:1;min-height:0;overflow:auto;margin:0}
+#configPane.focused pre#outputEditor {align-self:flex-start;min-height:100%;height:auto!important;max-height:none;overflow:visible}
+#configPane.focused .line-numbers {height:auto;max-height:none;align-self:flex-start;min-height:100%}
+#configPane.focused #outputActions {gap:4px!important;padding-top:4px}
+#configPane.focused #outputActions button {min-width:0;flex:1 1 124px;padding:6px;font-size:12px;min-height:36px;margin:0}
+@media(max-height:240px){#configPane.focused #outputActions {display:none!important}}
+
     </style>
     
 <style>
@@ -225,7 +284,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.14 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.15 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -240,6 +299,10 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 </select>
             </div>
             
+            <div class="screen-tools">
+    <button type="button" id="pcMode" aria-pressed="false"></button>
+    <button type="button" id="appUpdate" hidden></button>
+</div>
             <div class="header-actions">
                 <button class="icon-btn primary tooltip" onclick="pingAll()">
                     <span data-i18n="pingAll">⚡ Проверить все</span>
@@ -340,9 +403,10 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 
         <div id="cardsContainer" class="cards-grid"></div>
 
-        <div class="editor-header">
+        <section id="configPane"><div class="editor-header">
     <span data-i18n="lblEditor">📝 Конфигурация · правки сохраняются автоматически</span>
     <!-- Счётчик строк в шапке -->
+    <button type="button" class="icon-btn" id="focusConfig">⛶</button>
     <span id="linesCounterBadge" class="status-badge" style="background: var(--border-color); color: var(--text-muted);">Строк · 0</span>
 </div>
 
@@ -357,6 +421,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
             <button class="action-btn btn-copy" onclick="copyResult()" data-i18n="btnCopy">⎘ Копировать конфигурацию</button>
             <button class="action-btn btn-download" onclick="downloadFile()" data-i18n="btnDownload">⬇ Скачать файл</button>
         </div>
+        </section>
     </div>
 
     <div id="toast"></div>
@@ -1661,8 +1726,78 @@ rules:
   - MATCH,🚀 Выбор сервера
     </script>
 
-    <script>
-        const APP_VERSION = "17.14";
+
+<script>
+(() => {
+    const root=document.documentElement;
+    const pc=document.getElementById('pcMode'), update=document.getElementById('appUpdate');
+    const words={
+        ru:['Режим ПК','Выйти из ПК','Обновить','Ещё'],
+        en:['Desktop mode','Exit desktop','Update','More'],
+        es:['Modo PC','Salir del modo PC','Actualizar','Más'],
+        zh:['电脑版','退出电脑版','更新','更多'],
+        'zh-TW':['電腦版','離開電腦版','更新','更多'],
+        fa:['حالت دسکتاپ','خروج از دسکتاپ','به‌روزرسانی','بیشتر']
+    };
+    let port,requested=false;
+    const language=()=>words[root.lang]?root.lang:root.lang.startsWith('zh')?'zh':'en';
+    const pane=document.getElementById('configPane'), focusButton=document.getElementById('focusConfig');
+    function editor(active){
+        pane.classList.toggle('focused',active);
+        document.body.style.overflow=active?'hidden':'';
+        labels();sync();
+    }
+    focusButton.onclick=()=>editor(!pane.classList.contains('focused'));
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && pane.classList.contains('focused'))editor(false); });
+    function labels(){
+        const [on,off,up,extra]=words[language()];
+        pc.textContent='⛶ '+(root.classList.contains('pc')?off:on);
+        update.textContent='↻ '+up;
+        const names={ru:['На весь экран','Свернуть'],en:['Fullscreen','Exit fullscreen'],es:['Pantalla completa','Salir'],zh:['全屏','退出全屏'],'zh-TW':['全螢幕','離開全螢幕'],fa:['تمام صفحه','خروج']};
+        focusButton.textContent='⛶ '+names[language()][Number(pane.classList.contains('focused'))];
+    }
+    new MutationObserver(labels).observe(root,{attributes:true,attributeFilter:['lang']});
+    labels();
+    let frame;
+    window.freezeTheme=()=>{
+        root.classList.add('switching');
+        cancelAnimationFrame(frame);
+        frame=requestAnimationFrame(()=>{ frame=requestAnimationFrame(()=>root.classList.remove('switching')); });
+    };
+    function sync(){
+        const full=root.classList.contains('pc') || pane.classList.contains('focused');
+        if(port) port.postMessage(full?'ui:full':'ui:normal');
+        else if(full && !document.fullscreenElement && root.requestFullscreen){
+            requested=true;
+            root.requestFullscreen().catch(()=>{requested=false});
+        }else if(!full && requested && document.fullscreenElement){
+            requested=false;
+            document.exitFullscreen().catch(()=>{});
+        }
+    }
+    window.syncScreen=sync;
+    function mode(active) {
+        root.classList.toggle('pc',active);
+        pc.setAttribute('aria-pressed',String(active)); labels();sync();
+    }
+    pc.onclick=()=>mode(!root.classList.contains('pc'));
+    window.leavePc=()=>{if(pane.classList.contains('focused')){editor(false);return true;}if(!root.classList.contains('pc'))return false;mode(false);return true};
+    document.addEventListener('fullscreenchange',()=>{
+        if(!document.fullscreenElement && requested){
+            requested=false;
+            root.classList.remove('pc');pc.setAttribute('aria-pressed','false');labels();
+            if(pane.classList.contains('focused'))editor(false);
+        }
+    });
+    window.addEventListener('message',e=>{
+        if(e.data!=='files'||e.ports.length!==1||port||location.origin!=='https://appassets.androidplatform.net')return;
+        port=e.ports[0];update.hidden=false;
+        update.onclick=()=>port.postMessage('ui:update:'+language());
+    });
+})();
+</script>
+<script>
+        const APP_VERSION = "17.15";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -2650,6 +2785,7 @@ function applyLocale(lang){
         const $ = new Proxy({}, { get: (t, id) => t[id] || (t[id] = document.getElementById(id)) });
 
 function toggleAppTheme() {
+            window.freezeTheme();
             const html = document.documentElement;
             const isLight = html.getAttribute('data-theme') === 'light';
             html.setAttribute('data-theme', isLight ? 'dark' : 'light');

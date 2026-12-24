@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.14 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.15 ULTRA</h1>
 
 <p align="center">
   با Network Builder می‌توانید از پیوندها، فایل‌ها و اشتراک‌ها برای FlClash و سایر برنامه‌ها پیکربندی بسازید و نتیجه را در مرورگر بررسی و ویرایش کنید.
@@ -49,7 +49,9 @@
 
 ### 📱 اندروید ۸ و بالاتر
 
-**[دانلود برای اندروید](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.14.apk`
+در برنامهٔ اندروید **حالت دسکتاپ** را بزنید و گوشی را بچرخانید تا دو ستون ببینید. ویرایشگر حالت تمام‌صفحه هم دارد. تغییرات را ذخیره کنید و **به‌روزرسانی** را بزنید و نصب را تأیید کنید. برای نسخه‌های پیش از 17.15 ابتدا فایل APK جدید را روی نسخهٔ فعلی نصب کنید.
+
+**[دانلود برای اندروید](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.15.apk`
 
 نسخهٔ 17.11 جدا از نسخهٔ 17.05 نصب می‌شود. پیش از تغییر نسخه، از داده‌ها در برنامهٔ قبلی نسخهٔ پشتیبان بگیرید. انتقال خودکار نیست.
 
@@ -305,10 +307,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 برای باز کردن صفحه در مرورگر، فایل HTML آن را از بخش **Assets** دریافت کنید. فایل ZIP شامل هر سه صفحه، نمایه‌ها، شش فایل README و راهنماهای Throne است.
 
-- `Network-Builder-17.14.html` · Network Builder
+- `Network-Builder-17.15.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.14.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.15.zip` · HTML + JSON + YAML + README
 
 نمایه‌های JSON، فایل‌های DEEPLINK، پیکربندی‌های Mihomo و بایگانی کد منبع Tauri جداگانه هم در دسترس‌اند. مقادیر صحت‌سنجی در `SHA256SUMS.txt` آمده‌اند. فقط نصب‌کننده‌های آماده‌شده برای همان نسخه پیوست می‌شوند.
 
