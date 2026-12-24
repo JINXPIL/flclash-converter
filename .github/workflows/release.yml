@@ -150,57 +150,41 @@ jobs:
           path: release-assets/${{ env.TAG }}/${{ matrix.app }}-*.apk
           if-no-files-found: error
           retention-days: 7
-  package:
+  finished:
+    name: Builds finished
     needs: [plan, desktop, android, docker]
     if: ${{ !cancelled() && needs.plan.outputs.build == 'true' }}
     runs-on: ubuntu-24.04
+    steps:
+      - run: test "$OK" = true
+        env:
+          OK: ${{ !contains(needs.*.result, 'failure') }}
+  package:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
     permissions:
       contents: write
+      actions: read
     env:
       TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
     steps:
-      - name: Validate tag
-        shell: bash
-        run: |
-          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)*([+-][A-Za-z0-9.-]+)?$ ]]
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: pipeline
       - uses: actions/checkout@v6
         with:
           ref: refs/tags/${{ env.TAG }}
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: '{desktop-*,apk-*,docker-*}'
-          merge-multiple: true
-          path: release-assets/${{ env.TAG }}
-      - name: Build files from the tagged revision
-        run: python3 .github/scripts/package_release.py "$TAG"
-      - name: Attach files or prepare a draft
+          path: source
+      - run: python3 .github/scripts/package_release.py "$TAG"
+        working-directory: source
+      - name: Publish web files first and collect each verified build as it arrives
+        working-directory: source
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if ! gh release view "$TAG" --json id >/dev/null 2>&1; then
-            gh release create "$TAG" --verify-tag --draft --title "Network Builder $TAG ULTRA" --generate-notes
-          fi
-          gh release view "$TAG" --json assets > "$RUNNER_TEMP/assets.json"
-          for file in release-files/*; do
-            [[ "$file" != release-files/SHA256SUMS.txt ]] || continue
-            name="${file##*/}"
-            if jq -e --arg n "$name" '.assets[] | select(.name == $n)' "$RUNNER_TEMP/assets.json" >/dev/null; then
-              echo "Keeping existing asset: $name"
-              continue
-            fi
-            gh release upload "$TAG" "$file"
-          done
-          # Preserve manually uploaded files and hash what GitHub actually serves.
-          gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -s -e --arg tag "$TAG" 'add | map(select(.tag_name == $tag)) | first' > "$RUNNER_TEMP/actual.json"
-          if [[ -f .github/scripts/checksums.py ]]; then
-            python3 .github/scripts/checksums.py "$RUNNER_TEMP/actual.json"
-          else
-            echo "::warning::Legacy release. Keeping the original checksums."
-            exit 0
-          fi
-          gh release upload "$TAG" release-files/SHA256SUMS.txt --clobber
-          gh release view "$TAG" --json url,assets --jq '.url, (.assets[].name)' >> "$GITHUB_STEP_SUMMARY"
+          CHECKSUM_SCRIPT: ${{ github.workspace }}/pipeline/.github/scripts/checksums.py
+        run: python3 ../pipeline/.github/scripts/publish.py
