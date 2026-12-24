@@ -16,7 +16,7 @@
     }
     </script>
     <!-- /PWA -->
-    <title>Network Builder v17.16 ULTRA</title>
+    <title>Network Builder v17.16.1 ULTRA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -354,7 +354,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.16 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.16.1 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -478,7 +478,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
     <!-- Счётчик строк в шапке -->
     <button type="button" class="icon-btn" id="focusConfig">⛶</button>
     <button type="button" class="icon-btn" id="wrapLines" aria-pressed="true"></button>
-    <span id="linesCounterBadge" class="status-badge" style="background: var(--border-color); color: var(--text-muted);">Строк · 0</span>
+    <span id="linesCounterBadge" class="status-badge" style="background: var(--border-color); color: var(--text-muted);">Строк · 1</span>
 </div>
 
 <div class="code-editor-wrapper">
@@ -1936,7 +1936,7 @@ rules:
 })();
 </script>
 <script>
-        const APP_VERSION = "17.16";
+        const APP_VERSION = "17.16.1";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -3009,7 +3009,7 @@ function toggleAppTheme() {
                 if (this.proxies.length > 0) renderCards();
                 else {
                     const savedOut = sessionStorage.getItem('flclash_net_output_edit_v16_4');
-                    if(savedOut) $['outputEditor'].innerText = savedOut;
+                    if(savedOut) restoreOutputText(savedOut);
                 }
                 
                 document.querySelectorAll('textarea, pre[contenteditable]').forEach(el => autoResize(el));
@@ -3035,7 +3035,7 @@ function toggleAppTheme() {
 
             saveEditorState() {
                 try {
-                    sessionStorage.setItem('flclash_net_output_edit_v16_4', $['outputEditor'].innerText);
+                    sessionStorage.setItem('flclash_net_output_edit_v16_4', readOutputText());
                 } catch (e) {
                     DiagnosticLogger.add('ERROR', `Сбой сохранения редактора: ${e.message}`);
                 }
@@ -3096,6 +3096,21 @@ function toggleAppTheme() {
         };
 
         // Функция пересчёта номеров строк
+    // Chromium keeps a final <br> to position the caret on an empty line.
+    // Ignore only that marker. Interior breaks and literal newlines are data.
+    function readOutputText(){
+        const editor=document.getElementById('outputEditor');
+        const text=editor.innerText;
+        return editor.lastChild?.nodeName==='BR' && text.endsWith('\n')
+            ? text.slice(0,-1) : text;
+    }
+
+    function restoreOutputText(text){
+        const editor=document.getElementById('outputEditor');
+        editor.innerText=text;
+        if(text.endsWith('\n'))editor.append(document.createElement('br'));
+    }
+
     let gutterFrame;
     function updateLineNumbers() {
         cancelAnimationFrame(gutterFrame);
@@ -3104,9 +3119,9 @@ function toggleAppTheme() {
     function renderGutter(){
         const editor=document.getElementById('outputEditor');
         const gutter=document.getElementById('lineNumbers');
-        const text=editor.innerText;
+        const text=readOutputText();
         const lines=text.split(/\r\n?|\n/);
-        document.getElementById('linesCounterBadge').textContent=countLabel('lines',text?lines.length:0);
+        document.getElementById('linesCounterBadge').textContent=countLabel('lines',lines.length);
         const numbers=document.createDocumentFragment();
         for(let i=0;i<lines.length;i++){
             const row=document.createElement('div');
@@ -3146,6 +3161,7 @@ function toggleAppTheme() {
 
 // Обработчик ручного ввода в редакторе
 function handleEditorInput(el) {
+    perfectConfigData = ""; // Manual edits supersede the last generated document.
     autoResize(el);
     updateLineNumbers();
     AppState.saveEditorState();
@@ -4506,7 +4522,7 @@ async function pingAll() {
 
         function downloadFile() {
             // ВАЖНО: БЕРЕМ ТЕКСТ ИЗ ИЗОЛИРОВАННОЙ ПЕРЕМЕННОЙ!
-            let content = perfectConfigData || $['outputEditor'].innerText;
+            let content = perfectConfigData || readOutputText();
             const format = AppState.exportFormat;
             
             if (!validateOutput(content, format)) return;
@@ -4522,7 +4538,7 @@ async function pingAll() {
 
         async function copyResult() {
             // ВАЖНО: БЕРЕМ ТЕКСТ ИЗ ИЗОЛИРОВАННОЙ ПЕРЕМЕННОЙ!
-            let content = perfectConfigData || $['outputEditor'].innerText;
+            let content = perfectConfigData || readOutputText();
             const format = AppState.exportFormat;
             
             if (!validateOutput(content, format)) return;
