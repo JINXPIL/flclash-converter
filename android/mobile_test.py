@@ -11,13 +11,15 @@ out = Path(os.environ["RUNNER_TEMP"])
 def adb(*args):
     return subprocess.check_output(["adb", *args])
 
-def wait_for(*labels):
+def wait_for(*labels, button=True):
     for attempt in range(5):
         time.sleep(1)
         adb("shell", "uiautomator", "dump", "/sdcard/mobile.xml")
         data = adb("exec-out", "cat", "/sdcard/mobile.xml")
         (out/"mobile.xml").write_bytes(data)
         for el in ElementTree.fromstring(data).iter("node"):
+            if button and el.get("clickable") != "true":
+                continue
             text = el.get("text", "") + el.get("content-desc", "")
             if any(label in text for label in labels):
                 return el
@@ -38,5 +40,5 @@ adb("shell","settings","put","system","user_rotation","0")
 time.sleep(2)
 tap(wait_for("Exit desktop","Выйти из ПК"))
 tap(wait_for("Update","Обновить"))
-wait_for("Up to date","последняя версия","Available version","Доступна версия","Could not check","Не удалось проверить")
+wait_for("Up to date","последняя версия","Available version","Доступна версия","Could not check","Не удалось проверить",button=False)
 (out/"update.png").write_bytes(adb("exec-out","screencap","-p"))
