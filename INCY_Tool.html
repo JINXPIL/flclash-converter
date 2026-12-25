@@ -19,7 +19,7 @@
     </script>
     <!-- /PWA -->
     <meta name="author" content="JINXPIL">
-    <title>INCY Tool v17.17.4 · JINXPIL</title>
+    <title>INCY Tool v17.17.5 · JINXPIL</title>
 
     <style>
         /* ================= ДИНАМИЧЕСКАЯ ТЕМА ================= */
@@ -499,7 +499,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             <button class="icon-btn btn-theme" id="btnThemeToggle" data-i18n-title="hdr.themeToggle">🌓</button>
         </header>
         <div class="screen-tools">
-    <small class="appCredit" dir="ltr">v17.17.4 · JINXPIL</small>
+    <small class="appCredit" dir="ltr">v17.17.5 · JINXPIL</small>
     <button type="button" id="pcMode" aria-pressed="false"></button>
     <button type="button" id="appUpdate" hidden></button>
 </div>
@@ -883,6 +883,42 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
 <script>
 (() => {
     const root=document.documentElement;
+    // Shared by the standalone pages. Keep language preferences on the device.
+    let nativeTags=[];
+    window.detectInterfaceLanguage=(codes,simplified)=>{
+        const normalize=tag=>String(tag).toLowerCase().replaceAll('_','-');
+        const browser=navigator.languages?.length?navigator.languages:[navigator.language];
+        for(const raw of [...nativeTags,...browser]){
+            const tag=normalize(raw);
+            const exact=codes.find(code=>normalize(code)===tag);
+            if(exact)return exact;
+            const base=tag.split('-')[0];
+            if(base==='zh'){
+                const traditional=tag.includes('-hant')||(!tag.includes('-hans')&&/-(tw|hk|mo)\b/.test(tag));
+                return traditional?'zh-TW':simplified;
+            }
+            const match=codes.find(code=>normalize(code)===base)||codes.find(code=>normalize(code).split('-')[0]===base);
+            if(match)return match;
+        }
+        return 'en';
+    };
+    function acceptLanguages(tags){
+        if(!Array.isArray(tags)||tags.some(tag=>typeof tag!=='string')||tags.join()===nativeTags.join())return;
+        nativeTags=tags;
+        window.dispatchEvent(new Event('preferredlanguages'));
+    }
+    if(location.origin==='https://appassets.androidplatform.net'){
+        window.addEventListener('message',e=>{
+            if(typeof e.data==='string'&&e.data.startsWith('ui:languages:'))acceptLanguages(e.data.slice(13).split(','));
+        });
+    }
+    if(typeof window.__TAURI_INTERNALS__?.invoke==='function'){
+        const refresh=async()=>{
+            try{acceptLanguages(await window.__TAURI_INTERNALS__.invoke('preferred_languages'))}catch{}
+        };
+        refresh();
+        window.addEventListener('focus',refresh);
+    }
     const pc=document.getElementById('pcMode'), update=document.getElementById('appUpdate');
     const words={
         ru:['Режим ПК','Выйти из ПК','Обновить','Ещё'],
@@ -3240,16 +3276,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
 
         // Язык системы → встроенный или ваш язык. Чего нет — английский
         function detectLang() {
-            let list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
-            let all = [...Object.keys(LangStore.custom), ...LANG_ORDER];
-            for (const raw of list) {
-                let low = String(raw).toLowerCase();
-                let exact = all.find(c => c.toLowerCase() === low); if (exact) return exact;
-                if (low.startsWith('zh')) return /-(tw|hk|mo|hant)\b/.test(low) ? 'zh-TW' : 'zh-CN';
-                let base = low.split('-')[0];
-                let near = all.find(c => c.toLowerCase().split('-')[0] === base); if (near) return near;
-            }
-            return 'en';
+            return window.detectInterfaceLanguage([...Object.keys(LangStore.custom),...LANG_ORDER],'zh-CN');
         }
 
         function applyI18n(root = document) {
@@ -3272,6 +3299,12 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
         // Выбор пользователя (incy_lang) или язык системы
         const applyLangPref = () => setLang(hasLang(lsGet('incy_lang')) ? lsGet('incy_lang') : detectLang());
         applyLangPref();
+        function refreshSystemLanguage(){
+            if(!hasLang(lsGet('incy_lang'))&&detectLang()!==LANG)applyLangPref();
+            else if(appReady&&g('modalLang').classList.contains('active'))renderLangList();
+        }
+        window.addEventListener('languagechange',refreshSystemLanguage);
+        window.addEventListener('preferredlanguages',refreshSystemLanguage);
 
         // ================= СВОИ ОКНА ВМЕСТО confirm()/prompt() =================
         // Системные окна в приложении Tauri не работают, а здесь они ещё и переводятся

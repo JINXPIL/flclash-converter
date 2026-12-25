@@ -30,6 +30,10 @@ const assert=require('node:assert/strict');
                 window.postMessage('files',location.origin,[chan.port2]);
             });
             await p.waitForFunction(()=>window.mobileClip);
+            for(const [tags,expected] of [['de-DE,fa-IR','fa'],['ru-RU','ru']]){
+                await p.evaluate(list=>window.postMessage('ui:languages:'+list,location.origin),tags);
+                await p.waitForFunction(lang=>document.documentElement.lang===lang,expected);
+            }
             assert.deepEqual(await p.evaluate(()=>requests),[]);
             const paste=builder?'.paste-btn':'#btnPaste';
             await p.locator(paste).first().evaluate(button=>button.click());
