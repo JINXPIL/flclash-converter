@@ -28,6 +28,7 @@ fn package(id: &str, tag: &str, platform: &str, arch: &str, portable: bool) -> O
         _ => return None,
     };
     let (os, ext) = match platform {
+        "windows" if portable => ("Windows", "exe"),
         "windows" => ("Windows", "msi"),
         "macos" => ("macOS", "dmg"),
         "linux" if portable => ("Linux", "AppImage"),
@@ -102,6 +103,21 @@ pub async fn launch_update(app: AppHandle) -> Result<String, String> {
     if format!("{:x}", hash.finalize()) != expected {
         return Err("verification".into());
     }
+    #[cfg(windows)]
+    if path.extension().and_then(|ext| ext.to_str()) == Some("exe") {
+        let target = std::env::current_exe().map_err(|_| "path")?;
+        if !crate::portable::is_portable(&target) {
+            return Err("location".into());
+        }
+        crate::portable::restart(&target, &mut file, &expected).map_err(|e| e.to_string())?;
+        drop(file);
+        let _ = std::fs::remove_file(&path);
+        if let Some(dir) = path.parent() {
+            let _ = std::fs::remove_dir(dir);
+        }
+        app.exit(0);
+        return Ok("closing".into());
+    }
     // Spawn Windows Installer directly. A detached opener may still be
     // waiting on a worker thread when the app exits.
     let installer = std::path::PathBuf::from(std::env::var_os("SystemRoot").ok_or("Windows")?)
@@ -159,7 +175,9 @@ async fn run(
     let current = &app.package_info().version;
     #[cfg(target_os = "linux")]
     let portable = app.env().appimage.is_some();
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(windows)]
+    let portable = crate::portable::is_portable(&std::env::current_exe()?);
+    #[cfg(not(any(windows, target_os = "linux")))]
     let portable = false;
     let (tag, name, asset) = match select(
         &releases,
@@ -181,6 +199,16 @@ async fn run(
         .and_then(|s| s.strip_prefix("sha256:"))
         .ok_or("digest")?;
     let question = format!("{current} → {tag}\n{name}\n\n{}", prompt(&lang));
+    #[cfg(windows)]
+    let question = if portable {
+        format!(
+            "{current} → {tag}\n{name}\n\n{}\n{}",
+            crate::portable::prompt(&lang),
+            std::env::current_exe()?.display()
+        )
+    } else {
+        question
+    };
     if !app
         .dialog()
         .message(question)
@@ -254,6 +282,11 @@ mod tests {
             ("io.github.jinxpil.incytool", "INCY-Tool"),
             ("com.jinxpil.networkbuilder", "Network-Builder"),
         ] {
+            let portable_name = format!("{app}-17.17.2-Windows-x64.exe");
+            assert_eq!(
+                package(id, "v17.17.2", "windows", "x86_64", true),
+                Some(portable_name)
+            );
             let releases = [
                 json!({"tag_name":"v17.17.3","assets":[]}),
                 json!({"tag_name":"v17.17.4","prerelease":true,"assets":[{"name":format!("{app}-17.17.4-Windows-x64.msi"),"state":"uploaded"}]}),
