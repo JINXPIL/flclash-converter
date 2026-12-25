@@ -16,7 +16,7 @@
     }
     </script>
     <!-- /PWA -->
-    <title>Network Builder v17.17.2 ULTRA</title>
+    <title>Network Builder v17.17.3 ULTRA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -342,12 +342,28 @@ html.pc #deskPanel #outputActions button {width:100%;flex:auto;margin:0}
 
 body {--view-bg:var(--bg-card,var(--container-bg));--view-line:var(--border-gray,var(--border-color));--view-accent:var(--accent-blue,var(--primary-color))}
 body>.container {zoom:var(--ui-scale,1)}
-#viewPanel {margin:auto;width:min(360px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;box-sizing:border-box;padding:16px;background:var(--view-bg);border:1px solid var(--view-line);border-radius:16px;color:inherit;font:14px system-ui}
+#viewPanel {position:fixed;inset:auto 10px max(10px,env(safe-area-inset-bottom)) auto;margin:0;width:min(380px,100vw - 20px);max-width:100vw;max-height:calc(100dvh - 20px);overflow:auto;box-sizing:border-box;padding:12px;box-shadow:0 6px 28px #0004;background:var(--view-bg);border:1px solid var(--view-line);border-radius:16px;color:inherit;font:14px system-ui}
 #viewPanel {overscroll-behavior:contain;overflow-anchor:none;transition:none}
 #viewPanel output {min-width:6ch;font-variant-numeric:tabular-nums}
-#viewPanel::backdrop {background:#0007}
-#viewPanel form {display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
-#viewPanel strong,#viewPanel label:first-of-type,#viewPanel input[type=range],#fitSite {grid-column:1/-1}
+#viewPanel::backdrop {background:transparent}
+#viewPanel form {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin:0}
+#viewPanel strong,#viewPanel label:first-of-type,#viewPanel .scaleRow,#fitSite {grid-column:1/-1}
+#viewPanel .scaleRow {display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:0 8px;direction:ltr;min-width:0;background:var(--view-bg);border-radius:10px}
+#viewPanel .scaleRow label {grid-column:1/3;min-height:26px;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+#viewPanel .scaleRow output {justify-self:end;text-align:right}
+#viewPanel .scaleRow button {font:600 20px/1 system-ui;padding:0;min-height:38px;color:var(--view-accent)}
+#viewPanel .scaleRow button:disabled {opacity:.4}
+#viewPanel .scaleRow button:active {background:var(--view-accent);color:var(--view-bg)}
+#viewPanel label[for=fontRange]::after {content:"Aa";font:var(--editor-font)/1 monospace;color:var(--view-accent)}
+#viewPanel.adjusting {background:transparent;border-color:transparent;box-shadow:none}
+#viewPanel.adjusting form>:not(.moving) {visibility:hidden}
+#viewPanel .moving {box-shadow:0 0 0 8px var(--view-bg),0 4px 24px #0005}
+@media(max-height:400px){
+ #viewPanel {padding:8px;font-size:13px}
+ #viewPanel form {gap:2px 6px}
+ #viewPanel strong {display:none}
+}
+@media(max-width:480px){#viewPanel {left:0;right:0;margin-inline:auto}}
 #viewPanel strong {font-size:18px}
 #viewPanel label:first-of-type {display:flex;align-items:center;gap:8px;cursor:pointer}
 #viewPanel input {accent-color:var(--view-accent);margin:0}
@@ -405,7 +421,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.17.2 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.17.3 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -533,7 +549,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 </div>
 
 <div class="code-editor-wrapper">
-    <div id="lineNumbers" class="line-numbers">1</div>
+    <div id="lineNumbers" class="line-numbers"></div>
     <pre id="outputEditor" contenteditable="true" spellcheck="false" oninput="handleEditorInput(this)"></pre>
 </div>
 
@@ -1954,6 +1970,25 @@ rules:
     const [site,ui,font]=panel.querySelectorAll('input');
     const [fit,reset,done]=panel.querySelectorAll('button');
     const [percent,pixels]=panel.querySelectorAll('output');
+    // Keep the panel outside the scaled container so the track stays under the pointer.
+    for(const range of [ui,font]){
+        const label=panel.querySelector('[for='+range.id+']');
+        const row=document.createElement('div');
+        row.className='scaleRow';
+        label.before(row);
+        const step=delta=>{
+            const button=document.createElement('button');
+            button.type='button';
+            button.textContent=delta<0?'−':'+';
+            button.onclick=()=>{
+                if(delta<0)range.stepDown();else range.stepUp();
+                if(range===ui)auto=false;
+                applyView();
+            };
+            return button;
+        };
+        row.append(label,range===ui?percent:pixels,step(-1),range,step(1));
+    }
     const zoomButton=document.createElement('button');
     zoomButton.type='button';zoomButton.id='viewZoom';
     pc.after(zoomButton);
@@ -1970,22 +2005,32 @@ rules:
     let auto=prefs.auto!==false;
     ui.min=site.checked?20:70;
     ui.value=Number(prefs.ui)||100;
-    let pendingView=false;
+    let pendingView=false, previewFrame=0;
+    function paintView(){
+        previewFrame=0;
+        const scale=Number(ui.value);
+        root.style.setProperty('--ui-scale',scale/100);
+        root.style.setProperty('--editor-font',font.value+'px');
+        root.style.setProperty('--editor-line',Math.round(font.value*1.54)+'px');
+        percent.textContent=scale+'%';pixels.textContent=font.value+' px';
+    }
     function applyView(){
+        cancelAnimationFrame(previewFrame);
         pendingView=false;
         const wideSite=site.checked&&!root.classList.contains('pc');
         root.classList.toggle('desktopSite',wideSite);
         ui.min=wideSite?20:70;
         fit.hidden=!wideSite;
         if(wideSite&&auto)ui.value=Math.min(100,Math.floor(document.documentElement.clientWidth/1040*100));
+        paintView();
+        for(const range of [ui,font]){
+            range.previousElementSibling.disabled=range.value===range.min;
+            range.nextElementSibling.disabled=range.value===range.max;
+        }
         const scale=Number(ui.value);
-        root.style.setProperty('--ui-scale',scale/100);
-        root.style.setProperty('--editor-font',font.value+'px');
-        root.style.setProperty('--editor-line',Math.round(font.value*1.54)+'px');
-        percent.textContent=scale+'%';pixels.textContent=font.value+' px';
         for(const btn of shortcuts)btn.textContent=btn===zoomButton?scale+'%':'Aa';
         try{localStorage.setItem(viewKey,JSON.stringify({site:site.checked,auto,font:font.value,ui:ui.value}))}catch{}
-requestAnimationFrame(()=>window.updateLineNumbers?.());
+        window.updateLineNumbers?.();
     }
     function viewLabels(){
         const t=viewCopy[language()];
@@ -1993,6 +2038,11 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
         panel.querySelector('span').textContent=t[1];
         panel.querySelector('[for=uiRange]').textContent=t[2];
         panel.querySelector('[for=fontRange]').textContent=t[3];
+        for(const range of [ui,font]){
+            const name=range===ui?t[2]:t[3];
+            range.previousElementSibling.setAttribute('aria-label',name+' −1');
+            range.nextElementSibling.setAttribute('aria-label',name+' +1');
+        }
         reset.textContent=t[4];done.textContent=t[5];fit.textContent=t[11];
         for(const btn of shortcuts){btn.title=t[0];btn.setAttribute('aria-label',t[0]);}
     }
@@ -2002,23 +2052,33 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
     };
     fit.onclick=()=>{auto=true;applyView()};
     reset.onclick=()=>{site.checked=false;ui.value=100;font.value=13;auto=true;applyView()};
-    // Never resize the viewport under a moving pointer.
     let lastWidth=root.clientWidth;
     function commitView(){
-        if(pendingView){pendingView=false;applyView()}
+        panel.classList.remove('adjusting');
+        panel.querySelector('.moving')?.classList.remove('moving');
+        if(pendingView)applyView();
+        else window.updateLineNumbers?.();
     }
     for(const range of [ui,font]){
+        range.onpointerdown=()=>{
+            panel.classList.add('adjusting');
+            range.parentElement.classList.add('moving');
+        };
         range.oninput=()=>{
             pendingView=true;
             if(range===ui)auto=false;
-            percent.textContent=ui.value+'%';
-            pixels.textContent=font.value+' px';
+            if(!previewFrame)previewFrame=requestAnimationFrame(paintView);
         };
-        range.onchange=commitView;
-        range.onpointercancel=commitView;
-        range.onblur=commitView;
+        range.onchange=range.onpointercancel=range.onblur=commitView;
+        range.onpointerup=()=>{if(panel.classList.contains('adjusting'))commitView()};
     }
+    panel.querySelector('form').onsubmit=commitView;
     panel.onclose=commitView;
+    panel.onclick=event=>{
+        if(event.target!==panel)return;
+        const rect=panel.getBoundingClientRect();
+        if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)panel.close();
+    };
     window.addEventListener('resize',()=>{
         if(lastWidth===root.clientWidth)return;
         lastWidth=root.clientWidth;
@@ -2185,7 +2245,7 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
 })();
 </script>
 <script>
-        const APP_VERSION = "17.17.2";
+        const APP_VERSION = "17.17.3";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -3393,6 +3453,8 @@ function toggleAppTheme() {
     }
     let previousLines=[], previousLayout='';
     function renderGutter(){
+        // Commit performs the final wrap measurement after the gesture.
+        if(document.getElementById('viewPanel').classList.contains('adjusting'))return;
         const editor=document.getElementById('outputEditor');
         const gutter=document.getElementById('lineNumbers');
         const lines=readOutputText().split(/\r\n?|\n/);

@@ -17,7 +17,8 @@ const { pathToFileURL } = require('node:url');
             const count = text.split('\n').length;
             await page.evaluate(() => new Promise(resolve =>
                 requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-            assert.equal(await page.locator('#lineNumbers > div').count(), count);
+            assert.deepEqual(await page.locator('#lineNumbers').evaluate(g=>
+                Array.from(g.childNodes,n=>n.textContent)),Array.from({length:count},(_,i)=>String(i+1)));
             assert.equal((await page.locator('#linesCounterBadge').innerText()).split(' ').pop(), String(count));
             assert.equal(await page.evaluate(() => readOutputText()), text);
         };
