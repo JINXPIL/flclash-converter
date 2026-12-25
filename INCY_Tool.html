@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0a0d14" id="theme-color-meta">
@@ -392,6 +392,66 @@ html.pc #deskPanel .abs-buttons {position:static;display:flex;flex-wrap:wrap;gap
 html.pc #deskPanel .abs-buttons button {flex:auto;padding:6px}
 html.pc #deskPanel .platform-box>div:first-child {flex-direction:column;align-items:stretch!important}
 
+body {--view-bg:var(--bg-card,var(--container-bg));--view-line:var(--border-gray,var(--border-color));--view-accent:var(--accent-blue,var(--primary-color))}
+body>.container {zoom:var(--ui-scale,1)}
+#viewPanel {margin:auto;width:min(360px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;box-sizing:border-box;padding:16px;background:var(--view-bg);border:1px solid var(--view-line);border-radius:16px;color:inherit;font:14px system-ui}
+#viewPanel::backdrop {background:#0007}
+#viewPanel form {display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+#viewPanel strong,#viewPanel label:first-of-type,#viewPanel input[type=range],#fitSite {grid-column:1/-1}
+#viewPanel strong {font-size:18px}
+#viewPanel label:first-of-type {display:flex;align-items:center;gap:8px;cursor:pointer}
+#viewPanel input {accent-color:var(--view-accent);margin:0}
+#viewPanel input[type=range] {width:100%;height:32px;direction:ltr;cursor:pointer;appearance:auto}
+#viewPanel input[type=checkbox]{width:20px;height:20px;appearance:auto}
+#viewPanel output {color:var(--view-accent);font-weight:bold;direction:ltr}
+#viewPanel button,.editorZoom {background:var(--view-bg);color:inherit;border:1px solid var(--view-line);padding:6px 9px;border-radius:8px;font:bold 13px system-ui;cursor:pointer;min-height:36px}
+#viewPanel #viewDone {color:var(--view-accent);border-color:currentColor;padding-inline:16px}
+#viewZoom,.editorZoom {flex:none;white-space:nowrap;direction:ltr;min-width:36px}
+html.pc .screen-tools #viewZoom {padding-inline:5px}
+@media(max-width:410px){html.pc .screen-tools::before {display:none}html.pc .container>.screen-tools {justify-content:center}}
+html.desktopSite body {display:block;overflow-x:auto;padding:0}
+html.desktopSite body>.container {width:1040px;max-width:none;box-sizing:border-box;margin:0 auto;display:grid;align-items:start;gap:12px;padding:12px}
+html.desktopSite .container>* {grid-column:1/-1;min-width:0}
+#themeModal .modal-content,#modalThemeBuilder .modal-card {width:min(96vw,610px);max-width:96vw;padding:12px;max-height:94dvh;box-sizing:border-box;overflow-wrap:anywhere;overscroll-behavior:contain}
+#themeModal button,#modalThemeBuilder button {min-width:0;white-space:normal;overflow-wrap:anywhere}
+#themeModal .color-picker-group label {min-width:0}
+#themeModal .color-picker-group input {flex:none}
+#themeModal .modal-content>div:has(#themeFileInput){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-top:12px!important}
+#modalThemeBuilder .modal-header {position:sticky;top:-12px;background:var(--bg-card);padding:8px 0;z-index:2;margin-bottom:8px}
+#modalThemeBuilder .color-picker-grid {grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:6px}
+#modalThemeBuilder .color-picker-row {min-width:0;font-size:13px;padding:5px 8px}
+#modalThemeBuilder .color-picker-row span {white-space:normal;overflow:visible;min-width:0}
+#modalThemeBuilder .color-picker {flex:none;width:34px;height:34px}
+#modalThemeBuilder .theme-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr));gap:6px}
+#modalThemeBuilder .th-btn {min-width:0;justify-content:center;padding:8px 5px;flex-wrap:wrap;font-size:13px}
+#modalThemeBuilder .th-btn span {min-width:0;overflow-wrap:anywhere}
+#modalThemeBuilder .theme-edit-row {display:flex;flex-wrap:wrap;gap:8px}
+#modalThemeBuilder .theme-edit-row input[type=text] {min-width:0;flex:1 1 210px!important}
+#modalThemeBuilder .theme-edit-row button {flex:1 1 auto;padding:10px 6px}
+@media(max-width:490px){#modalThemeBuilder .theme-edit-row input[type=text] {flex-basis:100%!important}}
+
+html body #editorBlockWrapper.fullscreen,html body #configPane.focused {height:auto!important;max-height:none!important;inset:0}
+html.desktopSite .container .controls-group {display:flex;flex-direction:row;gap:6px}
+html.desktopSite .container .controls-group .paste-btn {flex:1;padding:6px;flex-direction:row;gap:5px}
+html.desktopSite body .container #editorBlockWrapper.fullscreen .editor-workspace {height:auto!important}
+html.desktopSite .container .editorZoom {min-width:40px}
+
+#editorBlockWrapper .code-font {font-size:var(--editor-font,13px)!important;line-height:var(--editor-line,22px)!important}
+#editorBlockWrapper .line-numbers div {height:var(--editor-line,22px)!important}
+#fsHeader {gap:5px;flex-wrap:wrap}
+#fsHeader>div {flex:1 1 80px;min-width:0}
+#fsHeader #profileNameInput {max-width:100%}
+html.desktopSite body>.container {grid-template-columns:36% minmax(0,1fr)}
+html.desktopSite body .container>#step1-card,html.desktopSite body .container>#resultBlockWrapper {grid-column:1}
+html.desktopSite body .container>#editorBlockWrapper:not(.fullscreen) {grid-column:2;grid-row:3/5}
+html.desktopSite .editor-workspace {height:520px}
+html.desktopSite .main-header {margin:0;gap:6px}
+html.desktopSite .main-header h1 {font-size:24px}
+html.desktopSite .platform-box>div:first-child {flex-direction:column;align-items:stretch!important}
+html.desktopSite .abs-buttons {display:flex;flex-wrap:wrap;position:static}
+html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
+@media(max-width:600px){html:not(.pc):not(.desktopSite) body {padding:8px 4px}html:not(.desktopSite) #editorBlockWrapper:not(.fullscreen){padding:7px}}
+
 </style>
 </head>
 <body>
@@ -653,7 +713,7 @@ html.pc #deskPanel .platform-box>div:first-child {flex-direction:column;align-it
                     <div class="color-picker-row" data-i18n-title="th.c.numT"> <span data-i18n="th.c.num">Цвет цифр</span> <input type="color" class="color-picker" id="cpCnumTx" oninput="applyColorsLive()"> </div>
                 </div>
 
-                <div style="display:flex; gap:8px;">
+                <div class="theme-edit-row" style="display:flex; gap:8px;">
                     <input type="text" id="newThemeName" class="custom-proto-input" dir="auto" style="flex:1;" data-i18n-ph="th.namePh" placeholder="Имя для темы">
                     <button class="btn-action btn-action-green" onclick="saveCustomThemeToCollection()" style="font-weight:bold;" data-i18n="th.save" data-i18n-title="th.saveTitle">💾 Сохранить</button>
                     <button class="btn-action btn-action-red" onclick="resetThemeColors()" data-i18n-title="th.resetTitle">🔄</button>
@@ -661,7 +721,7 @@ html.pc #deskPanel .platform-box>div:first-child {flex-direction:column;align-it
             </div>
 
             <div class="sec-label" data-i18n="th.load">Загрузить тему (.incytheme):</div>
-            <div style="display:flex; gap:8px; margin-bottom: 12px;">
+            <div class="theme-edit-row" style="display:flex; gap:8px; margin-bottom: 12px;">
                 <input type="text" id="themeUrlInput" class="ltr-val custom-proto-input" style="flex:1;" data-i18n-ph="th.urlPh" placeholder="URL (GitHub/Pastebin)">
                 <button class="btn-action btn-action-blue" onclick="loadThemeFromURL()" data-i18n="th.url">📥 URL</button>
                 <button class="btn-action" onclick="g('themeFileInput').click()" data-i18n="th.file">📂 Файл</button>
@@ -867,7 +927,90 @@ html.pc #deskPanel .platform-box>div:first-child {flex-direction:column;align-it
     }
 
 
+    const viewCopy={
+        ru:['Масштаб','Версия для ПК','Интерфейс','Текст редактора','Сбросить','Готово','Проверка…','Установлена последняя версия','Пакет ещё не опубликован для этой системы','Пакет проверен и сохранён в Загрузках. Завершите установку вручную.','Не удалось получить или проверить обновление','По ширине'],
+        en:['Zoom','Desktop site','Interface','Editor text','Reset','Done','Checking…','Up to date','No package for this system yet','Verified package saved in Downloads. Finish installation manually.','Could not fetch or verify update','Fit width'],
+        es:['Escala','Sitio de escritorio','Interfaz','Texto del editor','Restablecer','Listo','Comprobando…','Versión actualizada','Paquete aún no disponible','Paquete verificado en Descargas. Termina la instalación manualmente.','No se pudo obtener o verificar la actualización','Ajustar al ancho'],
+        zh:['缩放','桌面版网站','界面','编辑器文字','重置','完成','检查中…','已是最新版','此平台的安装包尚未发布','已验证并保存到下载文件夹。请手动完成安装。','无法下载或验证更新','适应宽度'],
+        'zh-TW':['縮放','電腦版網站','介面','編輯器文字','重設','完成','檢查中…','已是最新版本','尚未提供此平台的套件','已驗證並存至下載資料夾。請手動完成安裝。','無法取得或驗證更新','符合寬度'],
+        fa:['بزرگ‌نمایی','نسخهٔ دسکتاپ سایت','رابط کاربری','متن ویرایشگر','بازنشانی','انجام شد','در حال بررسی…','نسخه به‌روز است','بسته هنوز منتشر نشده است','بسته در پوشه دانلودها ذخیره و تأیید شد. نصب را دستی تمام کنید.','دریافت یا تأیید به‌روزرسانی ناموفق بود','تناسب با عرض']
+    };
+    const viewKey='incy.view.1';
+    const panel=document.createElement('dialog');
+    panel.id='viewPanel';
+    panel.innerHTML='<form method="dialog"><strong id="viewTitle"></strong><label><input type="checkbox" id="desktopSite"><span></span></label><label for="uiRange"></label><output></output><input type="range" id="uiRange" step="1" max="130"><label for="fontRange"></label><output></output><input type="range" min="9" max="22" id="fontRange"><button type="button" id="fitSite"></button><button type="button" id="viewReset"></button><button id="viewDone"></button></form>';
+    panel.setAttribute('aria-labelledby','viewTitle');
+    document.body.append(panel);
+    const [site,ui,font]=panel.querySelectorAll('input');
+    const [fit,reset,done]=panel.querySelectorAll('button');
+    const [percent,pixels]=panel.querySelectorAll('output');
+    const zoomButton=document.createElement('button');
+    zoomButton.type='button';zoomButton.id='viewZoom';
+    pc.after(zoomButton);
+    const shortcuts=[zoomButton];
+    for(const host of document.querySelectorAll('.editor-header,.fs-header')){
+        const btn=zoomButton.cloneNode();
+        btn.removeAttribute('id');btn.className='editorZoom';host.append(btn);shortcuts.push(btn);
+    }
+    for(const btn of shortcuts)btn.onclick=()=>panel.showModal();
+    let prefs={};
+    try{prefs=JSON.parse(localStorage.getItem(viewKey))||{}}catch{}
+    site.checked=prefs.site===true;
+    font.value=Number(prefs.font)||13;
+    let auto=prefs.auto!==false;
+    ui.min=site.checked?20:70;
+    ui.value=Number(prefs.ui)||100;
+    function applyView(){
+        const wideSite=site.checked&&!root.classList.contains('pc');
+        root.classList.toggle('desktopSite',wideSite);
+        ui.min=wideSite?20:70;
+        fit.hidden=!wideSite;
+        if(wideSite&&auto)ui.value=Math.min(100,Math.floor(document.documentElement.clientWidth/1040*100));
+        const scale=Number(ui.value);
+        root.style.setProperty('--ui-scale',scale/100);
+        root.style.setProperty('--editor-font',font.value+'px');
+        root.style.setProperty('--editor-line',Math.round(font.value*1.69)+'px');
+        percent.textContent=scale+'%';pixels.textContent=font.value+' px';
+        for(const btn of shortcuts)btn.textContent=btn===zoomButton?scale+'%':'Aa';
+        try{localStorage.setItem(viewKey,JSON.stringify({site:site.checked,auto,font:font.value,ui:ui.value}))}catch{}
+
+    }
+    function viewLabels(){
+        const t=viewCopy[language()];
+        panel.querySelector('strong').textContent=t[0];
+        panel.querySelector('span').textContent=t[1];
+        panel.querySelector('[for=uiRange]').textContent=t[2];
+        panel.querySelector('[for=fontRange]').textContent=t[3];
+        reset.textContent=t[4];done.textContent=t[5];fit.textContent=t[11];
+        for(const btn of shortcuts){btn.title=t[0];btn.setAttribute('aria-label',t[0]);}
+    }
+    site.onchange=()=>{
+        if(site.checked && root.classList.contains('pc'))mode(false);
+        auto=true;ui.value=100;applyView();
+    };
+    fit.onclick=()=>{auto=true;applyView()};
+    reset.onclick=()=>{site.checked=false;ui.value=100;font.value=13;auto=true;applyView()};
+    ui.oninput=()=>{auto=false;applyView()};
+    font.oninput=applyView;
+    window.addEventListener('resize',()=>{if(site.checked&&auto)applyView()});
+    applyView();
+    const bridge=window.__TAURI_INTERNALS__;
+    if(typeof bridge?.invoke==='function'){
+        update.hidden=false;
+        update.onclick=async()=>{
+            const t=viewCopy[language()];
+            update.disabled=true;update.textContent=t[6];
+            try{
+                const result=await bridge.invoke('desktop_update',{lang:language()});
+                if(result!=='cancel')alert(t[{current:7,pending:8,ready:9}[result]||10]);
+            }catch{alert(t[10])}
+            finally{update.disabled=false;labels()}
+        };
+    }
+
+
     function labels(){
+        viewLabels();
         deskLabels();
         const [on,off,up,extra]=words[language()];
         pc.textContent='⛶ '+(root.classList.contains('pc')?off:on);
@@ -895,6 +1038,7 @@ html.pc #deskPanel .platform-box>div:first-child {flex-direction:column;align-it
     }
     window.syncScreen=sync;
     function mode(active) {
+        if(active && site.checked){site.checked=false;ui.value=100;applyView()}
         workspace(active);
         root.classList.toggle('pc',active);
         pc.setAttribute('aria-pressed',String(active)); labels();sync();
@@ -3523,7 +3667,7 @@ html.pc #deskPanel .platform-box>div:first-child {flex-direction:column;align-it
             [...els.tLineH.children].forEach(d => d.classList.remove('error'));
             if(els.tLineH.children[lineNum-1]) els.tLineH.children[lineNum-1].classList.add('error');
 
-            els.jsonEditor.scrollTop = Math.max(0, (lineNum - 3) * 22); els.tLineH.scrollTop = els.jsonEditor.scrollTop; showT(t('m.errLine', { n: lineNum }), 1);
+            els.jsonEditor.scrollTop = Math.max(0, (lineNum - 3) * parseFloat(getComputedStyle(els.jsonEditor).lineHeight)); els.tLineH.scrollTop = els.jsonEditor.scrollTop; showT(t('m.errLine', { n: lineNum }), 1);
         }
 
         const linter = () => {
@@ -3630,7 +3774,7 @@ html.pc #deskPanel .platform-box>div:first-child {flex-direction:column;align-it
             vibe(); let term = g('searchInput').value; if(!term) return; let val = els.jsonEditor.value, startPos = els.jsonEditor.selectionEnd;
             if (lastSearchTerm !== term) { startPos = 0; lastSearchTerm = term; }
             let idx = val.indexOf(term, startPos); if (idx === -1 && startPos > 0) idx = val.indexOf(term, 0);
-            if(idx !== -1) { els.jsonEditor.focus(); els.jsonEditor.setSelectionRange(idx, idx + term.length); let linesBefore = val.substring(0, idx).split('\n').length; let scrollPos = Math.max(0, (linesBefore - 3) * 22); els.jsonEditor.scrollTop = scrollPos; els.tLineH.scrollTop = scrollPos; lastSearchTerm = term; showT(t('m.found')); } else { showT(t('m.notFound', { term }), 1); }
+            if(idx !== -1) { els.jsonEditor.focus(); els.jsonEditor.setSelectionRange(idx, idx + term.length); let linesBefore = val.substring(0, idx).split('\n').length; let scrollPos = Math.max(0, (linesBefore - 3) * parseFloat(getComputedStyle(els.jsonEditor).lineHeight)); els.jsonEditor.scrollTop = scrollPos; els.tLineH.scrollTop = scrollPos; lastSearchTerm = term; showT(t('m.found')); } else { showT(t('m.notFound', { term }), 1); }
         };
         g('btnSearchNext').onclick = doSearch; g('searchInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') doSearch(); });
 

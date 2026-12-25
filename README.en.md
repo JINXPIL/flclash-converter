@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.16.1 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.17 ULTRA</h1>
 
 <p align="center">
   Network Builder turns links, files and subscriptions into configurations for FlClash and other clients. Review and edit the result in your browser.
@@ -51,7 +51,11 @@ Open either web app and choose Install app or Add to Home Screen in your browser
 
 In **Desktop mode**, select a panel on the left. Wide screens show it beside the editor. Tap **Code** to hide it. Builder’s **Wrap** changes only how long lines appear. **Fullscreen** expands the editor. Save your changes, tap **Update** and confirm in Android. For versions before 17.15, install the new APK manually over the old version first.
 
-**[Download for Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.16.1.apk`
+Click the percentage or **Aa**. **Desktop site** fits a wide page to the screen. Adjust interface and font separately or choose **Fit width**.
+
+From 17.17, desktop **Update** checks GitHub Releases. Save your work before confirming. The app verifies SHA-256 against GitHub and opens MSI, DMG or DEB. Finish installation in the system. Portable EXE stays unchanged, use the installed app. AppImage opens the folder with the new file.
+
+**[Download for Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.17.apk`
 
 Version 17.11 installs alongside the 17.05 APK. Back up your data in the old app before switching. Data is not migrated automatically.
 
@@ -307,10 +311,10 @@ Parsing runs in the browser. The page loads external dependencies and checks ver
 
 To run a page in your browser, download its HTML file under **Assets**. The ZIP contains all three pages, profiles, six READMEs and Throne guides.
 
-- `Network-Builder-17.16.1.html` · Network Builder
+- `Network-Builder-17.17.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.16.1.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.17.zip` · HTML + JSON + YAML + README
 
 JSON profiles, DEEPLINK files, Mihomo configurations and the Tauri source archive are also available separately. See `SHA256SUMS.txt` for checksums. Installers are included only when supplied for that version.
 

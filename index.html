@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0d1117">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,7 +16,7 @@
     }
     </script>
     <!-- /PWA -->
-    <title>Network Builder v17.16.1 ULTRA</title>
+    <title>Network Builder v17.17 ULTRA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -340,6 +340,50 @@ html.pc #deskPanel .badges-wrapper {width:100%;flex-wrap:wrap}
 html.pc #deskPanel #outputActions button {width:100%;flex:auto;margin:0}
 @media(max-width:420px){html.pc #linesCounterBadge {font-size:10px;padding:2px}}
 
+body {--view-bg:var(--bg-card,var(--container-bg));--view-line:var(--border-gray,var(--border-color));--view-accent:var(--accent-blue,var(--primary-color))}
+body>.container {zoom:var(--ui-scale,1)}
+#viewPanel {margin:auto;width:min(360px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;box-sizing:border-box;padding:16px;background:var(--view-bg);border:1px solid var(--view-line);border-radius:16px;color:inherit;font:14px system-ui}
+#viewPanel::backdrop {background:#0007}
+#viewPanel form {display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+#viewPanel strong,#viewPanel label:first-of-type,#viewPanel input[type=range],#fitSite {grid-column:1/-1}
+#viewPanel strong {font-size:18px}
+#viewPanel label:first-of-type {display:flex;align-items:center;gap:8px;cursor:pointer}
+#viewPanel input {accent-color:var(--view-accent);margin:0}
+#viewPanel input[type=range] {width:100%;height:32px;direction:ltr;cursor:pointer;appearance:auto}
+#viewPanel input[type=checkbox]{width:20px;height:20px;appearance:auto}
+#viewPanel output {color:var(--view-accent);font-weight:bold;direction:ltr}
+#viewPanel button,.editorZoom {background:var(--view-bg);color:inherit;border:1px solid var(--view-line);padding:6px 9px;border-radius:8px;font:bold 13px system-ui;cursor:pointer;min-height:36px}
+#viewPanel #viewDone {color:var(--view-accent);border-color:currentColor;padding-inline:16px}
+#viewZoom,.editorZoom {flex:none;white-space:nowrap;direction:ltr;min-width:36px}
+html.pc .screen-tools #viewZoom {padding-inline:5px}
+@media(max-width:410px){html.pc .screen-tools::before {display:none}html.pc .container>.screen-tools {justify-content:center}}
+html.desktopSite body {display:block;overflow-x:auto;padding:0}
+html.desktopSite body>.container {width:1040px;max-width:none;box-sizing:border-box;margin:0 auto;display:grid;align-items:start;gap:12px;padding:12px}
+html.desktopSite .container>* {grid-column:1/-1;min-width:0}
+#themeModal .modal-content,#modalThemeBuilder .modal-card {width:min(96vw,610px);max-width:96vw;padding:12px;max-height:94dvh;box-sizing:border-box;overflow-wrap:anywhere;overscroll-behavior:contain}
+#themeModal button,#modalThemeBuilder button {min-width:0;white-space:normal;overflow-wrap:anywhere}
+#themeModal .color-picker-group label {min-width:0}
+#themeModal .color-picker-group input {flex:none}
+#themeModal .modal-content>div:has(#themeFileInput){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-top:12px!important}
+html body #editorBlockWrapper.fullscreen,html body #configPane.focused {height:auto!important;max-height:none!important;inset:0}
+html.desktopSite .container .controls-group {display:flex;flex-direction:row;gap:6px}
+html.desktopSite .container .controls-group .paste-btn {flex:1;padding:6px;flex-direction:row;gap:5px}
+html.desktopSite body .container #editorBlockWrapper.fullscreen .editor-workspace {height:auto!important}
+html.desktopSite .container .editorZoom {min-width:40px}
+
+#configPane pre#outputEditor {font-size:var(--editor-font,13px)!important;line-height:var(--editor-line,20px)!important}
+#configPane #lineNumbers {line-height:var(--editor-line,20px)!important;font-size:min(12px,var(--editor-font))!important}
+#configPane .editor-header {justify-content:flex-start;gap:5px}
+#configPane #linesCounterBadge {margin-inline-start:auto}
+html.desktopSite body>.container {grid-template-columns:repeat(2,minmax(0,1fr))}
+html.desktopSite body .container>.input-group {grid-column:1;grid-row:3}
+html.desktopSite body .container>.settings-panel {grid-column:2;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}
+html.desktopSite .container h2 {margin:0;gap:5px}
+html.desktopSite .container h2 .header-actions {display:flex;flex-wrap:wrap}
+html.desktopSite .container h2 .badges-wrapper {width:auto}
+html.desktopSite .container .header-actions button {flex:1 1 95px;font-size:12px}
+@media(max-width:600px){html:not(.pc):not(.desktopSite) body {padding:6px 3px}html:not(.desktopSite) .container {padding:8px}#configPane #lineNumbers {padding-inline:3px!important;min-width:33px}}
+
 </style>
     
 <style>
@@ -354,7 +398,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.16.1 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.17 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -1886,7 +1930,90 @@ rules:
     }
 
 
+    const viewCopy={
+        ru:['Масштаб','Версия для ПК','Интерфейс','Текст редактора','Сбросить','Готово','Проверка…','Установлена последняя версия','Пакет ещё не опубликован для этой системы','Пакет проверен и сохранён в Загрузках. Завершите установку вручную.','Не удалось получить или проверить обновление','По ширине'],
+        en:['Zoom','Desktop site','Interface','Editor text','Reset','Done','Checking…','Up to date','No package for this system yet','Verified package saved in Downloads. Finish installation manually.','Could not fetch or verify update','Fit width'],
+        es:['Escala','Sitio de escritorio','Interfaz','Texto del editor','Restablecer','Listo','Comprobando…','Versión actualizada','Paquete aún no disponible','Paquete verificado en Descargas. Termina la instalación manualmente.','No se pudo obtener o verificar la actualización','Ajustar al ancho'],
+        zh:['缩放','桌面版网站','界面','编辑器文字','重置','完成','检查中…','已是最新版','此平台的安装包尚未发布','已验证并保存到下载文件夹。请手动完成安装。','无法下载或验证更新','适应宽度'],
+        'zh-TW':['縮放','電腦版網站','介面','編輯器文字','重設','完成','檢查中…','已是最新版本','尚未提供此平台的套件','已驗證並存至下載資料夾。請手動完成安裝。','無法取得或驗證更新','符合寬度'],
+        fa:['بزرگ‌نمایی','نسخهٔ دسکتاپ سایت','رابط کاربری','متن ویرایشگر','بازنشانی','انجام شد','در حال بررسی…','نسخه به‌روز است','بسته هنوز منتشر نشده است','بسته در پوشه دانلودها ذخیره و تأیید شد. نصب را دستی تمام کنید.','دریافت یا تأیید به‌روزرسانی ناموفق بود','تناسب با عرض']
+    };
+    const viewKey='builder.view.1';
+    const panel=document.createElement('dialog');
+    panel.id='viewPanel';
+    panel.innerHTML='<form method="dialog"><strong id="viewTitle"></strong><label><input type="checkbox" id="desktopSite"><span></span></label><label for="uiRange"></label><output></output><input type="range" id="uiRange" step="1" max="130"><label for="fontRange"></label><output></output><input type="range" min="9" max="22" id="fontRange"><button type="button" id="fitSite"></button><button type="button" id="viewReset"></button><button id="viewDone"></button></form>';
+    panel.setAttribute('aria-labelledby','viewTitle');
+    document.body.append(panel);
+    const [site,ui,font]=panel.querySelectorAll('input');
+    const [fit,reset,done]=panel.querySelectorAll('button');
+    const [percent,pixels]=panel.querySelectorAll('output');
+    const zoomButton=document.createElement('button');
+    zoomButton.type='button';zoomButton.id='viewZoom';
+    pc.after(zoomButton);
+    const shortcuts=[zoomButton];
+    for(const host of document.querySelectorAll('.editor-header,.fs-header')){
+        const btn=zoomButton.cloneNode();
+        btn.removeAttribute('id');btn.className='editorZoom';host.append(btn);shortcuts.push(btn);
+    }
+    for(const btn of shortcuts)btn.onclick=()=>panel.showModal();
+    let prefs={};
+    try{prefs=JSON.parse(localStorage.getItem(viewKey))||{}}catch{}
+    site.checked=prefs.site===true;
+    font.value=Number(prefs.font)||13;
+    let auto=prefs.auto!==false;
+    ui.min=site.checked?20:70;
+    ui.value=Number(prefs.ui)||100;
+    function applyView(){
+        const wideSite=site.checked&&!root.classList.contains('pc');
+        root.classList.toggle('desktopSite',wideSite);
+        ui.min=wideSite?20:70;
+        fit.hidden=!wideSite;
+        if(wideSite&&auto)ui.value=Math.min(100,Math.floor(document.documentElement.clientWidth/1040*100));
+        const scale=Number(ui.value);
+        root.style.setProperty('--ui-scale',scale/100);
+        root.style.setProperty('--editor-font',font.value+'px');
+        root.style.setProperty('--editor-line',Math.round(font.value*1.54)+'px');
+        percent.textContent=scale+'%';pixels.textContent=font.value+' px';
+        for(const btn of shortcuts)btn.textContent=btn===zoomButton?scale+'%':'Aa';
+        try{localStorage.setItem(viewKey,JSON.stringify({site:site.checked,auto,font:font.value,ui:ui.value}))}catch{}
+requestAnimationFrame(()=>window.updateLineNumbers?.());
+    }
+    function viewLabels(){
+        const t=viewCopy[language()];
+        panel.querySelector('strong').textContent=t[0];
+        panel.querySelector('span').textContent=t[1];
+        panel.querySelector('[for=uiRange]').textContent=t[2];
+        panel.querySelector('[for=fontRange]').textContent=t[3];
+        reset.textContent=t[4];done.textContent=t[5];fit.textContent=t[11];
+        for(const btn of shortcuts){btn.title=t[0];btn.setAttribute('aria-label',t[0]);}
+    }
+    site.onchange=()=>{
+        if(site.checked && root.classList.contains('pc'))mode(false);
+        auto=true;ui.value=100;applyView();
+    };
+    fit.onclick=()=>{auto=true;applyView()};
+    reset.onclick=()=>{site.checked=false;ui.value=100;font.value=13;auto=true;applyView()};
+    ui.oninput=()=>{auto=false;applyView()};
+    font.oninput=applyView;
+    window.addEventListener('resize',()=>{if(site.checked&&auto)applyView()});
+    applyView();
+    const bridge=window.__TAURI_INTERNALS__;
+    if(typeof bridge?.invoke==='function'){
+        update.hidden=false;
+        update.onclick=async()=>{
+            const t=viewCopy[language()];
+            update.disabled=true;update.textContent=t[6];
+            try{
+                const result=await bridge.invoke('desktop_update',{lang:language()});
+                if(result!=='cancel')alert(t[{current:7,pending:8,ready:9}[result]||10]);
+            }catch{alert(t[10])}
+            finally{update.disabled=false;labels()}
+        };
+    }
+
+
     function labels(){
+        viewLabels();
         deskLabels();
         const [on,off,up,extra]=words[language()];
         pc.textContent='⛶ '+(root.classList.contains('pc')?off:on);
@@ -1915,6 +2042,7 @@ rules:
     }
     window.syncScreen=sync;
     function mode(active) {
+        if(active && site.checked){site.checked=false;ui.value=100;applyView()}
         workspace(active);
         root.classList.toggle('pc',active);
         pc.setAttribute('aria-pressed',String(active)); labels();sync();
@@ -1936,7 +2064,7 @@ rules:
 })();
 </script>
 <script>
-        const APP_VERSION = "17.16.1";
+        const APP_VERSION = "17.17";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -3137,14 +3265,16 @@ function toggleAppTheme() {
         mirror.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;contain:layout style paint;direction:ltr';
         for(const key of ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','whiteSpace','wordBreak','overflowWrap','tabSize'])
             mirror.style[key]=style[key];
-        mirror.style.width=(editor.getBoundingClientRect().width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))+'px';
+        mirror.style.zoom=getComputedStyle(document.querySelector('.container')).zoom;
+        mirror.style.width=(parseFloat(style.width)-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))+'px';
         for(const line of lines){
             const row=document.createElement('div');
             row.textContent=line||'\u200b';
             mirror.append(row);
         }
         document.body.append(mirror);
-        const heights=Array.from(mirror.children,row=>row.offsetHeight);
+        const zoom=parseFloat(mirror.style.zoom)||1;
+        const heights=Array.from(mirror.children,row=>row.getBoundingClientRect().height/zoom);
         mirror.remove();
         heights.forEach((height,i)=>gutter.children[i].style.height=height+'px');
     }
