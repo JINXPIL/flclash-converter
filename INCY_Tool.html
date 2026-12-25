@@ -386,7 +386,10 @@ html.pc #editorBlockWrapper :is(.toolbar-btn,.editor-actions button,#btnToggleFs
 html.pc #deskPanel .main-header {position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 html.pc #deskPanel .main-header-content {flex-basis:100%;order:-1}
 html.pc #deskPanel .icon-btn {position:static;transform:none}
-html.pc #deskPanel .format-tabs {display:flex;flex-wrap:wrap}
+html.pc #deskPanel .format-tabs,html.desktopSite .platform-box .format-tabs {
+    width:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px
+}
+.format-tabs .format-tab {min-width:0;overflow-wrap:anywhere;text-align:center}
 html.pc #deskPanel .card {padding:8px}
 html.pc #deskPanel .abs-buttons {position:static;display:flex;flex-wrap:wrap;gap:4px}
 html.pc #deskPanel .abs-buttons button {flex:auto;padding:6px}
@@ -452,6 +455,10 @@ html.desktopSite .abs-buttons {display:flex;flex-wrap:wrap;position:static}
 html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
 @media(max-width:600px){html:not(.pc):not(.desktopSite) body {padding:8px 4px}html:not(.desktopSite) #editorBlockWrapper:not(.fullscreen){padding:7px}}
 
+
+.updateNotice {margin:auto;box-sizing:border-box;width:min(92vw,400px);background:var(--view-bg);border:1px solid var(--view-line);border-radius:14px;color:inherit;padding:20px;font:15px/1.5 system-ui;overflow-wrap:anywhere}
+.updateNotice::backdrop {background:#0009}
+.updateNotice button {width:100%;padding:10px;border:0;border-radius:8px;color:var(--view-bg);background:var(--view-accent);font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
@@ -995,15 +1002,75 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
     window.addEventListener('resize',()=>{if(site.checked&&auto)applyView()});
     applyView();
     const bridge=window.__TAURI_INTERNALS__;
+    // The WebView's alert() invokes a Tauri plugin command unavailable to web content.
+    // Keep result messages in the page. The installer still requires native confirmation.
+    const saveWarning={
+        ru:'Не удалось сохранить данные. Обновление приостановлено. Сохраните документ в файл и проверьте свободное место.',
+        en:'Could not save your data. Update paused. Save a copy and check available storage.',
+        es:'No se pudieron guardar los datos. Actualización pausada. Guarda una copia y revisa el espacio disponible.',
+        zh:'无法保存数据，更新已暂停。请另存文件并检查可用空间。',
+        'zh-TW':'無法儲存資料，更新已暫停。請另存檔案並檢查可用空間。',
+        fa:'ذخیره نشد. به‌روزرسانی متوقف شد. یک نسخه ذخیره و فضای خالی را بررسی کنید.'
+    };
+    function updateNotice(message){
+        const dialog=document.createElement('dialog');
+        dialog.className='updateNotice';
+        dialog.innerHTML='<form method="dialog"><strong></strong><p></p><button autofocus></button></form>';
+        dialog.querySelector('strong').textContent=words[language()][2];
+        dialog.querySelector('p').textContent=message;
+        dialog.querySelector('button').textContent=viewCopy[language()][5];
+        dialog.onclose=()=>dialog.remove();
+        document.body.append(dialog);
+        dialog.showModal();
+    }
+
+    // One atomic snapshot per native app, independent of the installed version.
+    const nativeApp=typeof bridge?.invoke==='function'||location.origin==='https://appassets.androidplatform.net';
+    const workspaceKey='incy.workspace.v1';
+    let capture, pendingSave;
+    function saveWorkspace(){
+        clearTimeout(pendingSave);
+        if(!capture)return false;
+        try{
+            localStorage.setItem(workspaceKey,JSON.stringify(capture()));
+            return true;
+        }catch{return false}
+    }
+    function beforeUpdate(){
+        if(saveWorkspace())return true;
+        updateNotice(saveWarning[language()]);
+        return false;
+    }
+    window.bindWorkspace=(read,restore)=>{
+        if(!nativeApp)return;
+        try{
+            const saved=JSON.parse(localStorage.getItem(workspaceKey));
+            if(saved)restore(saved);
+        }catch{console.warn('Workspace unavailable')}
+        capture=read;
+        const schedule=()=>{
+            clearTimeout(pendingSave);
+            pendingSave=setTimeout(saveWorkspace,500);
+        };
+        document.addEventListener('input',schedule);
+        document.addEventListener('change',schedule);
+        document.addEventListener('click',schedule);
+        document.addEventListener('visibilitychange',()=>{
+            if(document.hidden)saveWorkspace();
+        });
+        window.addEventListener('pagehide',saveWorkspace);
+    };
+
     if(typeof bridge?.invoke==='function'){
         update.hidden=false;
         update.onclick=async()=>{
             const t=viewCopy[language()];
+            if(!beforeUpdate())return;
             update.disabled=true;update.textContent=t[6];
             try{
                 const result=await bridge.invoke('desktop_update',{lang:language()});
-                if(result!=='cancel')alert(t[{current:7,pending:8,ready:9}[result]||10]);
-            }catch{alert(t[10])}
+                if(result!=='cancel')updateNotice(t[{current:7,pending:8,ready:9}[result]||10]);
+            }catch{updateNotice(t[10])}
             finally{update.disabled=false;labels()}
         };
     }
@@ -1063,7 +1130,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
     window.addEventListener('message',e=>{
         if(e.data!=='files'||e.ports.length!==1||port||location.origin!=='https://appassets.androidplatform.net')return;
         port=e.ports[0];update.hidden=false;
-        update.onclick=()=>port.postMessage('ui:update:'+language());
+        update.onclick=()=>{if(beforeUpdate())port.postMessage('ui:update:'+language())};
     });
 })();
 </script>
@@ -3961,7 +4028,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
         let liveUpdateTimer, typedDebounce;
         els.jsonEditor.addEventListener('input', () => {
             hasUnsavedChanges = true; updateLines(); if (els.vGraph.classList.contains('active')) buildG();
-            if(els.jsonEditor.value.length > 5) lsSet('incy_draft', els.jsonEditor.value);
+            if(!isCloudLink) lsSet('incy_draft', els.jsonEditor.value);
             clearTimeout(typedDebounce); typedDebounce = setTimeout(() => { saveEdState(els.jsonEditor.value); }, 600);
             clearTimeout(liveUpdateTimer); liveUpdateTimer = setTimeout(() => { linter(); refreshLinks(); }, 300);
         });
@@ -4106,9 +4173,33 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
 
         window.onload = () => {
             let draft = lsGet('incy_draft');
-            if(draft && draft.length > 20 && !isCloudLink) {
+            if(draft !== null && !isCloudLink) {
                 try { let p = JSON.parse(draft); els.jsonEditor.value = draft; els.pName.value = p.Name||t('m.draft'); updateLines(); refreshLinks(); } catch(e) { els.jsonEditor.value = draft; els.pName.value = t('m.draftRaw'); updateLines(); }
             } else if (!isCloudLink) { els.jsonEditor.value = defaultJsonTemplate; els.pName.value = 'New Config'; updateLines(); refreshLinks(); }
+            if(!isCloudLink)window.bindWorkspace(()=>({
+                text:els.jsonEditor.value, name:els.pName.value, source:els.srcInput.value,
+                saved:lastSavedJson, protocol:currentProtocol, auto:g('autoActivateToggle').checked,
+                wrap:els.jsonEditor.classList.contains('wrap-text'),
+                ext:g('fileExtSelect').value, customExt:g('fileExtInput').value
+            }),state=>{
+                if(typeof state.text!=='string')return;
+                els.jsonEditor.value=state.text;
+                lastSavedJson=typeof state.saved==='string'?state.saved:state.text;
+                hasUnsavedChanges=state.text!==lastSavedJson;
+                els.srcInput.value=state.source||'';
+                g('autoActivateToggle').checked=!!state.auto;
+                if(['incy','happ','custom'].includes(state.protocol))setProtocol(state.protocol);
+                els.jsonEditor.classList.toggle('wrap-text',!!state.wrap);
+                els.tLineH.style.opacity=state.wrap?'0.3':'1';
+                if([...g('fileExtSelect').options].some(o=>o.value===state.ext)){
+                    g('fileExtSelect').value=state.ext;
+                    g('fileExtInput').value=state.customExt||'';
+                    g('fileExtSelect').classList.toggle('hidden',state.ext==='custom');
+                    g('fileExtInput').classList.toggle('hidden',state.ext!=='custom');
+                }
+                updateLines();refreshLinks();
+                if(typeof state.name==='string')els.pName.value=state.name;
+            });
             appReady = true; saveEdState(els.jsonEditor.value); renderHist(); linter(); updateToggleLabel(); updateCloudWebUrlRow();
         };
 

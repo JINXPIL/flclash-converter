@@ -16,7 +16,7 @@
     }
     </script>
     <!-- /PWA -->
-    <title>Network Builder v17.17 ULTRA</title>
+    <title>Network Builder v17.17.1 ULTRA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -384,6 +384,10 @@ html.desktopSite .container h2 .badges-wrapper {width:auto}
 html.desktopSite .container .header-actions button {flex:1 1 95px;font-size:12px}
 @media(max-width:600px){html:not(.pc):not(.desktopSite) body {padding:6px 3px}html:not(.desktopSite) .container {padding:8px}#configPane #lineNumbers {padding-inline:3px!important;min-width:33px}}
 
+
+.updateNotice {margin:auto;box-sizing:border-box;width:min(92vw,400px);background:var(--view-bg);border:1px solid var(--view-line);border-radius:14px;color:inherit;padding:20px;font:15px/1.5 system-ui;overflow-wrap:anywhere}
+.updateNotice::backdrop {background:#0009}
+.updateNotice button {width:100%;padding:10px;border:0;border-radius:8px;color:var(--view-bg);background:var(--view-accent);font-weight:bold;cursor:pointer}
 </style>
     
 <style>
@@ -398,7 +402,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.17 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.17.1 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -1998,15 +2002,75 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
     window.addEventListener('resize',()=>{if(site.checked&&auto)applyView()});
     applyView();
     const bridge=window.__TAURI_INTERNALS__;
+    // The WebView's alert() invokes a Tauri plugin command unavailable to web content.
+    // Keep result messages in the page. The installer still requires native confirmation.
+    const saveWarning={
+        ru:'Не удалось сохранить данные. Обновление приостановлено. Сохраните документ в файл и проверьте свободное место.',
+        en:'Could not save your data. Update paused. Save a copy and check available storage.',
+        es:'No se pudieron guardar los datos. Actualización pausada. Guarda una copia y revisa el espacio disponible.',
+        zh:'无法保存数据，更新已暂停。请另存文件并检查可用空间。',
+        'zh-TW':'無法儲存資料，更新已暫停。請另存檔案並檢查可用空間。',
+        fa:'ذخیره نشد. به‌روزرسانی متوقف شد. یک نسخه ذخیره و فضای خالی را بررسی کنید.'
+    };
+    function updateNotice(message){
+        const dialog=document.createElement('dialog');
+        dialog.className='updateNotice';
+        dialog.innerHTML='<form method="dialog"><strong></strong><p></p><button autofocus></button></form>';
+        dialog.querySelector('strong').textContent=words[language()][2];
+        dialog.querySelector('p').textContent=message;
+        dialog.querySelector('button').textContent=viewCopy[language()][5];
+        dialog.onclose=()=>dialog.remove();
+        document.body.append(dialog);
+        dialog.showModal();
+    }
+
+    // One atomic snapshot per native app, independent of the installed version.
+    const nativeApp=typeof bridge?.invoke==='function'||location.origin==='https://appassets.androidplatform.net';
+    const workspaceKey='builder.workspace.v1';
+    let capture, pendingSave;
+    function saveWorkspace(){
+        clearTimeout(pendingSave);
+        if(!capture)return false;
+        try{
+            localStorage.setItem(workspaceKey,JSON.stringify(capture()));
+            return true;
+        }catch{return false}
+    }
+    function beforeUpdate(){
+        if(saveWorkspace())return true;
+        updateNotice(saveWarning[language()]);
+        return false;
+    }
+    window.bindWorkspace=(read,restore)=>{
+        if(!nativeApp)return;
+        try{
+            const saved=JSON.parse(localStorage.getItem(workspaceKey));
+            if(saved)restore(saved);
+        }catch{console.warn('Workspace unavailable')}
+        capture=read;
+        const schedule=()=>{
+            clearTimeout(pendingSave);
+            pendingSave=setTimeout(saveWorkspace,500);
+        };
+        document.addEventListener('input',schedule);
+        document.addEventListener('change',schedule);
+        document.addEventListener('click',schedule);
+        document.addEventListener('visibilitychange',()=>{
+            if(document.hidden)saveWorkspace();
+        });
+        window.addEventListener('pagehide',saveWorkspace);
+    };
+
     if(typeof bridge?.invoke==='function'){
         update.hidden=false;
         update.onclick=async()=>{
             const t=viewCopy[language()];
+            if(!beforeUpdate())return;
             update.disabled=true;update.textContent=t[6];
             try{
                 const result=await bridge.invoke('desktop_update',{lang:language()});
-                if(result!=='cancel')alert(t[{current:7,pending:8,ready:9}[result]||10]);
-            }catch{alert(t[10])}
+                if(result!=='cancel')updateNotice(t[{current:7,pending:8,ready:9}[result]||10]);
+            }catch{updateNotice(t[10])}
             finally{update.disabled=false;labels()}
         };
     }
@@ -2059,12 +2123,12 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
     window.addEventListener('message',e=>{
         if(e.data!=='files'||e.ports.length!==1||port||location.origin!=='https://appassets.androidplatform.net')return;
         port=e.ports[0];update.hidden=false;
-        update.onclick=()=>port.postMessage('ui:update:'+language());
+        update.onclick=()=>{if(beforeUpdate())port.postMessage('ui:update:'+language())};
     });
 })();
 </script>
 <script>
-        const APP_VERSION = "17.17";
+        const APP_VERSION = "17.17.1";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -3200,6 +3264,26 @@ function toggleAppTheme() {
             DiagnosticLogger.initSystem();
             ThemeManager.init();
             AppState.init();
+            window.bindWorkspace(()=>({
+                input:$['input'].value, template:$['customTemplateInput'].value,
+                provider:$['providerModeSwitch'].checked, proxies:AppState.proxies,
+                text:readOutputText(), wrap:$['configPane'].classList.contains('wrap')
+            }),saved=>{
+                if(!Array.isArray(saved.proxies)||typeof saved.text!=='string')return;
+                $['input'].value=saved.input||'';
+                $['customTemplateInput'].value=saved.template||'';
+                $['providerModeSwitch'].checked=!!saved.provider;
+                updateModeLabel(!!saved.provider);
+                AppState.proxies=saved.proxies;
+                renderCards();
+                // Rendering cards generates output. Restore manual edits last.
+                perfectConfigData='';
+                restoreOutputText(saved.text);
+                $['configPane'].classList.toggle('wrap',saved.wrap!==false);
+                $['wrapLines'].setAttribute('aria-pressed',String(saved.wrap!==false));
+                autoResize($['input']);autoResize($['customTemplateInput']);
+                AppState.saveState();updateLineNumbers();
+            });
             DiagnosticLogger.add('SYSTEM', 'Загрузка страницы завершена');
 
             try {
@@ -3228,7 +3312,13 @@ function toggleAppTheme() {
     // Ignore only that marker. Interior breaks and literal newlines are data.
     function readOutputText(){
         const editor=document.getElementById('outputEditor');
+        // Chromium omits text under visibility:hidden while a phone panel is open.
+        // Read it synchronously without changing the layout or moving the caret.
+        const hidden=getComputedStyle(editor).visibility==='hidden';
+        const previous=editor.style.visibility;
+        if(hidden)editor.style.visibility='visible';
         const text=editor.innerText;
+        if(hidden)editor.style.visibility=previous;
         return editor.lastChild?.nodeName==='BR' && text.endsWith('\n')
             ? text.slice(0,-1) : text;
     }

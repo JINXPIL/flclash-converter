@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.17 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.17.1 ULTRA</h1>
 
 <p align="center">
   Network Builder собирает конфигурации для FlClash и других клиентов из ссылок, файлов и подписок. Результат можно редактировать прямо в браузере.
@@ -55,7 +55,9 @@
 
 В настольных сборках с 17.17 кнопка **Обновить** проверяет GitHub Releases. Сохраните работу перед подтверждением. Приложение сверяет SHA-256 с данными GitHub и открывает MSI, DMG или DEB. Завершите установку в системе. Переносной EXE остаётся на месте, запускайте установленную версию. Для AppImage откроется папка с новым файлом.
 
-**[Скачать для Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.17.apk`
+С версии 17.17.1 приложения Android и ПК сохраняют рабочие данные локально, в том числе исходный текст и черновик. Перед обновлением сохранение проверяется. Устанавливайте поверх прежней версии без удаления приложения и очистки его данных. Если у вас версия 17.17, сначала сохраните важные документы в файлы.
+
+**[Скачать для Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.17.1.apk`
 
 Версия 17.11 устанавливается отдельно от APK 17.05. Сохраните данные в старом приложении перед переходом. Новое приложение не переносит их автоматически.
 
@@ -311,10 +313,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 Для запуска в браузере скачайте нужный HTML в разделе **Assets**. В ZIP находятся все три страницы, профили, шесть README и инструкции Throne.
 
-- `Network-Builder-17.17.html` · Network Builder
+- `Network-Builder-17.17.1.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.17.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.17.1.zip` · HTML + JSON + YAML + README
 
 Профили JSON, ссылки DEEPLINK, конфигурации Mihomo и архив исходников Tauri доступны отдельно. Контрольные суммы приведены в `SHA256SUMS.txt`. Установщики доступны, только если они подготовлены для этой версии.
 
