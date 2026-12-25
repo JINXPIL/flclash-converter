@@ -97,7 +97,7 @@ public final class MainActivity extends Activity {
         if (!isDestroyed()) web.evaluateJavascript("showT(t('m.saveFail'),1)",null);
     }
     private void receive(String data){
-        if(mobile.handle(data))return;
+        if(mobile.handle(data,port))return;
         if (pending != null || data == null || data.length()>65540) return;
         try {
             if (data.startsWith("file:")){

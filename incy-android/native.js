@@ -4,7 +4,7 @@
         if (e.data !== 'files' || e.ports.length !== 1 || channel) return;
         channel = e.ports[0];
         channel.onmessage = ({data}) => {
-            if (!pending) return;
+            if (!pending || data.startsWith('clip:')) return;
             const {resolve,reject} = pending;
             pending = null;
             if (data === 'error') reject(new Error('save'));
