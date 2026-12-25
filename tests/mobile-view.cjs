@@ -48,12 +48,14 @@ const assert=require('node:assert/strict');
             const rect=await p.locator('#uiRange').boundingBox();
             const touch=(type,x)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x==null?[]:[{x:rect.x+x*rect.width,y:rect.y+rect.height/2}]});
             const scale=()=>p.evaluate(()=>document.documentElement.style.getPropertyValue('--ui-scale'));
-            const initial=await scale();
-            await touch('touchStart',0.15);
-            for(let i=2;i<=9;i++){
+            let previous=await scale();
+            await touch('touchStart',0.05);
+            for(let i=3;i<=9;i+=2){
                 await touch('touchMove',i/10);
                 assert.deepEqual(await p.locator('#uiRange').boundingBox(),rect);
-                assert.equal(await scale(),initial);
+                await p.waitForFunction(old=>document.documentElement.style.getPropertyValue('--ui-scale')!==old,previous);
+                previous=await scale();
+                assert.equal(Number(previous),await p.evaluate(()=>Number(uiRange.value)/100));
             }
             await touch('touchEnd');
             await p.waitForFunction(()=>Number(uiRange.value)>100);
@@ -68,12 +70,15 @@ const assert=require('node:assert/strict');
             const track=await p.locator('#fontRange').boundingBox();
             await p.mouse.move(track.x+30,track.y+20);
             await p.mouse.down();
-            for(const x of [70,140,210,270]){
-                await p.mouse.move(track.x+x,track.y+20);
+            for(const x of [0.2,0.4,0.7,0.9]){
+                await p.mouse.move(track.x+x*track.width,track.y+20);
                 assert.deepEqual(await p.locator('#fontRange').boundingBox(),track);
-                assert.equal(await p.evaluate(()=>document.documentElement.style.getPropertyValue('--editor-font')),'13px');
+                await p.waitForFunction(()=>document.documentElement.style.getPropertyValue('--editor-font')===fontRange.value+'px');
             }
             await p.mouse.up();
+            const px=await p.evaluate(()=>Number(fontRange.value));
+            await p.click('#fontRange + button');
+            assert.equal(await p.evaluate(()=>Number(fontRange.value)),px+1);
             assert.notEqual(await p.evaluate(()=>document.documentElement.style.getPropertyValue('--editor-font')),'13px');
             await p.click('#viewDone');
             const editor=builder?'#outputEditor':'#jsonEditor';

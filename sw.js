@@ -1,7 +1,7 @@
 // Only cache public application files. Never store profile URLs, queries or API responses.
 const base = self.registration.scope;
 const prefix = 'jinxpil-apps:' + base + ':';
-const cacheName = prefix + '17.17.2-1';
+const cacheName = prefix + '17.17.3-1';
 const pages = ['index.html','INCY_Tool.html'];
 const local = [...pages,...['network','incy'].flatMap(n => [
     'pwa/'+n+'.webmanifest','pwa/'+n+'-192.png','pwa/'+n+'-512.png'
