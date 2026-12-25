@@ -9,7 +9,7 @@
   <a href="./README.es.md"><b>🇪🇸 Español</b></a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.16.1 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.17 ULTRA</h1>
 
 <p align="center">
   Network Builder crea configuraciones para FlClash y otros clientes a partir de enlaces, archivos y suscripciones. Puedes revisar y editar el resultado en el navegador.
@@ -51,7 +51,11 @@ Abre la versión web y elige Instalar aplicación o Añadir a la pantalla de ini
 
 En **Modo PC**, elige un panel a la izquierda. En pantallas anchas se abre junto al editor. Pulsa **Código** para ocultarlo. En Builder, **Ajustar líneas** solo cambia la visualización del texto. Puedes ampliar el editor a pantalla completa. Guarda los cambios, pulsa **Actualizar** y confirma en Android. Si tienes una versión anterior a 17.15, instala primero el nuevo APK manualmente sobre la versión anterior.
 
-**[Descargar para Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.16.1.apk`
+Pulsa el porcentaje o **Aa**. **Sitio de escritorio** ajusta la página ancha a la pantalla. Ajusta la escala y la letra por separado o pulsa **Ajustar al ancho**.
+
+Desde 17.17, **Actualizar** en el ordenador consulta GitHub Releases. Guarda los cambios antes de confirmar. La aplicación comprueba el SHA-256 de GitHub y abre el MSI, DMG o DEB. Termina la instalación en el sistema. El EXE portátil no cambia, usa la aplicación instalada. Para AppImage se abre la carpeta con el nuevo archivo.
+
+**[Descargar para Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.17.apk`
 
 La versión 17.11 se instala por separado del APK 17.05. Guarda tus datos en la aplicación anterior antes de cambiar. No se transfieren automáticamente.
 
@@ -307,10 +311,10 @@ El navegador procesa los datos. La página carga dependencias externas y consult
 
 Para abrir una página en el navegador, descarga su archivo HTML en **Assets**. El ZIP contiene las tres páginas, los perfiles, los seis README y las guías de Throne.
 
-- `Network-Builder-17.16.1.html` · Network Builder
+- `Network-Builder-17.17.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.16.1.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.17.zip` · HTML + JSON + YAML + README
 
 Los perfiles JSON, los archivos DEEPLINK, las configuraciones de Mihomo y el código fuente de Tauri también se ofrecen por separado. Consulta las sumas de verificación en `SHA256SUMS.txt`. Solo se incluyen instaladores preparados para esa versión.
 

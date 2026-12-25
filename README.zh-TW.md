@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.16.1 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.17 ULTRA</h1>
 
 <p align="center">
   Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用戶端的設定檔。你可以直接在瀏覽器中檢查及編輯結果。
@@ -51,7 +51,11 @@
 
 切換到**電腦版**後，從左側選擇面板。寬螢幕上，面板與編輯器會並排顯示。點選**程式碼**可收合面板。Builder 的**自動換行**只會改變顯示方式。編輯器也可單獨全螢幕顯示。儲存變更後，點選 **更新** 並在 Android 確認安裝。若版本低於 17.15，請先手動覆蓋安裝新版 APK。
 
-**[下載 Android 版](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.16.1.apk`
+點選百分比或 **Aa**，選擇**電腦版網站**讓寬頁面符合螢幕。可分別調整介面與字級，或選擇**符合寬度**。
+
+從 17.17 起，桌面版的**更新**會檢查 GitHub Releases。請儲存後再確認。程式會比對 GitHub 提供的 SHA-256 並開啟 MSI、DMG 或 DEB。請在系統中完成安裝。可攜式 EXE 維持原樣，請啟動安裝後的程式。AppImage 會開啟新檔案所在的資料夾。
+
+**[下載 Android 版](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.17.apk`
 
 17.11 版會與 17.05 版並存。切換前請在舊應用程式中備份資料。資料不會自動移轉。
 
@@ -307,10 +311,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 在 **Assets** 下載所需的 HTML 檔案，再用瀏覽器開啟。ZIP 包含三個頁面、設定檔、六種語言的 README 和 Throne 指南。
 
-- `Network-Builder-17.16.1.html` · Network Builder
+- `Network-Builder-17.17.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.16.1.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.17.zip` · HTML + JSON + YAML + README
 
 也可單獨下載 JSON 設定檔、DEEPLINK 檔案、Mihomo 設定檔及 Tauri 原始碼壓縮檔。校驗值請見 `SHA256SUMS.txt`。只有本版本提供的安裝程式才會附上。
 
