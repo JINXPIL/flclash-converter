@@ -45,12 +45,17 @@ cfg.write_text(json.dumps(settings,indent=2),encoding="utf8")
 # Both shells share the same restricted updater. No path or URL comes from JS.
 native = root / "src-tauri"
 shutil.copyfile("desktop/update.rs", native / "src/update.rs")
+shutil.copyfile("desktop/languages.rs", native / "src/languages.rs")
 lib = native / "src/lib.rs"
 rust = lib.read_text("utf8")
 entry = ".invoke_handler(tauri::generate_handler!["
 if rust.count(entry) != 1:
     raise ValueError("Unexpected Tauri command registration")
-lib.write_text(rust.replace(entry, ".manage(update::PendingInstaller::default())\n        " + entry + "\n            update::desktop_update,\n            update::launch_update,") + "\nmod update;\n", "utf8")
+lib.write_text(rust.replace(entry, ".manage(update::PendingInstaller::default())\n        " + entry + "\n            update::desktop_update,\n            update::launch_update,\n            languages::preferred_languages,") + "\nmod update;\nmod languages;\n", "utf8")
 manifest = native / "Cargo.toml"
 deps = 'serde_json = "1"\nsemver = "1"\nsha2 = "0.10"\ntempfile = "3.27"\n'
 manifest.write_text(manifest.read_text("utf8").replace("[dependencies]\n", "[dependencies]\n" + deps), "utf8")
+with manifest.open("a", encoding="utf8") as f:
+    f.write("""\n[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Globalization"] }
+""")

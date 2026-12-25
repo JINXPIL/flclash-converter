@@ -19,9 +19,15 @@ public final class MainActivity extends Activity {
     private WebView web;
     private io.github.jinxpil.mobile.Mobile mobile;
 
+    private void sendLanguages(){
+        if(web!=null && PAGE.equals(web.getUrl())){
+            String tags=getResources().getConfiguration().getLocales().toLanguageTags();
+            web.postWebMessage(new WebMessage("ui:languages:"+tags),Uri.parse(ORIGIN));
+        }
+    }
     @Override public void onWindowFocusChanged(boolean focused){
         super.onWindowFocusChanged(focused);
-        if(focused && mobile!=null)mobile.restore();
+        if(focused && mobile!=null){mobile.restore();sendLanguages();}
     }
     private WebMessagePort port;
     private ValueCallback<Uri[]> picker;
@@ -73,6 +79,7 @@ public final class MainActivity extends Activity {
                     }
                 });
                 view.postWebMessage(new WebMessage("files",new WebMessagePort[]{pair[1]}),Uri.parse(ORIGIN));
+                sendLanguages();
             }
         });
         web.setWebChromeClient(new WebChromeClient(){
