@@ -35,6 +35,11 @@ else:
     page = root/"index.html"
     html = re.sub(r"<!-- PWA -->.*?<!-- /PWA -->","",page.read_text(encoding="utf8"),flags=re.S)
     page.write_text(html.replace("const INCY_WEB_URL = '';","const INCY_WEB_URL = 'https://jinxpil.github.io/flclash-converter/INCY_Tool.html';"),encoding="utf8")
+settings["app"]["windows"][0]["title"] = f'{settings["productName"]} v{version} · JINXPIL'
+settings["bundle"]["publisher"] = "JINXPIL"
+settings["bundle"]["copyright"] = "© JINXPIL"
+page = root / "index.html"
+page.write_text(re.sub(r'v[0-9.]+(?= · JINXPIL)', 'v'+version, page.read_text("utf8")), "utf8")
 cfg.write_text(json.dumps(settings,indent=2),encoding="utf8")
 
 # Both shells share the same restricted updater. No path or URL comes from JS.
@@ -45,7 +50,7 @@ rust = lib.read_text("utf8")
 entry = ".invoke_handler(tauri::generate_handler!["
 if rust.count(entry) != 1:
     raise ValueError("Unexpected Tauri command registration")
-lib.write_text(rust.replace(entry, entry + "\n            update::desktop_update,") + "\nmod update;\n", "utf8")
+lib.write_text(rust.replace(entry, ".manage(update::PendingInstaller::default())\n        " + entry + "\n            update::desktop_update,\n            update::launch_update,") + "\nmod update;\n", "utf8")
 manifest = native / "Cargo.toml"
 deps = 'serde_json = "1"\nsemver = "1"\nsha2 = "0.10"\ntempfile = "3.27"\n'
 manifest.write_text(manifest.read_text("utf8").replace("[dependencies]\n", "[dependencies]\n" + deps), "utf8")
