@@ -16,7 +16,15 @@ const assert=require('node:assert/strict');
             await ctx.addInitScript(()=>{
                 window.alert=()=>{throw Error('plugin:dialog|message not allowed by ACL')};
                 window.__TAURI_INTERNALS__={invoke:async cmd=>{
+                    if(cmd==='launch_update'){
+                        window.launches=(window.launches||0)+1;
+                        return 'closing';
+                    }
                     if(cmd!=='desktop_update')return;
+                    if(window.statusCode==='quota-after-download'){
+                        Storage.prototype.setItem=()=>{throw Error('quota')};
+                        return 'prepared';
+                    }
                     window.calls=(window.calls||0)+1;
                     if(window.statusCode==='offline')throw Error('offline');
                     return window.statusCode||'current';
@@ -24,6 +32,7 @@ const assert=require('node:assert/strict');
             });
             let p=await ctx.newPage();
             await p.goto(pathToFileURL(file).href);
+            assert.match(await p.locator('.appCredit').innerText(),/v\d+\.\d+\.\d+ · JINXPIL/);
             const text=builder?'user: test\n\nfinal':'{}';
             const editor=builder?'#outputEditor':'#jsonEditor';
             const source=builder?'#input':'#srcInput';
@@ -51,6 +60,14 @@ const assert=require('node:assert/strict');
                 if(result!=='cancel')await p.click('.updateNotice button');
             }
             assert.equal(await p.evaluate(()=>window.calls),5);
+            assert.equal(await p.evaluate(()=>window.launches),undefined);
+            await p.evaluate(()=>window.statusCode='prepared');
+            await p.click('#appUpdate');
+            await p.waitForFunction(()=>window.launches===1);
+            await p.evaluate(()=>window.statusCode='quota-after-download');
+            await p.click('#appUpdate');
+            await p.click('.updateNotice button');
+            assert.equal(await p.evaluate(()=>window.launches),1);
             await p.close();
             p=await ctx.newPage();
             await p.goto(pathToFileURL(file).href);
