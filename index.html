@@ -17,7 +17,7 @@
     </script>
     <!-- /PWA -->
     <meta name="author" content="JINXPIL">
-    <title>Network Builder v17.17.5 · JINXPIL</title>
+    <title>Network Builder v17.18.0 · JINXPIL</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -424,7 +424,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.17.5 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.18.0 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -441,7 +441,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
             </div>
             
             <div class="screen-tools">
-    <small class="appCredit" dir="ltr">v17.17.5 · JINXPIL</small>
+    <small class="appCredit" dir="ltr">v17.18.0 · JINXPIL</small>
     <button type="button" id="pcMode" aria-pressed="false"></button>
     <button type="button" id="appUpdate" hidden></button>
 </div>
@@ -2176,7 +2176,7 @@ rules:
         }catch{console.warn('Workspace unavailable')}
         capture=read;
         const schedule=event=>{
-            if(event.target.closest?.('#deskRail,#viewPanel,#viewZoom,.editorZoom,#appUpdate,#pcMode,#focusConfig,#btnToggleFs'))return;
+            if(event.target.closest?.('#versions,#versionsBtn,#deskRail,#viewPanel,#viewZoom,.editorZoom,#appUpdate,#pcMode,#focusConfig,#btnToggleFs'))return;
             dirty=true;
             clearTimeout(pendingSave);
             pendingSave=setTimeout(saveWorkspace,500);
@@ -2248,7 +2248,7 @@ rules:
         pc.setAttribute('aria-pressed',String(active)); labels();sync();
     }
     pc.onclick=()=>mode(!root.classList.contains('pc'));
-    window.leavePc=()=>{if(pane.classList.contains('focused')){editor(false);return true;}if(!root.classList.contains('pc'))return false;if(!inspector.hidden){selectPanel(0);return true;}mode(false);return true};
+    window.leavePc=()=>{const dialog=document.getElementById('versions');if(dialog?.open){dialog.close();return true;}if(pane.classList.contains('focused')){editor(false);return true;}if(!root.classList.contains('pc'))return false;if(!inspector.hidden){selectPanel(0);return true;}mode(false);return true};
     document.addEventListener('fullscreenchange',()=>{
         if(!document.fullscreenElement && requested){
             requested=false;
@@ -2293,7 +2293,7 @@ rules:
 })();
 </script>
 <script>
-        const APP_VERSION = "17.17.5";
+        const APP_VERSION = "17.18.0";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -4906,6 +4906,7 @@ async function pingAll() {
             perfectConfigData = finalOutput;
             
             outputElement.innerText = finalOutput.trim();
+            outputElement.dispatchEvent(new Event("versionchange"));
             autoResize(outputElement);
             AppState.saveEditorState();
             updateLineNumbers();
@@ -4975,5 +4976,308 @@ async function pingAll() {
             }
         }
     </script>
+<!-- version-panel -->
+<style>
+#versionsBtn{flex:none;padding:6px 9px;min-height:36px;font:600 13px system-ui;color:var(--view-accent);background:var(--view-bg);border:1px solid var(--view-line);border-radius:8px;cursor:pointer}
+.fs-header:has(#versionsBtn){flex-wrap:wrap}
+@media(max-width:600px){#versionsBtn{font-size:12px;padding:5px}.fs-header:has(#versionsBtn) .fs-header-info{flex-basis:100%}}
+#versions{box-sizing:border-box;width:min(940px,97vw);max-width:97vw;height:min(780px,94dvh);max-height:94dvh;margin:auto;padding:14px;border:1px solid var(--view-line);border-radius:16px;background:var(--view-bg);color:inherit;font:14px/1.35 system-ui;overflow:auto;overscroll-behavior:contain}
+#versions[open]{display:flex;flex-direction:column;gap:10px}
+#versions::backdrop{background:#0007}
+#versions *{box-sizing:border-box;min-width:0}
+#versions [hidden]{display:none!important}
+#versions header,#versions footer,#versions .vbar,#versions label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#versions label{flex-wrap:nowrap;cursor:pointer}
+#versions label input{flex:none}
+#versions header{justify-content:space-between;font-size:17px}
+#versions :is(button,input,select,textarea){margin:0;padding:7px 10px;min-height:37px;width:auto;max-width:100%;border-radius:8px;border:1px solid var(--view-line);background:var(--bg-input,var(--input-bg));color:inherit;font:inherit;box-shadow:none;transform:none}
+#versions input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--view-accent);appearance:auto}
+#versions button{cursor:pointer;font-weight:600;white-space:normal}
+#versions button:hover,#versions button:focus-visible,#versions .primary{border-color:var(--view-accent);color:var(--view-accent)}
+#versions button:disabled{opacity:.5;cursor:default}
+#versions .grow{flex:1 1 128px}
+#versions .sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#versions .source{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px}
+#versions select{appearance:auto;background-image:none;width:100%}
+#versions textarea{grid-column:1/-1;width:100%;height:90px;resize:vertical;font:13px/1.4 monospace;direction:ltr}
+#versions .changes{flex:1 0 135px;overflow:auto;overscroll-behavior:contain;direction:ltr;background:var(--bg-input,var(--input-bg));border:1px solid var(--view-line);border-radius:10px;font:13px/1.55 monospace;text-align:left;tab-size:4}
+#versions .changes div{display:grid;grid-template-columns:5ch 5ch 2ch 1fr;padding:2px 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+#versions .changes span{opacity:.7;user-select:none;text-align:right;padding-right:1ch}
+#versions .plus{background:#23bd7230;border-left:3px solid #23bd72}
+#versions .minus{background:#e3585830;border-left:3px solid #e35858}
+#versions .same{border-left:3px solid transparent}
+#versions small{font-size:12px;opacity:.85}
+#versions [role=status]{color:var(--view-accent);overflow-wrap:anywhere}
+#versions [role=status]:empty{display:none}
+#versions .danger{color:#e85858}
+@media(max-width:650px){#versions{padding:9px;font-size:13px}#versions .sources{grid-template-columns:1fr}#versions :is(button,input,select){padding:6px}#versions .changes{font-size:12px}}
+</style>
+<dialog id="versions" aria-labelledby="vTitle">
+<header><strong id="vTitle" data-v="1"></strong><button id="vClose" autofocus>✕</button></header>
+<div class="vbar"><input id="vName" class="grow" maxlength="70"><button id="vSave" class="primary" data-v="2"></button></div>
+<label><input type="checkbox" id="vAuto"><small data-v="3"></small></label>
+<div class="sources"></div>
+<div class="vbar"><b class="grow" id="vSummary" dir="auto"></b><label><input id="vOnly" type="checkbox"><small data-v="8"></small></label></div>
+<div class="changes" tabindex="0"></div>
+<div class="vbar"><button id="vPrev">←</button><small id="vPage"></small><button id="vNext">→</button><small class="grow" data-v="9"></small></div>
+<footer><button id="vRestore" class="primary grow" data-v="10"></button><button id="vDelete" data-v="11"></button><button id="vClear" data-v="12"></button></footer>
+<div role="status"></div>
+<div class="vbar" id="vConfirm" hidden><strong class="grow"></strong><button data-v="13"></button><button data-v="14"></button></div>
+</dialog>
+<script>
+(()=>{
+'use strict';
+const builder=!!document.getElementById('outputEditor');
+const editor=document.getElementById(builder?'outputEditor':'jsonEditor');
+const read=()=>builder?readOutputText():editor.value;
+const panel=document.getElementById('versions'), find=q=>panel.querySelector(q);
+const button=document.createElement('button');
+button.type='button';button.id='versionsBtn';
+document.querySelector(builder?'.editor-header':'.fs-header').append(button);
+const strings={
+ ru:'Версии|История и сравнение|Сохранить версию|Автосохранение после паузы · до 30 версий на устройстве|Редактор|Вставить текст|Файл|Одинаковые тексты|Только изменения|− удалено из A · + добавлено в B|Восстановить A|Удалить A|Очистить версии|Подтвердить|Отмена|Название версии|Текущий текст будет сохранён перед заменой.|Не удалось сохранить или прочитать версию. Проверьте место и доступ к хранилищу.|До восстановления|Авто|Сохранено|Файл не прочитан или больше 5 МБ|Закрыть|Удалить все версии этого приложения на устройстве?|Текст изменился. Повторите сравнение.|Профили|Восстановлено|Крупный блок показан целиком',
+ en:'Versions|History and comparison|Save version|Autosave after a pause · up to 30 local versions|Editor|Paste text|File|Identical texts|Changes only|− removed from A · + added in B|Restore A|Delete A|Clear versions|Confirm|Cancel|Version name (optional)|Current text will be saved before replacement.|Could not read or save a version. Check storage access and space.|Before restore|Auto|Saved|Unreadable file or larger than 5 MB|Close|Delete all local versions for this app?|Text changed. Compare again.|Profiles|Restored|Large block shown in full',
+ es:'Versiones|Historial y comparación|Guardar versión|Autoguardado tras una pausa · hasta 30 versiones locales|Editor|Pegar texto|Archivo|Textos idénticos|Solo cambios|− eliminado de A · + añadido en B|Restaurar A|Eliminar A|Borrar versiones|Confirmar|Cancelar|Nombre opcional|El texto actual se guardará antes del cambio.|Error de lectura o guardado. Comprueba el espacio y los permisos.|Antes de restaurar|Auto|Guardado|Archivo ilegible o superior a 5 MB|Cerrar|¿Borrar todas las versiones locales de esta aplicación?|Texto modificado. Vuelve a comparar.|Perfiles|Restaurado|Bloque grande mostrado completo',
+ zh:'版本|历史与对比|保存版本|暂停后自动保存 · 本地最多 30 个版本|编辑器|粘贴文本|文件|文本相同|仅更改|− A 中删除 · + B 中新增|恢复 A|删除 A|清除版本|确认|取消|版本名（可选）|替换前将保存当前文本。|读写失败，请检查存储权限和空间。|恢复前|自动|已保存|无法读取或文件大于 5 MB|关闭|删除此应用的所有本地版本？|文本已更改，请重新比较。|配置|已恢复|大段更改已完整显示',
+ 'zh-TW':'版本|歷史與比較|儲存版本|暫停後自動儲存 · 本機最多 30 個版本|編輯器|貼上文字|檔案|文字相同|僅變更|− A 中刪除 · + B 中新增|還原 A|刪除 A|清除版本|確認|取消|版本名稱（選填）|取代前將儲存目前文字。|讀寫失敗，請檢查儲存權限和空間。|還原前|自動|已儲存|無法讀取或檔案大於 5 MB|關閉|刪除此應用程式的所有本機版本？|文字已變更，請重新比較。|設定檔|已還原|大段變更已完整顯示',
+ fa:'نسخه‌ها|تاریخچه و مقایسه|ذخیره نسخه|ذخیره خودکار پس از مکث · تا ۳۰ نسخه محلی|ویرایشگر|چسباندن متن|فایل|متن‌ها یکسان‌اند|فقط تغییرات|− حذف از A · + افزودن به B|بازیابی A|حذف A|پاک کردن نسخه‌ها|تأیید|لغو|نام نسخه (اختیاری)|متن فعلی پیش از جایگزینی ذخیره می‌شود.|خطای ذخیره یا خواندن. فضا و مجوز را بررسی کنید.|پیش از بازیابی|خودکار|ذخیره شد|فایل ناخوانا یا بزرگ‌تر از ۵ مگابایت|بستن|همه نسخه‌های محلی این برنامه حذف شوند؟|متن تغییر کرده است. دوباره مقایسه کنید.|نمایه‌ها|بازیابی شد|بخش بزرگ به‌طور کامل نمایش داده شده است'
+};
+let t;
+function translate(){
+    const lang=document.documentElement.lang;
+    t=(strings[lang]||strings[lang.split('-')[0]]||strings.en).split('|');
+    button.textContent='⇄ '+t[0];button.title=t[1];button.ariaLabel=t[1];
+    panel.querySelectorAll('[data-v]').forEach(el=>el.textContent=t[el.dataset.v]);
+    find('#vName').placeholder=t[15];find('#vClose').ariaLabel=t[22];
+}
+translate();
+new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const status=find('[role=status]'),auto=find('#vAuto'),confirmBar=find('#vConfirm');
+const dbName=(builder?'builder':'incy')+'.versions.v1';
+const privateLink=!builder&&/[?&]sid=/.test(location.search);
+try{auto.checked=!privateLink&&localStorage.getItem(dbName)==='1'}catch{}
+auto.disabled=privateLink;
+function failure(){
+    status.textContent=t[17];button.textContent='⚠ '+t[0];button.title=t[17];
+}
+function transaction(work,all=false){
+    return new Promise((resolve,reject)=>{
+        const request=indexedDB.open(dbName,1);
+        request.onupgradeneeded=()=>request.result.createObjectStore('versions',{keyPath:'id',autoIncrement:true});
+        request.onerror=()=>reject(request.error);
+        request.onsuccess=()=>{
+            const db=request.result,tx=db.transaction('versions','readwrite'),store=tx.objectStore('versions');
+            let result;
+            tx.onabort=()=>{db.close();reject(tx.error)};
+            tx.oncomplete=()=>{db.close();resolve(result)};
+            // Autosave reads only the newest text and the keys for retention.
+            const query=all?store.getAll():store.getAllKeys();
+            query.onsuccess=()=>{
+                const list=query.result.reverse();
+                if(all||!list.length){result=work(store,list);return}
+                const latest=store.get(list[0]);
+                latest.onsuccess=()=>{result=work(store,list,latest.result)};
+            };
+        };
+    });
+}
+function snapshot(text,name,reason){
+    return transaction((store,list,latest)=>{
+        if(reason&&latest?.text===text)return;
+        store.add({text,name,reason,date:Date.now()});
+        for(const id of list.slice(29))store.delete(id);
+    });
+}
+let timer;
+function schedule(event){
+    if(event?.type==='versionchange'&&timer)return;
+    clearTimeout(timer);
+    timer=0;
+    if(auto.checked)timer=setTimeout(()=>{
+        timer=0;
+        snapshot(read(),'',19).catch(failure);
+    },1800);
+}
+editor.addEventListener('input',schedule);
+editor.addEventListener('versionchange',schedule);
+auto.onchange=()=>{
+    try{localStorage.setItem(dbName,auto.checked?'1':'0')}catch{failure()}
+    clearTimeout(timer);timer=0;
+    if(auto.checked)snapshot(read(),'',19).catch(failure);
+};
+// Trim common ends, then use a bounded shortest edit script (Myers).
+// For very different files keep both complete blocks instead of quadratic work.
+function compare(left,right){
+    const split=text=>text===''?[]:text.split(/\r\n?|\n/);
+    const a=split(left),b=split(right);
+    let start=0,n=a.length,m=b.length;
+    while(start<n&&start<m&&a[start]===b[start])start++;
+    while(n>start&&m>start&&a[n-1]===b[m-1]){n--;m--}
+    let path=[],trace=[],coarse=false,steps=0;
+    const v=new Map([[1,start]]);
+    search:for(let d=0;d<=Math.min(400,n+m-2*start);d++){
+        trace.push(new Map(v));
+        for(let k=-d;k<=d;k+=2){
+            let x=k===-d||(k!==d&&v.get(k-1)<v.get(k+1))?v.get(k+1):v.get(k-1)+1;
+            let y=x-k;
+            while(x<n&&y<m&&a[x]===b[y]){x++;y++;if(++steps>500000)break search}
+            v.set(k,x);
+            if(x<n||y<m)continue;
+            for(let j=d;j>0;j--){
+                const prev=trace[j],diag=x-y;
+                const down=diag===-j||(diag!==j&&prev.get(diag-1)<prev.get(diag+1));
+                const from=down?diag+1:diag-1,px=prev.get(from),py=px-from;
+                while(x>px&&y>py){path.push(' ');x--;y--}
+                path.push(down?'+':'-');x=px;y=py;
+            }
+            path.reverse();break search;
+        }
+    }
+    if(!path.length&&(n>start||m>start)){
+        coarse=n>start&&m>start;
+        path=Array(n-start).fill('-').concat(Array(m-start).fill('+'));
+    }
+    let i=0,j=0,plus=0,minus=0;
+    const rows=[];
+    function append(op){
+        const text=op==='+'?b[j]:a[i];
+        rows.push([op==='+'?'':++i,op==='-'?'':++j,op,text]);
+        if(op==='+')plus++;
+        if(op==='-')minus++;
+    }
+    while(i<start)append(' ');
+    for(const op of path)append(op);
+    while(i<a.length)append(' ');
+    return {rows,plus,minus,coarse};
+}
+let saved=[],entries=[],rows=[],page=0,delay;
+const sides=['A','B'].map(letter=>{
+    const box=document.createElement('div');box.className='source';
+    box.innerHTML='<b></b><select></select><button></button><input type="file" hidden><textarea hidden spellcheck="false"></textarea>';
+    find('.sources').append(box);
+    const [label,select,fileBtn,file,input]=box.children;
+    label.textContent=letter;select.ariaLabel=letter;input.ariaLabel=letter;
+    const side={select,input,fileBtn,letter};
+    select.onchange=()=>{input.hidden=select.value!=='paste';refresh()};
+    input.oninput=()=>{clearTimeout(delay);delay=setTimeout(refresh,220)};
+    fileBtn.onclick=()=>file.click();
+    file.onchange=async()=>{
+        const f=file.files[0];file.value='';if(!f)return;
+        try{
+            if(f.size>5*1024*1024)throw Error();
+            input.value=await f.text();select.value='paste';input.hidden=false;refresh();
+            status.textContent=letter+' · '+f.name;
+        }catch{status.textContent=t[21]}
+    };
+    return side;
+});
+const source=side=>entries.find(row=>row.key===side.select.value);
+const content=side=>side.select.value==='editor'?read():side.select.value==='paste'?side.input.value:source(side)?.text??'';
+function draw(){
+    const area=find('.changes'),size=150,fragment=document.createDocumentFragment();
+    for(const row of rows.slice(page*size,(page+1)*size)){
+        const line=document.createElement('div');
+        line.className=row[2]==='+'?'plus':row[2]==='-'?'minus':'same';
+        for(const value of row.slice(0,3)){
+            const cell=document.createElement('span');cell.textContent=value;line.append(cell);
+        }
+        line.append(document.createTextNode(row[3]));fragment.append(line);
+    }
+    area.replaceChildren(fragment);area.scrollTop=0;
+    find('#vPage').textContent=(page+1)+' / '+Math.max(1,Math.ceil(rows.length/size));
+    find('#vPrev').disabled=!page;find('#vNext').disabled=(page+1)*size>=rows.length;
+}
+find('#vPrev').onclick=()=>{page--;draw()};
+find('#vNext').onclick=()=>{page++;draw()};
+find('#vOnly').onchange=refresh;
+function refresh(){
+    clearTimeout(delay);confirmBar.hidden=true;status.textContent='';
+    const a=content(sides[0]),b=content(sides[1]);
+    const diff=compare(a,b);
+    find('#vSummary').textContent=diff.plus||diff.minus?'−'+diff.minus+'   +'+diff.plus:t[7];
+    if(diff.coarse)status.textContent=t[27];
+    rows=find('#vOnly').checked?diff.rows.filter(row=>row[2]!==' '):diff.rows;
+    page=0;draw();
+    find('#vRestore').disabled=!source(sides[0])||a===read();
+    find('#vDelete').disabled=!source(sides[0])?.id;
+    find('#vClear').disabled=!saved.length;
+}
+async function reload(){
+    let failed=false,list=[];
+    try{list=await transaction((store,list)=>list,true)}catch{failed=true}
+    if(!panel.open)return;
+    saved=list;
+    entries=saved.map(row=>({...row,key:'v'+row.id,label:'#'+row.id+' · '+(row.name||t[row.reason||2])+' · '+new Date(row.date).toLocaleString()}));
+    if(!builder&&!privateLink)for(const item of getH()){
+        if(typeof item.content==='string')entries.push({key:'p'+item.id,text:item.content,label:t[25]+' · '+item.name});
+    }
+    for(const side of sides){
+        const select=side.select;
+        select.replaceChildren(new Option(t[4],'editor'),new Option(t[5],'paste'));
+        for(const entry of entries)select.add(new Option(entry.label,entry.key));
+        select.value=side===sides[0]?(entries[0]?.key||'paste'):'editor';
+        side.input.hidden=select.value!=='paste';side.input.placeholder=t[5];side.fileBtn.textContent=t[6];
+    }
+    refresh();if(failed)failure();
+}
+function ask(message,action){
+    status.textContent='';confirmBar.hidden=false;
+    confirmBar.querySelector('strong').textContent=message;
+    const [yes,no]=confirmBar.querySelectorAll('button');
+    no.onclick=()=>confirmBar.hidden=true;
+    yes.onclick=async()=>{
+        if(yes.disabled)return;
+        yes.disabled=true;
+        try{await action()}catch{failure()}finally{yes.disabled=false;confirmBar.hidden=true}
+    };
+    confirmBar.scrollIntoView({block:'nearest'});
+}
+find('#vSave').onclick=async event=>{
+    const save=event.currentTarget;save.disabled=true;clearTimeout(timer);timer=0;
+    try{
+        await snapshot(read(),find('#vName').value.trim(),0);
+        find('#vName').value='';await reload();status.textContent=t[20];
+    }catch{failure()}finally{save.disabled=false}
+};
+find('#vRestore').onclick=()=>{
+    const target=source(sides[0]),old=read();
+    if(!target)return;
+    ask(t[16],async()=>{
+        clearTimeout(timer);timer=0;
+        await snapshot(old,'',18);
+        if(!panel.open||old!==read()){status.textContent=t[24];return}
+        if(builder)restoreOutputText(target.text);
+        else{saveEdState(old);editor.value=target.text;saveEdState(target.text)}
+        editor.dispatchEvent(new Event('input',{bubbles:true}));
+        clearTimeout(timer);timer=0;
+        if(!builder){linter();refreshLinks()}
+        await reload();status.textContent=t[26];
+    });
+};
+find('#vDelete').onclick=()=>{
+    const row=source(sides[0]);
+    if(row?.id)ask(t[11]+' · '+row.label+'?',async()=>{
+        await transaction(store=>store.delete(row.id));await reload();
+    });
+};
+find('#vClear').onclick=()=>ask(t[23],async()=>{
+    clearTimeout(timer);timer=0;await transaction(store=>store.clear());await reload();
+});
+button.onclick=()=>{
+    translate();panel.showModal();
+    reload().catch(failure);
+};
+find('#vClose').onclick=()=>panel.close();
+panel.onkeydown=event=>event.stopPropagation();
+panel.onclose=()=>{
+    find('#vName').value='';status.textContent='';
+    confirmBar.querySelector('strong').textContent='';
+    clearTimeout(delay);saved=[];entries=[];rows=[];
+    for(const side of sides){side.input.value='';side.select.replaceChildren()}
+    find('.changes').replaceChildren();confirmBar.hidden=true;
+};
+})();
+</script>
+<!-- /version-panel -->
 </body>
 </html>

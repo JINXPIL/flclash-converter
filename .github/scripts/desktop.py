@@ -46,16 +46,21 @@ cfg.write_text(json.dumps(settings,indent=2),encoding="utf8")
 native = root / "src-tauri"
 shutil.copyfile("desktop/update.rs", native / "src/update.rs")
 shutil.copyfile("desktop/languages.rs", native / "src/languages.rs")
+shutil.copyfile("desktop/portable.rs", native / "src/portable.rs")
 lib = native / "src/lib.rs"
 rust = lib.read_text("utf8")
+start = "pub fn run() {"
+if rust.count(start) != 1:
+    raise ValueError("Unexpected Tauri entry point")
+rust = rust.replace(start, start + "\n    #[cfg(windows)] portable::wait_for_previous();")
 entry = ".invoke_handler(tauri::generate_handler!["
 if rust.count(entry) != 1:
     raise ValueError("Unexpected Tauri command registration")
-lib.write_text(rust.replace(entry, ".manage(update::PendingInstaller::default())\n        " + entry + "\n            update::desktop_update,\n            update::launch_update,\n            languages::preferred_languages,") + "\nmod update;\nmod languages;\n", "utf8")
+lib.write_text(rust.replace(entry, ".manage(update::PendingInstaller::default())\n        " + entry + "\n            update::desktop_update,\n            update::launch_update,\n            languages::preferred_languages,") + "\nmod update;\nmod languages;\n#[cfg(windows)] mod portable;\n", "utf8")
 manifest = native / "Cargo.toml"
 deps = 'serde_json = "1"\nsemver = "1"\nsha2 = "0.10"\ntempfile = "3.27"\n'
 manifest.write_text(manifest.read_text("utf8").replace("[dependencies]\n", "[dependencies]\n" + deps), "utf8")
 with manifest.open("a", encoding="utf8") as f:
     f.write("""\n[target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Globalization"] }
+windows-sys = { version = "0.61", features = ["Win32_Globalization", "Win32_System_Threading"] }
 """)
