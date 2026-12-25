@@ -16,7 +16,7 @@
     }
     </script>
     <!-- /PWA -->
-    <title>Network Builder v17.17.1 ULTRA</title>
+    <title>Network Builder v17.17.2 ULTRA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -343,13 +343,15 @@ html.pc #deskPanel #outputActions button {width:100%;flex:auto;margin:0}
 body {--view-bg:var(--bg-card,var(--container-bg));--view-line:var(--border-gray,var(--border-color));--view-accent:var(--accent-blue,var(--primary-color))}
 body>.container {zoom:var(--ui-scale,1)}
 #viewPanel {margin:auto;width:min(360px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;box-sizing:border-box;padding:16px;background:var(--view-bg);border:1px solid var(--view-line);border-radius:16px;color:inherit;font:14px system-ui}
+#viewPanel {overscroll-behavior:contain;overflow-anchor:none;transition:none}
+#viewPanel output {min-width:6ch;font-variant-numeric:tabular-nums}
 #viewPanel::backdrop {background:#0007}
 #viewPanel form {display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 #viewPanel strong,#viewPanel label:first-of-type,#viewPanel input[type=range],#fitSite {grid-column:1/-1}
 #viewPanel strong {font-size:18px}
 #viewPanel label:first-of-type {display:flex;align-items:center;gap:8px;cursor:pointer}
 #viewPanel input {accent-color:var(--view-accent);margin:0}
-#viewPanel input[type=range] {width:100%;height:32px;direction:ltr;cursor:pointer;appearance:auto}
+#viewPanel input[type=range] {width:100%;min-width:0;height:44px;touch-action:none;direction:ltr;cursor:pointer;appearance:auto;transition:none}
 #viewPanel input[type=checkbox]{width:20px;height:20px;appearance:auto}
 #viewPanel output {color:var(--view-accent);font-weight:bold;direction:ltr}
 #viewPanel button,.editorZoom {background:var(--view-bg);color:inherit;border:1px solid var(--view-line);padding:6px 9px;border-radius:8px;font:bold 13px system-ui;cursor:pointer;min-height:36px}
@@ -357,7 +359,8 @@ body>.container {zoom:var(--ui-scale,1)}
 #viewZoom,.editorZoom {flex:none;white-space:nowrap;direction:ltr;min-width:36px}
 html.pc .screen-tools #viewZoom {padding-inline:5px}
 @media(max-width:410px){html.pc .screen-tools::before {display:none}html.pc .container>.screen-tools {justify-content:center}}
-html.desktopSite body {display:block;overflow-x:auto;padding:0}
+html.desktopSite {overflow-x:hidden}
+html.desktopSite body {display:block;box-sizing:border-box;width:100%;height:100dvh;overflow:auto;padding:0}
 html.desktopSite body>.container {width:1040px;max-width:none;box-sizing:border-box;margin:0 auto;display:grid;align-items:start;gap:12px;padding:12px}
 html.desktopSite .container>* {grid-column:1/-1;min-width:0}
 #themeModal .modal-content,#modalThemeBuilder .modal-card {width:min(96vw,610px);max-width:96vw;padding:12px;max-height:94dvh;box-sizing:border-box;overflow-wrap:anywhere;overscroll-behavior:contain}
@@ -402,7 +405,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.17.1 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.17.2 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -464,7 +467,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
             </div>
             <div id="importReport" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto;color:var(--text-muted);font-size:13px;margin:6px 0"></div>
             <div class="controls-group">
-                <button class="paste-btn" onclick="pasteFromClipboard()">
+                <button class="paste-btn" onclick="pasteFromClipboard(event)">
                     <span>📋</span><span data-i18n="btnPaste">Вставить</span>
                 </button>
                 <button class="paste-btn" onclick="document.getElementById('fileInputUpload').click()" style="border-color: var(--primary-color);">
@@ -1967,7 +1970,9 @@ rules:
     let auto=prefs.auto!==false;
     ui.min=site.checked?20:70;
     ui.value=Number(prefs.ui)||100;
+    let pendingView=false;
     function applyView(){
+        pendingView=false;
         const wideSite=site.checked&&!root.classList.contains('pc');
         root.classList.toggle('desktopSite',wideSite);
         ui.min=wideSite?20:70;
@@ -1997,9 +2002,28 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
     };
     fit.onclick=()=>{auto=true;applyView()};
     reset.onclick=()=>{site.checked=false;ui.value=100;font.value=13;auto=true;applyView()};
-    ui.oninput=()=>{auto=false;applyView()};
-    font.oninput=applyView;
-    window.addEventListener('resize',()=>{if(site.checked&&auto)applyView()});
+    // Never resize the viewport under a moving pointer.
+    let lastWidth=root.clientWidth;
+    function commitView(){
+        if(pendingView){pendingView=false;applyView()}
+    }
+    for(const range of [ui,font]){
+        range.oninput=()=>{
+            pendingView=true;
+            if(range===ui)auto=false;
+            percent.textContent=ui.value+'%';
+            pixels.textContent=font.value+' px';
+        };
+        range.onchange=commitView;
+        range.onpointercancel=commitView;
+        range.onblur=commitView;
+    }
+    panel.onclose=commitView;
+    window.addEventListener('resize',()=>{
+        if(lastWidth===root.clientWidth)return;
+        lastWidth=root.clientWidth;
+        if(site.checked&&auto&&!pendingView)applyView();
+    });
     applyView();
     const bridge=window.__TAURI_INTERNALS__;
     // The WebView's alert() invokes a Tauri plugin command unavailable to web content.
@@ -2028,11 +2052,13 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
     const nativeApp=typeof bridge?.invoke==='function'||location.origin==='https://appassets.androidplatform.net';
     const workspaceKey='builder.workspace.v1';
     let capture, pendingSave;
+    let dirty=false;
     function saveWorkspace(){
         clearTimeout(pendingSave);
         if(!capture)return false;
         try{
             localStorage.setItem(workspaceKey,JSON.stringify(capture()));
+            dirty=false;
             return true;
         }catch{return false}
     }
@@ -2048,7 +2074,9 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
             if(saved)restore(saved);
         }catch{console.warn('Workspace unavailable')}
         capture=read;
-        const schedule=()=>{
+        const schedule=event=>{
+            if(event.target.closest?.('#deskRail,#viewPanel,#viewZoom,.editorZoom,#appUpdate,#pcMode,#focusConfig,#btnToggleFs'))return;
+            dirty=true;
             clearTimeout(pendingSave);
             pendingSave=setTimeout(saveWorkspace,500);
         };
@@ -2056,7 +2084,7 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
         document.addEventListener('change',schedule);
         document.addEventListener('click',schedule);
         document.addEventListener('visibilitychange',()=>{
-            if(document.hidden)saveWorkspace();
+            if(document.hidden&&dirty)saveWorkspace();
         });
         window.addEventListener('pagehide',saveWorkspace);
     };
@@ -2123,12 +2151,41 @@ requestAnimationFrame(()=>window.updateLineNumbers?.());
     window.addEventListener('message',e=>{
         if(e.data!=='files'||e.ports.length!==1||port||location.origin!=='https://appassets.androidplatform.net')return;
         port=e.ports[0];update.hidden=false;
+        let sequence=0;
+        const requests=new Map();
+        port.addEventListener('message',({data})=>{
+            if(typeof data!=='string'||!data.startsWith('clip:'))return;
+            const end=data.indexOf(':',5), id=data.slice(5,end);
+            const finish=requests.get(id);
+            if(finish)finish(data.slice(end+1));
+        });
+        port.start();
+        function exchange(body){
+            return new Promise((resolve,reject)=>{
+                const id=String(++sequence);
+                const timer=setTimeout(()=>{requests.delete(id);reject(Error('Clipboard timeout'))},5000);
+                requests.set(id,result=>{
+                    clearTimeout(timer);
+                    requests.delete(id);
+                    if(result.startsWith('ok:'))resolve(result.slice(3));
+                    else reject(Error('Clipboard unavailable'));
+                });
+                port.postMessage('ui:clip:'+id+':'+body);
+            });
+        }
+        window.mobileClip={
+            read:event=>event instanceof MouseEvent && event.isTrusted && event.type==='click'
+                && event.currentTarget===document.querySelector('#btnPaste,[onclick="pasteFromClipboard(event)"]')
+                && document.hasFocus()
+                ?exchange('read'):Promise.reject(Error('Paste requires a tap')),
+            write:text=>exchange('write:'+text)
+        };
         update.onclick=()=>{if(beforeUpdate())port.postMessage('ui:update:'+language())};
     });
 })();
 </script>
 <script>
-        const APP_VERSION = "17.17.1";
+        const APP_VERSION = "17.17.2";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -3334,44 +3391,60 @@ function toggleAppTheme() {
         cancelAnimationFrame(gutterFrame);
         gutterFrame=requestAnimationFrame(renderGutter);
     }
+    let previousLines=[], previousLayout='';
     function renderGutter(){
         const editor=document.getElementById('outputEditor');
         const gutter=document.getElementById('lineNumbers');
-        const text=readOutputText();
-        const lines=text.split(/\r\n?|\n/);
-        document.getElementById('linesCounterBadge').textContent=countLabel('lines',lines.length);
-        const numbers=document.createDocumentFragment();
-        for(let i=0;i<lines.length;i++){
-            const row=document.createElement('div');
-            row.textContent=i+1;
-            numbers.append(row);
-        }
-        gutter.replaceChildren(numbers);
-        if(!editor.closest('.wrap') || !editor.clientWidth)return;
-
-        // Measure soft wraps without inserting line breaks or moving the caret.
+        const lines=readOutputText().split(/\r\n?|\n/);
+        const label=countLabel('lines',lines.length);
+        const badge=document.getElementById('linesCounterBadge');
+        if(badge.textContent!==label)badge.textContent=label;
+        const wrap=editor.closest('.wrap') && editor.clientWidth;
         const style=getComputedStyle(editor);
+        const zoom=getComputedStyle(document.querySelector('.container')).zoom;
+        const keys=['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','whiteSpace','wordBreak','overflowWrap','tabSize'];
+        const width=parseFloat(style.width)-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+        const layout=wrap?[width,zoom,...keys.map(k=>style[k])].join('|'):'plain';
+        const rows=gutter.children;
+        while(rows.length>lines.length)gutter.lastElementChild.remove();
+        const added=document.createDocumentFragment(), changed=[];
+        const oldCount=rows.length;
+        for(let i=0;i<lines.length;i++){
+            if(i>=oldCount){
+                const row=document.createElement('div');
+                row.textContent=i+1;
+                added.append(row);
+            }
+            if(layout!==previousLayout || (wrap && (i>=oldCount || previousLines[i]!==lines[i])))changed.push(i);
+        }
+        if(added.childElementCount)gutter.append(added);
+        previousLayout=layout;
+        previousLines=lines;
+        if(!changed.length)return;
+        if(!wrap){
+            for(const i of changed)rows[i].style.removeProperty('height');
+            return;
+        }
+        // Measure only changed rows, with all reads before writes.
         const mirror=document.createElement('div');
         mirror.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;contain:layout style paint;direction:ltr';
-        for(const key of ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','whiteSpace','wordBreak','overflowWrap','tabSize'])
-            mirror.style[key]=style[key];
-        mirror.style.zoom=getComputedStyle(document.querySelector('.container')).zoom;
-        mirror.style.width=(parseFloat(style.width)-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))+'px';
-        for(const line of lines){
+        for(const key of keys)mirror.style[key]=style[key];
+        mirror.style.zoom=zoom;
+        mirror.style.width=width+'px';
+        for(const i of changed){
             const row=document.createElement('div');
-            row.textContent=line||'\u200b';
+            row.textContent=lines[i]||'\u200b';
             mirror.append(row);
         }
         document.body.append(mirror);
-        const zoom=parseFloat(mirror.style.zoom)||1;
-        const heights=Array.from(mirror.children,row=>row.getBoundingClientRect().height/zoom);
+        const heights=Array.from(mirror.children,row=>row.getBoundingClientRect().height/(parseFloat(zoom)||1));
         mirror.remove();
-        heights.forEach((height,i)=>gutter.children[i].style.height=height+'px');
+        changed.forEach((i,j)=>rows[i].style.height=heights[j]+'px');
     }
     const outputNode=document.getElementById('outputEditor');
     new ResizeObserver(updateLineNumbers).observe(outputNode);
     new MutationObserver(updateLineNumbers).observe(outputNode,{childList:true,subtree:true,characterData:true});
-    document.fonts.ready.then(updateLineNumbers);
+    document.fonts.ready.then(()=>{previousLayout='';updateLineNumbers()});
     document.getElementById('wrapLines').onclick=function(){
         const wrap=document.getElementById('configPane').classList.toggle('wrap');
         this.setAttribute('aria-pressed',String(wrap));
@@ -3479,10 +3552,10 @@ function handleEditorInput(el) {
         }
 
         // ИСПРАВЛЕН БУФЕР ОБМЕНА НА МОБИЛКАХ
-        async function pasteFromClipboard() {
+        async function pasteFromClipboard(event) {
             try {
-                if (navigator.clipboard && navigator.clipboard.readText) {
-                    const text = await navigator.clipboard.readText();
+                if (window.mobileClip || navigator.clipboard?.readText) {
+                    const text = window.mobileClip ? await window.mobileClip.read(event) : await navigator.clipboard.readText();
                     if (text) { 
                         $['input'].value = text; 
                         autoResize($['input']);
@@ -3627,8 +3700,8 @@ function sortProxies() {
 async function copyToClipboard(text, successMsg) {
     try {
         // Попытка использовать современный API (работает на HTTPS)
-        if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
+        if (window.mobileClip || (navigator.clipboard && window.isSecureContext)) {
+            await (window.mobileClip ? window.mobileClip.write(text) : navigator.clipboard.writeText(text));
             showToast(successMsg);
         } else {
             // Запасной план для http:// и file:///
@@ -3639,8 +3712,8 @@ async function copyToClipboard(text, successMsg) {
             document.body.appendChild(textArea);
             textArea.focus();
             textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
+            try{if(!document.execCommand('copy'))throw Error('Copy unavailable')}
+            finally{document.body.removeChild(textArea)}
             showToast(successMsg);
         }
     } catch (err) {
@@ -4764,7 +4837,7 @@ async function pingAll() {
             if (!validateOutput(content, format)) return;
             
             try {
-                await navigator.clipboard.writeText(content);
+                await (window.mobileClip ? window.mobileClip.write(content) : navigator.clipboard.writeText(content));
                 showToast(tr('copied'));
             } catch (error) {
                 showToast(tr('copyErr'), "error");

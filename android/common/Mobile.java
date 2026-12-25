@@ -64,9 +64,30 @@ public final class Mobile {
         }
         frame.requestApplyInsets();
     }
-    public boolean handle(String command){
+    private void clipboard(String request, android.webkit.WebMessagePort port){
+        int end=request.indexOf(':');
+        if(end<1||end>10)return;
+        String id=request.substring(0,end), body=request.substring(end+1);
+        String result="error";
+        try{
+            if(activity.hasWindowFocus()&&!activity.isFinishing()){
+                ClipboardManager cm=(ClipboardManager)activity.getSystemService(Context.CLIPBOARD_SERVICE);
+                if(body.equals("read")){
+                    ClipData data=cm.getPrimaryClip();
+                    CharSequence text=data==null||data.getItemCount()==0?null:data.getItemAt(0).getText();
+                    if(text!=null && text.length()<=MAX/2)result="ok:"+text;
+                }else if(body.startsWith("write:")){
+                    cm.setPrimaryClip(ClipData.newPlainText("Text",body.substring(6)));
+                    result="ok:";
+                }
+            }
+        }catch(RuntimeException ignored){ /* System policy or transaction limit. */ }
+        port.postMessage(new android.webkit.WebMessage("clip:"+id+":"+result));
+    }
+    public boolean handle(String command, android.webkit.WebMessagePort port){
         if(command==null||!command.startsWith("ui:"))return false;
-        if(command.equals("ui:full")||command.equals("ui:normal")){
+        if(command.startsWith("ui:clip:"))clipboard(command.substring(8),port);
+        else if(command.equals("ui:full")||command.equals("ui:normal")){
             full=command.equals("ui:full");restore();
         }else if(command.startsWith("ui:update:")&&!busy){
             words=labels(command.substring(10));
