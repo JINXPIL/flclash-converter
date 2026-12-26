@@ -1,0 +1,391 @@
+(()=>{
+'use strict';
+const builder=!!document.getElementById('outputEditor'), app=builder?'Network Builder':'INCY Tool';
+const host=document.getElementById(builder?'outputEditor':'jsonEditor');
+const hostText=()=>builder?readOutputText():host.value;
+const key=(builder?'builder':'incy')+'.studio.1';
+const privateLink=/[?&]sid=/.test(location.search);
+const tr=(ru,en)=>document.documentElement.lang.startsWith('ru')?ru:en;
+const get=(name,def)=>{try{return JSON.parse(localStorage.getItem(key+name))??def}catch{return def}};
+const prefs=get('.prefs',{hidden:[],backup:true,auto:false,eco:false});
+const make=(parent,tag,text='',cls='')=>{
+ const n=document.createElement(tag);n.textContent=text;n.className=cls;parent.append(n);return n;
+};
+const btn=(parent,text,run,title=text)=>{
+ const b=make(parent,'button',text);b.type='button';b.title=title;b.ariaLabel=title;b.onclick=run;return b;
+};
+const check=(parent,text,value,run)=>{
+ const row=make(parent,'label'), c=make(row,'input');c.type='checkbox';c.checked=value;
+ row.append(text);c.onchange=()=>run(c.checked);return c;
+};
+const modal=make(document.body,'dialog'),menu=make(document.body,'dialog');
+modal.id='studio';menu.id='studioMenu';
+const header=make(modal,'div','','bar'),tabs=make(modal,'div','','bar tabs'),tools=make(modal,'div','','bar');
+const search=make(modal,'div','','bar wrap'),jump=make(modal,'div','','bar');
+search.hidden=jump.hidden=true;
+const slot=make(modal,'div');slot.style.display='contents';
+const note=make(modal,'div','','notice');note.setAttribute('role','status');
+const footer=make(modal,'div','','bar foot'),pos=make(footer,'span'),storage=make(footer,'span');
+function report(text='',error=false){note.textContent=text;note.classList.toggle('error',error)}
+const launcher=btn(document.getElementById('versionsBtn').parentElement,'',()=>open());
+launcher.id='studioBtn';
+const label=()=>{launcher.textContent='▤ '+tr('Вкладки','Tabs')+(docs.length?' · '+docs.length:'');launcher.title=launcher.ariaLabel=tr('Редактор документов','Document editor')};
+let cm,current,docs=[],serial=0,delay,dirty=false,restored=false;
+label();
+new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const scheme=matchMedia('(prefers-color-scheme: light)');
+function appearance(){
+ document.body.classList.toggle('studioEco',!!prefs.eco);
+ if(prefs.auto){
+   if(builder){document.documentElement.dataset.theme=scheme.matches?'light':'dark';ThemeManager.load()}
+   else setTheme(scheme.matches?'light':'default');
+ }
+ if(cm){cm.setOption('cursorBlinkRate',prefs.eco?0:530);cm.setOption('viewportMargin',prefs.eco?2:10);
+ cm.setOption('maxHighlightLength',prefs.eco?500:10000);cm.setOption('workTime',prefs.eco?20:100)}
+}
+function settings(){try{localStorage.setItem(key+'.prefs',JSON.stringify(prefs))}catch{failed()}}
+scheme.addEventListener('change',appearance);
+document.addEventListener('click',e=>{
+ if(prefs.auto&&e.target.closest('#btnThemeToggle,[onclick="toggleAppTheme()"],[data-theme].th-btn')){
+   prefs.auto=false;settings();
+ }
+},true);
+appearance();
+function failed(){storage.textContent=tr('⚠ Не сохранено','⚠ Not saved');launcher.title=storage.textContent}
+const enabled=()=>!privateLink&&prefs.backup;
+function store(mode,work){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(key,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('sessions');
+  req.onerror=()=>reject(req.error);
+  req.onsuccess=()=>{
+   const db=req.result,tx=db.transaction('sessions',mode);
+   const request=work(tx.objectStore('sessions'));
+   tx.oncomplete=()=>{db.close();resolve(request?.result)};
+   tx.onabort=()=>{db.close();reject(tx.error)};
+  };
+ });
+}
+function persist(){
+ clearTimeout(delay);
+ if(!enabled()||!dirty)return;
+ dirty=false;
+ const rows=docs.map(d=>({name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode}));
+ const data={date:Date.now(),rows,active:docs.indexOf(current)};
+ store('readwrite',s=>{
+   if(!rows.length)return s.delete('current');
+   const prev=s.get('current');
+   prev.onsuccess=()=>{
+     const last=prev.result;
+     data.rotated=last?.rotated||0;
+     if(last&&Date.now()-data.rotated>60000&&last.rows.some((row,i)=>row.text!==rows[i]?.text)){
+       s.put(last,'previous');data.rotated=data.date;
+     }
+     s.put(data,'current');
+   };
+ }).then(()=>{if(!dirty)storage.textContent='✓ '+new Date(data.date).toLocaleTimeString()}).catch(()=>{dirty=true;failed()});
+}
+function changed(){
+ if(!enabled()){storage.textContent=tr('Без копий','Backups off');return}
+ dirty=true;storage.textContent='…';clearTimeout(delay);delay=setTimeout(persist,prefs.eco?900:320);
+}
+addEventListener('pagehide',persist);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
+let ready=enabled()?store('readonly',s=>s.get('current')).catch(()=>{failed();return null}):Promise.resolve(null);
+ready.then(data=>{if(data?.rows?.length&&!restored)launcher.textContent+=' · ↺ '+data.rows.length});
+function init(){
+ if(cm)return;
+ cm=CodeMirror(slot,{lineNumbers:true,lineWrapping:true,foldGutter:true,gutters:['CodeMirror-linenumbers','CodeMirror-foldgutter'],
+   inputStyle:'textarea',indentUnit:2,tabSize:2,extraKeys:{'Ctrl-Q':c=>c.foldCode(c.getCursor()),'Tab':c=>c.execCommand('insertSoftTab')}});
+ cm.on('change',()=>{report();changed()});
+ cm.on('cursorActivity',()=>{const p=cm.getCursor();pos.textContent=(p.line+1)+':'+(p.ch+1)+' / '+cm.lineCount()});
+ appearance();
+}
+function render(){
+ tabs.replaceChildren();label();
+ for(const d of docs){
+  const b=btn(tabs,d.name,()=>select(d));
+  b.setAttribute('aria-pressed',String(d===current));
+  b.ondblclick=rename;
+  if(d===current)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'nearest'}));
+ }
+}
+const modeFor=m=>m==='JSON'?'application/json':m==='YAML'?'text/x-yaml':'text/plain';
+function rename(){
+ sheet(tr('Имя документа','Document name'));
+ const title=field(menu,tr('Название','Name'));title.value=current.name;
+ title.maxLength=120;
+ const done=()=>{if(!title.value.trim())return;current.name=title.value.trim();menu.close();render();changed()};
+ btn(menu,'✓',done);title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done()}};
+ title.focus();title.select();
+}
+function select(d){
+ current=d;if(cm.getDoc()!==d.doc)cm.swapDoc(d.doc);
+ format.value=d.mode;render();report();cm.refresh();changed();
+}
+function add(text='',name='',mode='',cursor){
+ let n=++serial;
+ while(!name&&docs.some(d=>d.name.startsWith(tr('Документ ','Document ')+n+'.')))n=++serial;
+ if(!mode)mode=/\.json$/i.test(name)?'JSON':/\.ya?ml$/i.test(name)?'YAML':/^\s*[{[]/.test(text)?'JSON':/\.txt$/i.test(name)?'TXT':builder?'YAML':'JSON';
+ text=text.replace(/^\uFEFF/,'');
+ if(!name)name=tr('Документ ','Document ')+n+'.'+mode.toLowerCase();
+ const d={name,mode,doc:new CodeMirror.Doc(text,modeFor(mode))};
+ docs.push(d);select(d);if(cursor)d.doc.setCursor(cursor);
+}
+async function open(incoming){
+ const data=await ready;
+ if(!modal.open){modal.showModal();document.body.classList.add('studioOpen')}
+ init();
+ if(!restored){
+   restored=true;ready=Promise.resolve(null);
+   if(data?.rows?.length){
+     for(const r of data.rows)add(r.text,r.name,r.mode,r.cursor);
+     select(docs[data.active]||docs[0]);report(tr('Восстановлены вкладки от ','Restored tabs from ')+new Date(data.date).toLocaleString());
+   }
+ }
+ if(incoming)for(const r of incoming)add(r.text,r.name);
+ if(!docs.length)add(hostText());
+ cm.refresh();requestAnimationFrame(()=>cm.refresh());
+}
+function leave(){persist();modal.close()}
+modal.onclose=()=>{document.body.classList.remove('studioOpen');persist()};
+function sheet(title){
+ menu.replaceChildren();const bar=make(menu,'div','','bar');make(bar,'strong',title);
+ btn(bar,'✕',()=>menu.close(),tr('Закрыть','Close'));if(!menu.open)menu.showModal();
+}
+function confirmAction(title,text,run){
+ sheet(title);make(menu,'p',text);
+ btn(menu,tr('Отмена','Cancel'),()=>menu.close());
+ btn(menu,tr('Подтвердить','Confirm'),()=>{menu.close();run()});
+}
+function closeDoc(){
+ confirmAction(tr('Закрыть вкладку?','Close tab?'),current.name+' · '+tr('Экспортируйте нужные изменения заранее.','Export important changes first.'),()=>{
+  const i=docs.indexOf(current);docs.splice(i,1);
+  if(docs.length)select(docs[Math.max(0,i-1)]);
+  else{current=null;label();changed();leave()}
+ });
+}
+function apply(){
+ const text=cm.getValue(),old=hostText();
+ const commit=()=>{
+  if(hostText()!==old||cm.getValue()!==text)return report(tr('Текст изменился. Повторите.','Text changed. Retry.'),true);
+  if(builder)restoreOutputText(text);else{saveEdState(old);host.value=text;saveEdState(text)}
+  host.dispatchEvent(new Event('input',{bubbles:true}));
+  if(!builder){linter();refreshLinks()}
+  leave();
+ };
+ if(text===old)return leave();
+ confirmAction(tr('Применить документ?','Apply document?'),tr('Заменить текст основного редактора содержимым вкладки ','Replace main editor text with ')+current.name+'?',commit);
+}
+const picker=make(modal,'input');picker.type='file';picker.multiple=true;picker.hidden=true;picker.accept='.json,.yml,.yaml,.txt,.conf,text/plain';
+const unreadable=()=>report(tr('Не удалось открыть текстовый файл UTF-8 до 5 МБ.','Cannot open UTF-8 text file up to 5 MB.'),true);
+picker.onchange=async()=>{
+ const files=[...picker.files];picker.value='';let bad=false;
+ for(const f of files)try{
+   if(f.size>5242880)throw Error();
+   const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+   if(text.includes('\0'))throw Error();
+   add(text,f.name);
+ }catch{bad=true}
+ if(bad)unreadable();
+};
+async function save(){
+ const name=current.name.replace(/[\\/:*?"<>|]/g,'_'),text=cm.getValue();
+ try{
+  if(!builder)return await saveFile(name,text);
+  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ }catch{failed()}
+}
+function field(row,title){
+ const el=make(row,'input');el.placeholder=el.ariaLabel=title;el.type='text';return el;
+}
+const term=field(search,tr('Найти','Find')),replacement=field(search,tr('Заменить на','Replace with'));
+const sensitive=check(search,'Aa',false,()=>{}),whole=check(search,tr('Слово','Word'),false,()=>{});
+function matches(start,back=false){
+ const query=term.value;
+ const cursor=cm.getSearchCursor(query,start,{caseFold:!sensitive.checked,multiline:false});
+ const word=/[\p{L}\p{N}_]/u;
+ return ()=>{
+  while(cursor.find(back)){
+   const a=cursor.from(),b=cursor.to();
+   if(whole.checked&&(word.test(cm.getLine(a.line).charAt(a.ch-1))||word.test(cm.getLine(b.line).charAt(b.ch))))continue;
+   return {a,b};
+  }
+ };
+}
+function find(back=false){
+ if(!term.value)return term.focus();
+ const hit=matches(cm.getCursor(back?'from':'to'),back)()||matches(back?{line:cm.lastLine(),ch:Infinity}:{line:0,ch:0},back)();
+ if(!hit)return report(tr('Совпадений нет','No matches'),true);
+ report();cm.setSelection(hit.a,hit.b);cm.scrollIntoView(hit.a,50);return hit;
+}
+function replaceOne(){
+ if(!term.value)return;
+ const hit=matches(cm.getCursor('from'))();
+ if(hit&&CodeMirror.cmpPos(hit.a,cm.getCursor('from'))===0&&CodeMirror.cmpPos(hit.b,cm.getCursor('to'))===0)
+  cm.replaceSelection(replacement.value,'end');
+ find();
+}
+function replaceAll(){
+ if(!term.value)return;
+ const next=matches({line:0,ch:0}),hits=[];let h;
+ while((h=next())){
+   if((hits.length+1)*replacement.value.length>10485760)return report(tr('Слишком большой результат замены.','Replacement too large.'),true);
+   if(hits.length>=20000)return report(tr('Уточните запрос (более 20 000 совпадений).','Refine search (over 20,000 matches).'),true);
+   hits.push(h);
+ }
+ if(!hits.length)return find();
+ const value=replacement.value,doc=current,gen=cm.changeGeneration();
+ confirmAction(tr('Заменить все?','Replace all?'),term.value+' → '+value+' · '+hits.length,()=>{
+  if(doc!==current||!cm.isClean(gen))return;
+  cm.operation(()=>{for(const r of hits.reverse())cm.replaceRange(value,r.a,r.b,'studio-replace')});
+  report(tr('Заменено · ','Replaced · ')+hits.length);
+ });
+}
+btn(search,'↑',()=>find(true),tr('Назад','Previous'));btn(search,'↓',()=>find(),tr('Далее','Next'));
+btn(search,tr('Заменить','Replace'),replaceOne);btn(search,tr('Все','All'),replaceAll);
+btn(search,'✕',()=>{search.hidden=true;cm.focus()});
+term.onkeydown=e=>{if(e.key==='Enter')find(e.shiftKey)};
+replacement.onkeydown=e=>{if(e.key==='Enter')replaceOne()};
+function showSearch(){
+ jump.hidden=true;search.hidden=false;
+ if(cm.somethingSelected()&&!cm.getSelection().includes('\n'))term.value=cm.getSelection();
+ term.focus();term.select();
+}
+const line=field(jump,tr('Строка','Line'));line.type='number';line.min=1;
+function go(n,col=0){
+ if(!Number.isInteger(n)||n<1||n>cm.lineCount())return report('1 – '+cm.lineCount(),true);
+ jump.hidden=true;
+ const at={line:n-1,ch:col};
+ for(const m of cm.findMarksAt(at))if(m.__isFold)m.clear();
+ cm.focus();cm.setCursor(at);cm.scrollIntoView(at,70);
+}
+btn(jump,'↵',()=>{report();go(+line.value)});btn(jump,'✕',()=>jump.hidden=true);
+line.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go(+line.value)}};
+function navigate(){search.hidden=true;jump.hidden=false;line.max=cm.lineCount();line.value=cm.getCursor().line+1;line.focus();line.select()}
+function validate(){
+ const text=cm.getValue(),json=current.mode==='JSON';
+ if(current.mode==='TXT')return report(tr('Выберите JSON или YAML для проверки.','Choose JSON or YAML to validate.'));
+ try{
+  if(json)JSON.parse(text);
+  else jsyaml.load(text,{schema:jsyaml.JSON_SCHEMA});
+  report('✓ '+current.mode+' · '+tr('Синтаксис верный','Valid syntax'));
+ }catch(err){
+  let row=err.mark?.line,col=err.mark?.column;
+  if(json){
+   const match=err.message.match(/position (\d+)/i);
+   const prefix=text.slice(0,match?Number(match[1]):text.length).split('\n');
+   row=prefix.length-1;col=prefix.at(-1).length;
+  }
+  row=Math.min(row??0,cm.lastLine());col=Math.min(col??0,cm.getLine(row).length);
+  go(row+1,col);
+  const msg=err.reason||err.message;
+  const help=json?(/property|double-quoted/i.test(msg)?tr('Ключи пишутся в двойных кавычках. Уберите запятую перед закрывающей скобкой.','Quote keys and remove trailing commas.'):
+    /colon|':'/.test(msg)?tr('После ключа требуется двоеточие.','Put a colon after the key.'):
+    tr('Проверьте запятые между значениями, кавычки и парные скобки.','Check commas between values, quotes and matching brackets.')):
+    /duplicat/i.test(msg)?tr('Ключ повторяется. Переименуйте один из ключей.','Rename the duplicate key.'):tr('Проверьте отступы пробелами и пробел после двоеточия.','Check indentation and spaces after colons.');
+  report((row+1)+':'+(col+1)+' · '+help+'\n'+msg.slice(0,160),true);
+ }
+}
+const actions=[
+ ['new','＋ '+tr('Создать','New'),()=>add(),'Alt+N'],
+ ['open',tr('Открыть','Open'),()=>picker.click(),'Ctrl+O'],
+ ['import',tr('Из редактора','From editor'),()=>add(hostText())],
+ ['save',tr('Скачать','Save as'),save,'Ctrl+S'],
+ ['search',tr('Найти и заменить','Find & replace'),showSearch,'Ctrl+F'],
+ ['goto',tr('Строка','Go to'),navigate,'Ctrl+G'],
+ ['check','✓ '+tr('Проверить','Validate'),validate,'Ctrl+Enter'],
+ ['fold',tr('Свернуть','Fold'),()=>cm.execCommand('foldAll')],
+ ['expand',tr('Развернуть','Unfold'),()=>cm.execCommand('unfoldAll')],
+ ['undo','↶',()=>cm.undo(),'Ctrl+Z'],['redo','↷',()=>cm.redo(),'Ctrl+Y'],
+ ['close',tr('Закрыть вкладку','Close tab'),closeDoc,'Alt+W']
+];
+function toolbar(){
+ tools.replaceChildren();
+ for(const [id,title,run,k] of actions){
+  if(prefs.hidden.includes(id))continue;
+  const b=btn(tools,title,run,title+(k?' · '+k:''));b.dataset.action=id;
+ }
+}
+function options(){
+ sheet(tr('Инструменты','Tools'));
+ btn(menu,tr('О программе','About'),about);
+ const option=(id,title,run)=>{
+  check(menu,title,prefs[id],v=>{prefs[id]=v;settings();run(v)});
+ };
+ option('auto',tr('Тема устройства','Device theme'),appearance);
+ option('eco',tr('Экономия ресурсов','Low resource mode'),appearance);
+ if(!privateLink){
+  option('backup',tr('Локальные резервные копии','Local backups'),v=>{
+   if(v)changed();else{clearTimeout(delay);dirty=false;storage.textContent=tr('Без копий','Backups off')}
+  });
+  make(menu,'p',tr('Вкладки сохраняются на устройстве без шифрования. Закрытие окна оставляет вкладки открытыми.','Tabs are stored unencrypted on this device. Closing this window keeps tabs open.'));
+  btn(menu,tr('Предыдущая копия','Previous backup'),async()=>{
+    try{
+     const data=await store('readonly',s=>s.get('previous'));
+     if(!data)return make(menu,'p',tr('Копии пока нет','No backup yet'));
+     confirmAction(tr('Открыть копию в новых вкладках?','Open backup in new tabs?'),new Date(data.date).toLocaleString(),()=>open(data.rows));
+    }catch{failed()}
+  });
+  btn(menu,tr('Удалить копии','Clear backups'),()=>confirmAction(tr('Удалить копии?','Clear backups?'),tr('Автосохранение вкладок будет отключено.','Tab autosave will be disabled.'),async()=>{
+    prefs.backup=false;settings();dirty=false;clearTimeout(delay);
+    try{await store('readwrite',s=>s.clear());storage.textContent=tr('Без копий','Backups off')}catch{failed()}
+  }));
+ }
+ make(menu,'h3',tr('Панель и клавиши','Toolbar & shortcuts'));
+ for(const [id,title,run,k] of actions)check(menu,title+(k?' · '+k:''),!prefs.hidden.includes(id),v=>{
+   prefs.hidden=v?prefs.hidden.filter(x=>x!==id):[...prefs.hidden,id];settings();toolbar();
+ });
+ make(menu,'p','Ctrl+Q · '+tr('Свернуть блок под курсором','Toggle current block'));
+}
+function about(){
+ sheet(tr('О программе','About'));
+ make(menu,'h3',app+' '+document.querySelector('.appCredit').textContent.split('·')[0]);
+ make(menu,'p','© JINXPIL · '+(window.__TAURI_INTERNALS__?'Desktop':location.hostname==='appassets.androidplatform.net'?'Android':'HTML'));
+ make(menu,'p',builder?tr('Конструктор сетевых конфигураций YAML и JSON','YAML and JSON configuration builder'):tr('Редактор профилей и ссылок INCY и HAPP','INCY and HAPP profile and link editor'));
+ make(menu,'h3',tr('Журнал изменений','Release notes'));
+ for(const [version,desc] of [
+  ['17.19.0',tr('Вкладки, поиск с заменой, проверка синтаксиса, резервные копии и открытие файлов.','Tabs, find and replace, syntax checks, backups and file handling.')],
+  ['17.18.0',tr('Сравнение, история версий и обновление переносимых EXE.','Comparison, history and portable EXE updates.')],
+  ['17.17.5',tr('Автоматический выбор языка интерфейса.','Automatic interface language selection.')]
+ ]){make(menu,'strong','v'+version);make(menu,'p',desc)}
+ make(menu,'p','CodeMirror '+CodeMirror.version+' · js-yaml · MIT');
+ make(menu,'p','github.com/JINXPIL/flclash-converter');
+}
+const credit=document.querySelector('.appCredit');
+credit.tabIndex=0;credit.role='button';credit.style.cursor='pointer';credit.onclick=about;credit.onkeydown=e=>{if(['Enter',' '].includes(e.key))about()};
+btn(header,'☰',()=>{sheet(tr('Все команды','All commands'));for(const [,title,run] of actions)btn(menu,title,()=>{menu.close();run()});btn(menu,tr('Переименовать','Rename'),rename)},tr('Все команды','All commands'));
+const format=make(header,'select');format.ariaLabel=tr('Формат','Format');
+for(const m of ['JSON','YAML','TXT'])make(format,'option',m);
+format.onchange=()=>{
+ current.name=current.name.replace(/\.(json|ya?ml|txt)$/i,'.'+format.value.toLowerCase());
+ render();current.mode=format.value;cm.setOption('mode',modeFor(format.value));changed();report()};
+btn(header,'⚙',options,tr('Настройки','Settings'));
+btn(header,tr('Применить','Apply'),apply).className='primary';
+btn(header,'✕',leave,tr('Назад','Back'));
+toolbar();
+modal.addEventListener('keydown',e=>{
+ const mod=e.ctrlKey||e.meta;
+ const shortcut=(mod?'Ctrl+':e.altKey?'Alt+':'')+(e.key.length===1?e.key.toUpperCase():e.key);
+ const action=actions.find(a=>a[3]===shortcut);
+ if(action){e.preventDefault();e.stopPropagation();action[2]()}
+},true);
+modal.onkeydown=menu.onkeydown=e=>e.stopPropagation();
+async function receive(files){
+ if(!Array.isArray(files)||!files.length)return;
+ const valid=files.filter(f=>typeof f?.text==='string'&&typeof f.name==='string'&&f.text.length<=5242880&&!f.text.includes('\0'));
+ await open(valid.length?valid:null);
+ if(valid.length!==files.length)unreadable();
+}
+if(location.hostname==='appassets.androidplatform.net')window.addEventListener('message',e=>{
+ if((e.source&&e.source!==window)||typeof e.data!=='string'||!e.data.startsWith('studio:'))return;
+ try{receive(JSON.parse(e.data.slice(7)))}catch{unreadable()}
+});
+window.addEventListener('studio-files',e=>receive(e.detail));
+const bridge=window.__TAURI_INTERNALS__;
+if(bridge?.invoke){
+ const fetchDocuments=()=>bridge.invoke('startup_documents').then(receive).catch(()=>{});
+ window.addEventListener('documents-ready',fetchDocuments);
+ fetchDocuments();
+}
+})();

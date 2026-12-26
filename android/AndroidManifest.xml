@@ -4,10 +4,35 @@
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
   <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Network Builder" android:icon="@drawable/logo" android:theme="@android:style/Theme.Material.NoActionBar">
     <receiver android:name="io.github.jinxpil.mobile.Mobile$InstallResult" android:exported="false"/>
-    <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize">
+    <activity android:launchMode="singleTop" android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:scheme="content"/>
+        <data android:mimeType="text/*"/>
+        <data android:mimeType="application/json"/>
+        <data android:mimeType="application/yaml"/>
+        <data android:mimeType="application/x-yaml"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.SEND"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="text/*"/>
+        <data android:mimeType="application/json"/>
+        <data android:mimeType="application/yaml"/>
+        <data android:mimeType="application/x-yaml"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.SEND_MULTIPLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="text/*"/>
+        <data android:mimeType="application/json"/>
+        <data android:mimeType="application/yaml"/>
+        <data android:mimeType="application/x-yaml"/>
       </intent-filter>
     </activity>
   </application>

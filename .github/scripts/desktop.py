@@ -40,10 +40,19 @@ settings["bundle"]["publisher"] = "JINXPIL"
 settings["bundle"]["copyright"] = "© JINXPIL"
 page = root / "index.html"
 page.write_text(re.sub(r'v[0-9.]+(?= · JINXPIL)', 'v'+version, page.read_text("utf8")), "utf8")
+settings["bundle"]["fileAssociations"] = [
+    {"ext": exts, "name": label, "mimeType": mime, "role": "Editor"}
+    for exts, label, mime in [
+        (["json"], "JSON", "application/json"),
+        (["yaml","yml"], "YAML", "application/yaml"),
+        (["conf","txt"], "Text", "text/plain"),
+    ]
+]
 cfg.write_text(json.dumps(settings,indent=2),encoding="utf8")
 
 # Both shells share the same restricted updater. No path or URL comes from JS.
 native = root / "src-tauri"
+shutil.copyfile("desktop/documents.rs", native / "src/documents.rs")
 shutil.copyfile("desktop/update.rs", native / "src/update.rs")
 shutil.copyfile("desktop/languages.rs", native / "src/languages.rs")
 shutil.copyfile("desktop/portable.rs", native / "src/portable.rs")
@@ -56,7 +65,24 @@ rust = rust.replace(start, start + "\n    #[cfg(windows)] portable::wait_for_pre
 entry = ".invoke_handler(tauri::generate_handler!["
 if rust.count(entry) != 1:
     raise ValueError("Unexpected Tauri command registration")
-lib.write_text(rust.replace(entry, ".manage(update::PendingInstaller::default())\n        " + entry + "\n            update::desktop_update,\n            update::launch_update,\n            languages::preferred_languages,") + "\nmod update;\nmod languages;\n#[cfg(windows)] mod portable;\n", "utf8")
+# macOS delivers Finder files through an event, including while already running.
+runner = '.run(tauri::generate_context!())'
+if rust.count(runner) != 1:
+    raise ValueError("Unexpected Tauri runner")
+rust = rust.replace(runner, """.build(tauri::generate_context!())
+        .map(|app| app.run(|_app, _event| {
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Opened { urls } = _event {
+                use tauri::Manager;
+                if let Ok(mut queue) = _app.state::<documents::Documents>().0.lock() {
+                    queue.extend(urls.into_iter().filter_map(|u| u.to_file_path().ok()).take(12));
+                }
+                if let Some(view) = _app.get_webview_window("main") {
+                    let _ = view.eval("window.dispatchEvent(new Event('documents-ready'))");
+                }
+            }
+        }))""")
+lib.write_text(rust.replace(entry, ".manage(documents::Documents::from_args())\n        .manage(update::PendingInstaller::default())\n        " + entry + "\n            documents::startup_documents,\n            update::desktop_update,\n            update::launch_update,\n            languages::preferred_languages,") + "\nmod documents;\nmod update;\nmod languages;\n#[cfg(windows)] mod portable;\n", "utf8")
 manifest = native / "Cargo.toml"
 deps = 'serde_json = "1"\nsemver = "1"\nsha2 = "0.10"\ntempfile = "3.27"\n'
 manifest.write_text(manifest.read_text("utf8").replace("[dependencies]\n", "[dependencies]\n" + deps), "utf8")

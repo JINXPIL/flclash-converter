@@ -19,6 +19,18 @@ public final class MainActivity extends Activity {
     private WebView web;
     private io.github.jinxpil.mobile.Mobile mobile;
 
+    private boolean pageReady;
+    private void deliverIntent(){
+        if(!pageReady)return;
+        Intent incoming=getIntent();
+        setIntent(new Intent());
+        mobile.receiveDocuments(incoming,web,PAGE,ORIGIN);
+    }
+    @Override protected void onNewIntent(Intent incoming){
+        super.onNewIntent(incoming);
+        setIntent(incoming);
+        deliverIntent();
+    }
     private void sendLanguages(){
         if(web!=null && PAGE.equals(web.getUrl())){
             String tags=getResources().getConfiguration().getLocales().toLanguageTags();
@@ -82,6 +94,8 @@ public final class MainActivity extends Activity {
                 });
                 view.postWebMessage(new WebMessage("files",new WebMessagePort[]{pair[1]}),Uri.parse(ORIGIN));
                 sendLanguages();
+                pageReady=true;
+                deliverIntent();
             }
         });
         web.setWebChromeClient(new WebChromeClient(){

@@ -16,6 +16,62 @@ import java.util.*;
 import org.json.*;
 
 public final class Mobile {
+    // Import only content URIs granted by the sender. Never follow a supplied path or URL.
+    public void receiveDocuments(Intent intent, WebView web, String page, String origin) {
+        if(intent == null) return;
+        String action=intent.getAction();
+        if(!Intent.ACTION_VIEW.equals(action) && !Intent.ACTION_SEND.equals(action)
+                && !Intent.ACTION_SEND_MULTIPLE.equals(action)) return;
+        new Thread(()->{
+            JSONArray docs=new JSONArray();
+            try {
+                ArrayList<Uri> uris=new ArrayList<>();
+                if(Intent.ACTION_VIEW.equals(action)) uris.add(intent.getData());
+                else if(Intent.ACTION_SEND_MULTIPLE.equals(action)){
+                    ArrayList<Uri> list=intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+                    if(list!=null) uris.addAll(list);
+                } else {
+                    Uri uri=intent.getParcelableExtra(Intent.EXTRA_STREAM);
+                    if(uri!=null)uris.add(uri);
+                }
+                int remaining=5*1024*1024;
+                if(uris.isEmpty() && Intent.ACTION_SEND.equals(action)){
+                    CharSequence text=intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+                    if(text==null || text.length()>remaining)throw new IOException();
+                    docs.put(new JSONObject().put("name","").put("text",text.toString()));
+                }
+                if(uris.size()>12)throw new IOException();
+                for(Uri uri:uris){
+                    if(uri==null || !"content".equals(uri.getScheme()))throw new IOException();
+                    String name="";
+                    ContentResolver resolver=activity.getContentResolver();
+                    try(android.database.Cursor c=resolver.query(uri,new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null)){
+                        if(c!=null && c.moveToFirst() && !c.isNull(0))name=c.getString(0);
+                    }catch(RuntimeException ignored){}
+                    ByteArrayOutputStream data=new ByteArrayOutputStream();
+                    try(InputStream in=resolver.openInputStream(uri)){
+                        if(in==null)throw new IOException();
+                        byte[] buf=new byte[16384];
+                        int n;
+                        while((n=in.read(buf))!=-1){
+                            remaining-=n;
+                            if(remaining<0)throw new IOException();
+                            data.write(buf,0,n);
+                        }
+                    }
+                    String text=java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+                        .decode(java.nio.ByteBuffer.wrap(data.toByteArray())).toString();
+                    docs.put(new JSONObject().put("name",name).put("text",text));
+                }
+            }catch(Exception e){docs.put(JSONObject.NULL);}
+            String message="studio:"+docs.toString();
+            web.post(()->{
+                if(page.equals(web.getUrl()))web.postWebMessage(new android.webkit.WebMessage(message),Uri.parse(origin));
+            });
+        }).start();
+    }
+
+
     private final Activity activity;
     private final FrameLayout frame;
     private boolean full, busy;
