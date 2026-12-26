@@ -497,6 +497,70 @@ if(location.hostname==='appassets.androidplatform.net')window.addEventListener('
 });
 window.addEventListener('studio-files',e=>receive(e.detail));
 const bridge=window.__TAURI_INTERNALS__;
+// Browser-only handoff. Keep the snapshot in this tab, never in the offline cache.
+window.bindWebUpdate=(read,restore,warn)=>{
+ if(bridge?.invoke||location.hostname==='appassets.androidplatform.net'||privateLink||
+    !(location.protocol==='https:'||location.hostname==='localhost'))return;
+ const slot=key+'.reload',page=builder?'index.html':'INCY_Tool.html';
+ const version=document.querySelector('.appCredit').textContent.match(/\bv(\d+\.\d+\.\d+)/)?.[1];
+ if(!version)return;
+ try{
+   const raw=sessionStorage.getItem(slot);
+   if(raw&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
+     const state=JSON.parse(raw);
+     if(state.path===location.pathname&&Date.now()-state.date<300000){
+       restore(state.workspace);
+       if(state.rows){
+         ready=Promise.resolve(state);
+         launcher.textContent=tr('Tabs')+' · ↺ '+state.rows.length;
+       }
+     }
+   }
+   sessionStorage.removeItem(slot);
+ }catch{warn();return}
+ let last=0,busy=false,offered='';
+ async function checkVersion(){
+   if(document.hidden||!navigator.onLine||busy||Date.now()-last<300000)return;
+   last=Date.now();busy=true;
+   try{
+     const options={cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'};
+     const response=await fetch('./sw.js',options);
+     if(!response.ok)return;
+     const next=(await response.text()).match(/cacheName\s*=\s*prefix\s*\+\s*'(\d+\.\d+\.\d+)-/)?.[1];
+     if(!next||next===offered||next.localeCompare(version,'en',{numeric:true})<=0)return;
+     // Only offer the update when the corresponding HTML is also live.
+     const html=await fetch('./'+page,{...options,cache:'reload'});
+     if(!html.ok||!(await html.text()).includes('<title>'+app+' v'+next+' · JINXPIL</title>'))return;
+     offered=next;
+     const bar=make(document.body,'aside','','webUpdate');
+     bar.setAttribute('role','status');
+     const label=make(bar,'strong');
+     const later=btn(bar,'',()=>bar.remove());
+     const apply=btn(bar,'',()=>{
+       try{
+         const state={date:Date.now(),path:location.pathname,workspace:read()};
+         if(restored){
+           state.rows=docs.map(d=>({name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode}));
+           state.active=docs.indexOf(current);
+         }
+         sessionStorage.setItem(slot,JSON.stringify(state));
+       }catch{warn();return}
+       location.reload();
+     });
+     live(()=>{
+       label.textContent=tr('Update available')+' · v'+next;
+       later.textContent=later.title=later.ariaLabel=tr('Later');
+       apply.textContent=apply.title=apply.ariaLabel=tr('Update now');
+     });
+   }catch{/* Offline or Pages is being rebuilt. Retry when the app returns. */}
+   finally{busy=false}
+ }
+ checkVersion();
+ addEventListener('online',()=>{last=0;checkVersion()});
+ document.addEventListener('visibilitychange',checkVersion);
+ setInterval(checkVersion,30*60*1000);
+};
+
 if(bridge?.invoke){
  const fetchDocuments=()=>bridge.invoke('startup_documents').then(receive).catch(()=>{});
  window.addEventListener('documents-ready',fetchDocuments);
