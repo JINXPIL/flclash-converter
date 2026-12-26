@@ -1,0 +1,31 @@
+name: Publish and verify browser apps
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency:
+  group: browser-pages-refresh
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'JINXPIL/flclash-converter' && (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Always publish main, including when an older release is published.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check both apps and request a Pages build if stale
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/check-pages.cjs

@@ -87,3 +87,13 @@ body.studioOpen{overflow:hidden!important}
  #studio .studio-toggles{margin:0}
  #studio .bar:first-child{padding-block:2px}
 }
+
+.webUpdate {
+ position:fixed; z-index:2147483646; inset-inline:0; bottom:max(12px,env(safe-area-inset-bottom));
+ margin:auto; box-sizing:border-box; width:fit-content; max-width:96%;
+ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px;
+ padding:10px; border:1px solid #599bd8; border-radius:14px; background:#142335;
+ color:#f3f8ff; box-shadow:0 6px 26px #0005; font:14px/1.4 system-ui;
+}
+.webUpdate button {width:auto; min-height:44px; padding:6px 12px; font:inherit; border:1px solid #7497bb; background:#203754; color:white; border-radius:9px}
+.webUpdate button:last-child {color:#09233a; background:#90ccff; font-weight:600}

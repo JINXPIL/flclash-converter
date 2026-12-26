@@ -1,7 +1,7 @@
 // Only cache public application files. Never store profile URLs, queries or API responses.
 const base = self.registration.scope;
 const prefix = 'jinxpil-apps:' + base + ':';
-const cacheName = prefix + '17.19.2-1';
+const cacheName = prefix + '17.19.2-2';
 const pages = ['index.html','INCY_Tool.html'];
 const local = [...pages,...['network','incy'].flatMap(n => [
     'pwa/'+n+'.webmanifest','pwa/'+n+'-192.png','pwa/'+n+'-512.png'
@@ -30,7 +30,7 @@ self.addEventListener('fetch', event => {
         const saved=await store.match(key);
         if (saved && libs.includes(key)) return saved;
         try {
-            const response=await fetch(req);
+            const response=await fetch(req,req.mode==='navigate'?{cache:'no-cache'}:{});
             if (response.ok && !response.redirected && !new URL(req.url).search)
                 await store.put(key,response.clone()).catch(()=>{});
             return response;
