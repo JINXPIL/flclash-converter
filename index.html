@@ -17,7 +17,7 @@
     </script>
     <!-- /PWA -->
     <meta name="author" content="JINXPIL">
-    <title>Network Builder v17.19.0 · JINXPIL</title>
+    <title>Network Builder v17.19.1 · JINXPIL</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <style>
@@ -65,7 +65,7 @@
         p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 15px; }
         .input-group { display: flex; gap: 10px; margin-bottom: 20px; align-items: stretch; flex-wrap: wrap; }
         
-        textarea#input, textarea#customTemplateInput, pre#outputEditor { 
+        textarea#input, textarea#customTemplateInput, textarea#outputEditor {
             flex-grow: 1; width: 100%; min-height: 120px; background: var(--input-bg); font-size: 13px; line-height: 1.5; color: var(--text-color);
             border-radius: 8px; padding: 15px; box-sizing: border-box; font-family: inherit;
             outline: none; transition: border-color 0.2s, box-shadow 0.2s, background 0.3s;
@@ -116,7 +116,7 @@
 }
 
 /* Сам редактор */
-pre#outputEditor {
+textarea#outputEditor {
     flex-grow: 1;
     min-width: max-content;      /* Растягиваемся по самой длинной строке кода */
     min-height: 120px;
@@ -282,7 +282,7 @@ html.pc .header-actions button {padding:5px 8px;font-size:12px;min-height:34px}
 #configPane.focused .editor-header {margin:0 0 5px;gap:3px}
 #configPane.focused .editor-header>span:first-child {display:none}
 #configPane.focused .code-editor-wrapper {flex:1;min-height:0;overflow:auto;margin:0}
-#configPane.focused pre#outputEditor {align-self:flex-start;min-height:100%;height:auto!important;max-height:none;overflow:visible}
+#configPane.focused textarea#outputEditor {align-self:flex-start;min-height:100%;height:auto!important;max-height:none;overflow:visible}
 #configPane.focused .line-numbers {height:auto;max-height:none;align-self:flex-start;min-height:100%}
 #configPane.focused #outputActions {gap:4px!important;padding-top:4px}
 #configPane.focused #outputActions button {min-width:0;flex:1 1 124px;padding:6px;font-size:12px;min-height:36px;margin:0}
@@ -316,20 +316,20 @@ html.pc #deskPanel {grid-column:2;grid-row:2;overflow:auto;overscroll-behavior:c
 @media(max-height:400px){#deskRail button {min-height:41px;gap:0}}
 @media(max-width:359px){html.pc .screen-tools::before{font-size:11px}}
 
-#configPane.wrap pre#outputEditor {flex:1 1 0;min-width:0;white-space:pre-wrap!important;overflow-wrap:anywhere!important;height:auto!important;max-height:none;overflow:visible}
+#configPane.wrap textarea#outputEditor {flex:1 1 0;min-width:0;white-space:pre-wrap!important;overflow-wrap:anywhere!important;height:auto!important;max-height:none;overflow:visible}
 #configPane.wrap .code-editor-wrapper {overflow-x:hidden}
 #wrapLines[aria-pressed=true] {border-color:var(--primary-color);color:var(--primary-color);background:color-mix(in srgb,var(--primary-color) 14%,transparent)}
 #configPane .editor-header button {font-size:12px;padding:6px;min-height:34px}
 @media(max-width:600px){
  #configPane #lineNumbers {min-width:37px;padding:10px 4px!important;font-size:11px!important}
- #configPane pre#outputEditor {padding:10px 7px!important}
+ #configPane textarea#outputEditor {padding:10px 7px!important}
  #configPane .editor-header>span:first-child {flex-basis:100%}
 }
 html.pc .container>#configPane:not(.focused) {grid-column:3;grid-row:2;display:flex;flex-direction:column;min-height:0;padding:4px}
 html.pc #configPane .editor-header {margin:0 0 4px;gap:4px}
 html.pc #configPane .editor-header>span:first-child {display:none}
 html.pc #configPane .code-editor-wrapper {flex:1;min-height:0;overflow:auto;margin:0}
-html.pc #configPane pre#outputEditor {align-self:flex-start;min-height:100%;height:auto!important;overflow:visible}
+html.pc #configPane textarea#outputEditor {align-self:flex-start;min-height:100%;height:auto!important;overflow:visible}
 html.pc #configPane #lineNumbers {align-self:flex-start;min-height:100%}
 html.pc #deskPanel :is(.settings-panel,.cards-grid,.header-actions){grid-template-columns:minmax(0,1fr)}
 html.pc #deskPanel .header-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -393,7 +393,7 @@ html.desktopSite .container .controls-group .paste-btn {flex:1;padding:6px;flex-
 html.desktopSite body .container #editorBlockWrapper.fullscreen .editor-workspace {height:auto!important}
 html.desktopSite .container .editorZoom {min-width:40px}
 
-#configPane pre#outputEditor {font-size:var(--editor-font,13px)!important;line-height:var(--editor-line,20px)!important}
+#configPane textarea#outputEditor {font-size:var(--editor-font,13px)!important;line-height:var(--editor-line,20px)!important}
 #configPane #lineNumbers {line-height:var(--editor-line,20px)!important;font-size:min(12px,var(--editor-font))!important}
 #configPane .editor-header {justify-content:flex-start;gap:5px}
 #configPane #linesCounterBadge {margin-inline-start:auto}
@@ -413,7 +413,21 @@ html.desktopSite .container .header-actions button {flex:1 1 95px;font-size:12px
 </style>
     
 <style>
-#outputEditor:empty::before{content:attr(data-empty);color:var(--text-muted);pointer-events:none}
+/* Keep the viewport stable when a large selection is deleted on Android. */
+#outputEditor::placeholder{color:var(--text-muted)}
+#configPane:not(.focused) .code-editor-wrapper{height:clamp(170px,52dvh,560px)}
+html.pc #configPane .code-editor-wrapper,#configPane .code-editor-wrapper{overflow:hidden;overflow-anchor:none}
+html #configPane .code-editor-wrapper textarea#outputEditor{
+    overflow:auto;flex:1 1 0;min-width:0;min-height:0;height:100%!important;
+    max-height:100%;align-self:stretch;resize:none;transition:none;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+html #configPane .code-editor-wrapper #lineNumbers{
+    position:static;align-self:stretch;overflow:hidden;height:100%;min-height:0;max-height:100%;
+    font-variant-numeric:tabular-nums;pointer-events:none
+}
+#configPane:not(.wrap) #outputEditor{overflow-wrap:normal!important}
+
 .code-editor-wrapper,#outputEditor,#lineNumbers,#customTemplateInput,#templateUrl,#repoPath,#repoBranch,.proxy-detail,.proxy-name,.switch{direction:ltr;unicode-bidi:isolate}
 #input{direction:ltr}html[dir=rtl] #input:placeholder-shown{direction:rtl}
 html[dir=rtl] body,html[dir=rtl] button,html[dir=rtl] select,html[dir=rtl] input{font-family:Tahoma,Arial,sans-serif}
@@ -424,7 +438,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 <body>
     <div class="container">
         <h2>
-            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.19.0 ULTRA</span></div>
+            <div>⚡ Network Builder <span style="color:var(--text-muted); font-size:16px;">v17.19.1 ULTRA</span></div>
             <div class="badges-wrapper">
                 <div class="version-badge" id="mihomoVersion" title="Mihomo"><a href="https://github.com/MetaCubeX/mihomo/releases" target="_blank">⏳ Mihomo</a></div>
                 <div class="version-badge" id="rulesVersion" style="color:var(--primary-color);" data-tip="rules"><a href="https://github.com/MetaCubeX/meta-rules-dat/releases" target="_blank">🛡️</a></div>
@@ -441,7 +455,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
             </div>
             
             <div class="screen-tools">
-    <small class="appCredit" dir="ltr">v17.19.0 · JINXPIL</small>
+    <small class="appCredit" dir="ltr">v17.19.1 · JINXPIL</small>
     <button type="button" id="pcMode" aria-pressed="false"></button>
     <button type="button" id="appUpdate" hidden></button>
 </div>
@@ -555,7 +569,7 @@ html[dir=rtl] .modal-content,html[dir=rtl] .modal-content label{ text-align:star
 
 <div class="code-editor-wrapper">
     <div id="lineNumbers" class="line-numbers"></div>
-    <pre id="outputEditor" contenteditable="true" spellcheck="false" oninput="handleEditorInput(this)"></pre>
+    <textarea id="outputEditor" wrap="soft" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" oninput="handleEditorInput(this)"></textarea>
 </div>
 
         <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;" id="outputActions">
@@ -2293,7 +2307,7 @@ rules:
 })();
 </script>
 <script>
-        const APP_VERSION = "17.19.0";
+        const APP_VERSION = "17.19.1";
         let perfectConfigData = ""; // Изолированная переменная для скачивания без поломки отступов
 
 // ЛОГГЕР (Продвинутая версия)
@@ -3257,7 +3271,7 @@ function applyLocale(lang){
  document.querySelectorAll('[data-tip]').forEach(el=>el.title=tr(el.dataset.tip));
 
  const get=id=>document.getElementById(id);
- get('outputEditor').dataset.empty=tr('waiting');
+ get('outputEditor').placeholder=tr('waiting');
  get('nodeCount').textContent=countLabel('nodes',AppState.proxies.length);
  get('rulesVersion').querySelector('a').textContent='🛡️ '+ruleLabel();
  updateModeLabel(get('providerModeSwitch').checked);
@@ -3378,7 +3392,7 @@ function toggleAppTheme() {
                     if(savedOut) restoreOutputText(savedOut);
                 }
                 
-                document.querySelectorAll('textarea, pre[contenteditable]').forEach(el => autoResize(el));
+                document.querySelectorAll('textarea:not(#outputEditor)').forEach(el => autoResize(el));
                 updateLineNumbers();
             },
 
@@ -3465,6 +3479,7 @@ function toggleAppTheme() {
                 perfectConfigData='';
                 restoreOutputText(saved.text);
                 $['configPane'].classList.toggle('wrap',saved.wrap!==false);
+                $['outputEditor'].wrap=saved.wrap===false?'off':'soft';
                 $['wrapLines'].setAttribute('aria-pressed',String(saved.wrap!==false));
                 autoResize($['input']);autoResize($['customTemplateInput']);
                 AppState.saveState();updateLineNumbers();
@@ -3493,31 +3508,22 @@ function toggleAppTheme() {
         };
 
         // Функция пересчёта номеров строк
-    // Chromium keeps a final <br> to position the caret on an empty line.
-    // Ignore only that marker. Interior breaks and literal newlines are data.
     function readOutputText(){
-        const editor=document.getElementById('outputEditor');
-        // Chromium omits text under visibility:hidden while a phone panel is open.
-        // Read it synchronously without changing the layout or moving the caret.
-        const hidden=getComputedStyle(editor).visibility==='hidden';
-        const previous=editor.style.visibility;
-        if(hidden)editor.style.visibility='visible';
-        const text=editor.innerText;
-        if(hidden)editor.style.visibility=previous;
-        return editor.lastChild?.nodeName==='BR' && text.endsWith('\n')
-            ? text.slice(0,-1) : text;
+        return document.getElementById('outputEditor').value;
     }
 
     function restoreOutputText(text){
         const editor=document.getElementById('outputEditor');
-        editor.innerText=text;
-        if(text.endsWith('\n'))editor.append(document.createElement('br'));
+        editor.value=text;
+        editor.setSelectionRange(0,0);
+        editor.scrollTop=editor.scrollLeft=0;
+        updateLineNumbers();
     }
 
     let gutterFrame;
     function updateLineNumbers() {
         cancelAnimationFrame(gutterFrame);
-        gutterFrame=requestAnimationFrame(renderGutter);
+        gutterFrame=requestAnimationFrame(()=>{renderGutter();syncOutputScroll()});
     }
     let previousLines=[], previousLayout='';
     function renderGutter(){
@@ -3533,8 +3539,18 @@ function toggleAppTheme() {
         const style=getComputedStyle(editor);
         const zoom=getComputedStyle(document.querySelector('.container')).zoom;
         const keys=['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','whiteSpace','wordBreak','overflowWrap','tabSize'];
-        const width=parseFloat(style.width)-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+        const scrollbar=Math.max(0,editor.offsetWidth-editor.clientWidth);
+        const width=parseFloat(style.width)-scrollbar-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
         const layout=wrap?[width,zoom,...keys.map(k=>style[k])].join('|'):'plain';
+        if(lines.length===1){
+            if(gutter.childElementCount!==1)gutter.replaceChildren(Object.assign(document.createElement('div'),{textContent:'1'}));
+            if(!lines[0]){
+                editor.scrollTop=editor.scrollLeft=gutter.scrollTop=0;
+                gutter.firstElementChild.style.removeProperty('height');
+                previousLines=lines;previousLayout='';
+                return;
+            }
+        }else if(gutter.childElementCount>lines.length*2)gutter.replaceChildren();
         const rows=gutter.children;
         while(rows.length>lines.length)gutter.lastElementChild.remove();
         const added=document.createDocumentFragment(), changed=[];
@@ -3573,12 +3589,13 @@ function toggleAppTheme() {
     }
     const outputNode=document.getElementById('outputEditor');
     new ResizeObserver(updateLineNumbers).observe(outputNode);
-    new MutationObserver(updateLineNumbers).observe(outputNode,{childList:true,subtree:true,characterData:true});
+    const syncOutputScroll=()=>{document.getElementById('lineNumbers').scrollTop=outputNode.scrollTop};
+    outputNode.addEventListener('scroll',syncOutputScroll,{passive:true});
     document.fonts.ready.then(()=>{previousLayout='';updateLineNumbers()});
     document.getElementById('wrapLines').onclick=function(){
         const wrap=document.getElementById('configPane').classList.toggle('wrap');
         this.setAttribute('aria-pressed',String(wrap));
-        outputNode.parentElement.scrollLeft=0;
+        outputNode.wrap=wrap?'soft':'off';outputNode.scrollLeft=0;
         updateLineNumbers();
     };
 
@@ -3745,7 +3762,7 @@ function clearAll() {
         AppState.proxies = []; 
         $['input'].value = ''; 
         if (typeof autoResize === 'function') autoResize($['input']);
-        if ($['outputEditor']) $['outputEditor'].innerText = '...';
+        if ($['outputEditor']) restoreOutputText('...');
         
         sessionStorage.removeItem('flclash_net_proxies_v16_4');
         AppState.saveState(); 
@@ -4103,7 +4120,7 @@ function copyLink(i) {
             btn.style.boxShadow = "0 0 15px rgba(248, 81, 73, 0.5)";
 
             try {
-                if (typeof $ !== 'undefined' && $['outputEditor']) $['outputEditor'].innerText = tr('reading');
+                if (typeof $ !== 'undefined' && $['outputEditor']) restoreOutputText(tr('reading'));
 
                 const {urls,local}=sources;
                 const report=document.getElementById('importReport');
@@ -4297,7 +4314,7 @@ function copyLink(i) {
                     let line = matches[i];
                     if (i % 500 === 0 && i > 0) {
                         if (typeof $ !== 'undefined' && $['outputEditor']) {
-                            $['outputEditor'].innerText = tr('reading')+' '+i+' / '+matches.length;
+                            restoreOutputText(tr('reading')+' '+i+' / '+matches.length);
                         }
                         await new Promise(resolve => setTimeout(resolve, 10));
                     }
@@ -4905,7 +4922,7 @@ async function pingAll() {
             finalOutput = finalOutput.replace(/\t/g, '  ');    
             perfectConfigData = finalOutput;
             
-            outputElement.innerText = finalOutput.trim();
+            restoreOutputText(finalOutput.trim());
             outputElement.dispatchEvent(new Event("versionchange"));
             autoResize(outputElement);
             AppState.saveEditorState();
@@ -5701,6 +5718,39 @@ body.studioOpen{overflow:hidden!important}
 #studio .CodeMirror-foldgutter-open:after{content:"▾"}
 #studio .CodeMirror-foldgutter-folded:after{content:"▸"}
 @media(pointer:coarse){#studio .bar button,#studio .bar select{min-height:40px}}
+#studio .studio-view{padding:5px 10px;flex:none;background:var(--raised);border-top:1px solid var(--line)}
+#studio .studio-scale{display:grid;grid-template-columns:38px minmax(0,1fr) 38px 70px;gap:6px;align-items:center}
+#studio .studio-scale #studioFont{appearance:auto;width:100%;height:38px;min-width:0;cursor:pointer;touch-action:none;padding:0;accent-color:var(--brand);border:0}
+#studio .studio-scale button{font-size:20px;padding:0}
+#studio .studio-scale button:last-child{font-size:13px}
+#studio .studio-toggles{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px}
+#studio .studio-toggles label{min-height:36px}
+#studio .foot{border-block:1px solid var(--line);padding:2px 6px;gap:5px;font-variant-numeric:tabular-nums}
+#studio .foot span:first-child{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studio .foot span:nth-child(2){min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:end;color:var(--good)}
+#studio .foot button{min-width:40px;padding:3px 8px;min-height:34px;color:var(--brand)}
+#studio #studioView{width:65px}
+#studio #studioFocus{font-size:19px}
+#studio.reading .tabs,#studio.reading .studio-tools{display:none}
+#studio .CodeMirror{line-height:1.45;text-size-adjust:none;-webkit-text-size-adjust:none}
+#studio .CodeMirror pre.CodeMirror-line,#studio .CodeMirror pre.CodeMirror-line-like{font:inherit}
+#studio .CodeMirror-linenumber{min-width:1.6em;padding:0 3px}
+#studio .CodeMirror-foldgutter{width:17px}
+@media(max-width:600px),(pointer:coarse){
+ #studio .bar.tabs button{min-height:34px;font-size:12px;padding:4px 8px}
+ #studio .studio-tools button{min-height:36px;font-size:12px}
+ #studio .studio-tools{padding-block:3px}
+ #studio[open]{height:100dvh;max-height:100%}
+ #studio .bar:first-child>*{padding-inline:6px;min-height:38px}
+ #studio .CodeMirror-gutter-wrapper{font-size:0.91em}
+ #studio .foot{font-size:11px}
+}
+@media(max-height:440px){
+ #studio .studio-tools,#studio .tabs{display:none}
+ #studio .studio-view{padding-block:2px}
+ #studio .studio-toggles{margin:0}
+ #studio .bar:first-child{padding-block:2px}
+}
 </style>
 <script>
 /*
@@ -5841,7 +5891,7 @@ const check=(parent,text,value,run)=>{
 };
 const modal=make(document.body,'dialog'),menu=make(document.body,'dialog');
 modal.id='studio';menu.id='studioMenu';
-const header=make(modal,'div','','bar'),tabs=make(modal,'div','','bar tabs'),tools=make(modal,'div','','bar');
+const header=make(modal,'div','','bar'),tabs=make(modal,'div','','bar tabs'),tools=make(modal,'div','','bar studio-tools');
 const search=make(modal,'div','','bar wrap'),jump=make(modal,'div','','bar');
 search.hidden=jump.hidden=true;
 const slot=make(modal,'div');slot.style.display='contents';
@@ -5919,7 +5969,7 @@ function init(){
  cm=CodeMirror(slot,{lineNumbers:true,lineWrapping:true,foldGutter:true,gutters:['CodeMirror-linenumbers','CodeMirror-foldgutter'],
    inputStyle:'textarea',indentUnit:2,tabSize:2,extraKeys:{'Ctrl-Q':c=>c.foldCode(c.getCursor()),'Tab':c=>c.execCommand('insertSoftTab')}});
  cm.on('change',()=>{report();changed()});
- cm.on('cursorActivity',()=>{const p=cm.getCursor();pos.textContent=(p.line+1)+':'+(p.ch+1)+' / '+cm.lineCount()});
+ cm.on('cursorActivity',showPosition);
  appearance();
 }
 function render(){
@@ -5940,9 +5990,13 @@ function rename(){
  btn(menu,'✓',done);title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done()}};
  title.focus();title.select();
 }
+function showPosition(){
+ const p=cm.getCursor();
+ pos.textContent=(p.line+1)+':'+(p.ch+1)+' / '+cm.lineCount();
+}
 function select(d){
  current=d;if(cm.getDoc()!==d.doc)cm.swapDoc(d.doc);
- format.value=d.mode;render();report();cm.refresh();changed();
+ format.value=d.mode;render();report();cm.refresh();showPosition();changed();
 }
 function add(text='',name='',mode='',cursor){
  let n=++serial;
@@ -5966,10 +6020,10 @@ async function open(incoming){
  }
  if(incoming)for(const r of incoming)add(r.text,r.name);
  if(!docs.length)add(hostText());
- cm.refresh();requestAnimationFrame(()=>cm.refresh());
+ cm.refresh();refreshView();
 }
 function leave(){persist();modal.close()}
-modal.onclose=()=>{document.body.classList.remove('studioOpen');persist()};
+modal.onclose=()=>{view.hidden=true;scale.setAttribute('aria-expanded','false');document.body.classList.remove('studioOpen');persist()};
 function sheet(title){
  menu.replaceChildren();const bar=make(menu,'div','','bar');make(bar,'strong',title);
  btn(bar,'✕',()=>menu.close(),tr('Закрыть','Close'));if(!menu.open)menu.showModal();
@@ -6166,6 +6220,7 @@ function about(){
  make(menu,'p',builder?tr('Конструктор сетевых конфигураций YAML и JSON','YAML and JSON configuration builder'):tr('Редактор профилей и ссылок INCY и HAPP','INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Журнал изменений','Release notes'));
  for(const [version,desc] of [
+  ['17.19.1',tr('Быстрая очистка больших документов, масштаб и компактный режим во вкладках.','Faster clearing, font zoom and compact tab view.')],
   ['17.19.0',tr('Вкладки, поиск с заменой, проверка синтаксиса, резервные копии и открытие файлов.','Tabs, find and replace, syntax checks, backups and file handling.')],
   ['17.18.0',tr('Сравнение, история версий и обновление переносимых EXE.','Comparison, history and portable EXE updates.')],
   ['17.17.5',tr('Автоматический выбор языка интерфейса.','Automatic interface language selection.')]
@@ -6175,7 +6230,16 @@ function about(){
 }
 const credit=document.querySelector('.appCredit');
 credit.tabIndex=0;credit.role='button';credit.style.cursor='pointer';credit.onclick=about;credit.onkeydown=e=>{if(['Enter',' '].includes(e.key))about()};
-btn(header,'☰',()=>{sheet(tr('Все команды','All commands'));for(const [,title,run] of actions)btn(menu,title,()=>{menu.close();run()});btn(menu,tr('Переименовать','Rename'),rename)},tr('Все команды','All commands'));
+btn(header,'☰',()=>{
+ sheet(tr('Все команды','All commands'));
+ if(docs.length>1){
+   make(menu,'h3',tr('Вкладки','Tabs'));
+   for(const d of docs)btn(menu,(d===current?'✓ ':'')+d.name,()=>{menu.close();select(d)});
+   make(menu,'h3',tr('Инструменты','Tools'));
+ }
+ for(const [,title,run] of actions)btn(menu,title,()=>{menu.close();run()});
+ btn(menu,tr('Переименовать','Rename'),rename);
+},tr('Все команды','All commands'));
 const format=make(header,'select');format.ariaLabel=tr('Формат','Format');
 for(const m of ['JSON','YAML','TXT'])make(format,'option',m);
 format.onchange=()=>{
@@ -6185,6 +6249,57 @@ btn(header,'⚙',options,tr('Настройки','Settings'));
 btn(header,tr('Применить','Apply'),apply).className='primary';
 btn(header,'✕',leave,tr('Назад','Back'));
 toolbar();
+// Keep the scale controls outside the scrolling tool strip and the scaled text.
+const view=make(modal,'div','','studio-view');view.hidden=true;footer.before(view);
+const small=matchMedia('(max-width:600px), (pointer:coarse)');
+const scale=btn(footer,'Aa',()=>{view.hidden=!view.hidden;scale.setAttribute('aria-expanded',String(!view.hidden));refreshView()},tr('Масштаб и перенос','Zoom & wrap'));
+scale.id='studioView';
+const focusMode=btn(footer,'⛶',()=>{prefs.focus=!prefs.focus;settings();refreshView()},tr('Скрыть или вернуть панели','Toggle panels'));
+focusMode.id='studioFocus';
+const row=make(view,'div','','studio-scale');
+const minus=btn(row,'−',()=>resize(-1),tr('Уменьшить','Smaller'));
+const range=make(row,'input');range.type='range';range.min=9;range.max=24;range.id='studioFont';
+range.ariaLabel=tr('Размер текста','Text size');
+const plus=btn(row,'+',()=>resize(1),tr('Увеличить','Larger'));
+const reset=btn(row,'100%',()=>{prefs.font=small.matches?13:15;settings();refreshView()},tr('Сбросить размер','Reset font size'));
+const toggles=make(view,'div','','studio-toggles');
+const wrapBox=check(toggles,tr('Перенос','Wrap'),prefs.wrap!==false,v=>{prefs.wrap=v;settings();refreshView()});
+wrapBox.id='studioWrap';
+const numbersBox=check(toggles,'123',prefs.numbers!==false,v=>{prefs.numbers=v;settings();refreshView()});
+numbersBox.ariaLabel=tr('Номера строк','Line numbers');
+btn(toggles,tr('Готово','Done'),()=>scale.click());
+let viewFrame;
+function resize(step){
+ prefs.font=Math.max(9,Math.min(24,+range.value+step));settings();refreshView();
+}
+range.oninput=()=>{prefs.font=+range.value;refreshView()};
+range.onchange=settings;
+function refreshView(){
+ const size=prefs.font||(small.matches?13:15);
+ range.value=size;range.setAttribute('aria-valuetext',size+' px');minus.disabled=size<=9;plus.disabled=size>=24;
+ scale.textContent='Aa '+size;reset.textContent=tr('Сброс','Reset');
+ focusMode.setAttribute('aria-pressed',String(!!prefs.focus));
+ focusMode.textContent=prefs.focus?'↙':'⛶';
+ modal.classList.toggle('reading',!!prefs.focus);
+ if(!cm)return;
+ cancelAnimationFrame(viewFrame);
+ viewFrame=requestAnimationFrame(()=>{
+   const scroll=cm.getScrollInfo(),top=cm.lineAtHeight(scroll.top,'local');
+   const offset=scroll.top-cm.heightAtLine(top,'local');
+   const oldHeight=cm.defaultTextHeight();
+   cm.operation(()=>{
+     cm.getWrapperElement().style.fontSize=size+'px';
+     if(cm.getOption('lineWrapping')!==wrapBox.checked)cm.setOption('lineWrapping',wrapBox.checked);
+     if(cm.getOption('lineNumbers')!==numbersBox.checked)cm.setOption('lineNumbers',numbersBox.checked);
+     cm.refresh();
+   });
+   cm.scrollTo(null,cm.heightAtLine(top,'local')+offset*cm.defaultTextHeight()/oldHeight);
+ });
+}
+small.addEventListener('change',refreshView);
+refreshView();
+
+
 modal.addEventListener('keydown',e=>{
  const mod=e.ctrlKey||e.meta;
  const shortcut=(mod?'Ctrl+':e.altKey?'Alt+':'')+(e.key.length===1?e.key.toUpperCase():e.key);

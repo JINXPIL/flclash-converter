@@ -17,7 +17,7 @@ const assert=require('node:assert/strict');
    await page.evaluate(()=>window.dispatchEvent(new MessageEvent('message',{data:'studio:'+JSON.stringify([{name:'1.json',text:'{"foo":1}'},{name:'2.yaml',text:'name: test'}])})));
    await page.waitForSelector('#studio .tabs button:nth-child(2)');
    await page.evaluate(()=>document.querySelector('.CodeMirror').CodeMirror.setValue('name: changed'));
-   await page.waitForFunction(()=>document.querySelector('#studio .foot span:last-child').textContent.includes('✓'));
+   await page.waitForFunction(()=>document.querySelector('#studio .foot span:last-of-type').textContent.includes('✓'));
    const session=await context.newCDPSession(page);
    await Promise.race([session.send('Page.crash').catch(()=>{}),page.waitForEvent('crash')]);
    await page.close().catch(()=>{});
