@@ -35,7 +35,7 @@ const assert=require('node:assert/strict');
   await cm(c=>c.setValue('key: a\nkey: b'));
   await act('check');assert.match(await page.textContent('#studio .notice'),/2:1/);
   await page.locator('#studio .tabs button').nth(1).click();
-  await page.waitForFunction(()=>document.querySelector('#studio .foot span:last-child').textContent.includes('✓'));
+  await page.waitForFunction(()=>document.querySelector('#studio .foot span:last-of-type').textContent.includes('✓'));
   await page.reload();await click('#studioBtn');
   await page.waitForSelector('#studio .tabs button:nth-child(3)');
   assert.match(await cm(c=>c.getValue()),/dog cats dog/);

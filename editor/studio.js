@@ -20,7 +20,7 @@ const check=(parent,text,value,run)=>{
 };
 const modal=make(document.body,'dialog'),menu=make(document.body,'dialog');
 modal.id='studio';menu.id='studioMenu';
-const header=make(modal,'div','','bar'),tabs=make(modal,'div','','bar tabs'),tools=make(modal,'div','','bar');
+const header=make(modal,'div','','bar'),tabs=make(modal,'div','','bar tabs'),tools=make(modal,'div','','bar studio-tools');
 const search=make(modal,'div','','bar wrap'),jump=make(modal,'div','','bar');
 search.hidden=jump.hidden=true;
 const slot=make(modal,'div');slot.style.display='contents';
@@ -98,7 +98,7 @@ function init(){
  cm=CodeMirror(slot,{lineNumbers:true,lineWrapping:true,foldGutter:true,gutters:['CodeMirror-linenumbers','CodeMirror-foldgutter'],
    inputStyle:'textarea',indentUnit:2,tabSize:2,extraKeys:{'Ctrl-Q':c=>c.foldCode(c.getCursor()),'Tab':c=>c.execCommand('insertSoftTab')}});
  cm.on('change',()=>{report();changed()});
- cm.on('cursorActivity',()=>{const p=cm.getCursor();pos.textContent=(p.line+1)+':'+(p.ch+1)+' / '+cm.lineCount()});
+ cm.on('cursorActivity',showPosition);
  appearance();
 }
 function render(){
@@ -119,9 +119,13 @@ function rename(){
  btn(menu,'✓',done);title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done()}};
  title.focus();title.select();
 }
+function showPosition(){
+ const p=cm.getCursor();
+ pos.textContent=(p.line+1)+':'+(p.ch+1)+' / '+cm.lineCount();
+}
 function select(d){
  current=d;if(cm.getDoc()!==d.doc)cm.swapDoc(d.doc);
- format.value=d.mode;render();report();cm.refresh();changed();
+ format.value=d.mode;render();report();cm.refresh();showPosition();changed();
 }
 function add(text='',name='',mode='',cursor){
  let n=++serial;
@@ -145,10 +149,10 @@ async function open(incoming){
  }
  if(incoming)for(const r of incoming)add(r.text,r.name);
  if(!docs.length)add(hostText());
- cm.refresh();requestAnimationFrame(()=>cm.refresh());
+ cm.refresh();refreshView();
 }
 function leave(){persist();modal.close()}
-modal.onclose=()=>{document.body.classList.remove('studioOpen');persist()};
+modal.onclose=()=>{view.hidden=true;scale.setAttribute('aria-expanded','false');document.body.classList.remove('studioOpen');persist()};
 function sheet(title){
  menu.replaceChildren();const bar=make(menu,'div','','bar');make(bar,'strong',title);
  btn(bar,'✕',()=>menu.close(),tr('Закрыть','Close'));if(!menu.open)menu.showModal();
@@ -345,6 +349,7 @@ function about(){
  make(menu,'p',builder?tr('Конструктор сетевых конфигураций YAML и JSON','YAML and JSON configuration builder'):tr('Редактор профилей и ссылок INCY и HAPP','INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Журнал изменений','Release notes'));
  for(const [version,desc] of [
+  ['17.19.1',tr('Быстрая очистка больших документов, масштаб и компактный режим во вкладках.','Faster clearing, font zoom and compact tab view.')],
   ['17.19.0',tr('Вкладки, поиск с заменой, проверка синтаксиса, резервные копии и открытие файлов.','Tabs, find and replace, syntax checks, backups and file handling.')],
   ['17.18.0',tr('Сравнение, история версий и обновление переносимых EXE.','Comparison, history and portable EXE updates.')],
   ['17.17.5',tr('Автоматический выбор языка интерфейса.','Automatic interface language selection.')]
@@ -354,7 +359,16 @@ function about(){
 }
 const credit=document.querySelector('.appCredit');
 credit.tabIndex=0;credit.role='button';credit.style.cursor='pointer';credit.onclick=about;credit.onkeydown=e=>{if(['Enter',' '].includes(e.key))about()};
-btn(header,'☰',()=>{sheet(tr('Все команды','All commands'));for(const [,title,run] of actions)btn(menu,title,()=>{menu.close();run()});btn(menu,tr('Переименовать','Rename'),rename)},tr('Все команды','All commands'));
+btn(header,'☰',()=>{
+ sheet(tr('Все команды','All commands'));
+ if(docs.length>1){
+   make(menu,'h3',tr('Вкладки','Tabs'));
+   for(const d of docs)btn(menu,(d===current?'✓ ':'')+d.name,()=>{menu.close();select(d)});
+   make(menu,'h3',tr('Инструменты','Tools'));
+ }
+ for(const [,title,run] of actions)btn(menu,title,()=>{menu.close();run()});
+ btn(menu,tr('Переименовать','Rename'),rename);
+},tr('Все команды','All commands'));
 const format=make(header,'select');format.ariaLabel=tr('Формат','Format');
 for(const m of ['JSON','YAML','TXT'])make(format,'option',m);
 format.onchange=()=>{
@@ -364,6 +378,57 @@ btn(header,'⚙',options,tr('Настройки','Settings'));
 btn(header,tr('Применить','Apply'),apply).className='primary';
 btn(header,'✕',leave,tr('Назад','Back'));
 toolbar();
+// Keep the scale controls outside the scrolling tool strip and the scaled text.
+const view=make(modal,'div','','studio-view');view.hidden=true;footer.before(view);
+const small=matchMedia('(max-width:600px), (pointer:coarse)');
+const scale=btn(footer,'Aa',()=>{view.hidden=!view.hidden;scale.setAttribute('aria-expanded',String(!view.hidden));refreshView()},tr('Масштаб и перенос','Zoom & wrap'));
+scale.id='studioView';
+const focusMode=btn(footer,'⛶',()=>{prefs.focus=!prefs.focus;settings();refreshView()},tr('Скрыть или вернуть панели','Toggle panels'));
+focusMode.id='studioFocus';
+const row=make(view,'div','','studio-scale');
+const minus=btn(row,'−',()=>resize(-1),tr('Уменьшить','Smaller'));
+const range=make(row,'input');range.type='range';range.min=9;range.max=24;range.id='studioFont';
+range.ariaLabel=tr('Размер текста','Text size');
+const plus=btn(row,'+',()=>resize(1),tr('Увеличить','Larger'));
+const reset=btn(row,'100%',()=>{prefs.font=small.matches?13:15;settings();refreshView()},tr('Сбросить размер','Reset font size'));
+const toggles=make(view,'div','','studio-toggles');
+const wrapBox=check(toggles,tr('Перенос','Wrap'),prefs.wrap!==false,v=>{prefs.wrap=v;settings();refreshView()});
+wrapBox.id='studioWrap';
+const numbersBox=check(toggles,'123',prefs.numbers!==false,v=>{prefs.numbers=v;settings();refreshView()});
+numbersBox.ariaLabel=tr('Номера строк','Line numbers');
+btn(toggles,tr('Готово','Done'),()=>scale.click());
+let viewFrame;
+function resize(step){
+ prefs.font=Math.max(9,Math.min(24,+range.value+step));settings();refreshView();
+}
+range.oninput=()=>{prefs.font=+range.value;refreshView()};
+range.onchange=settings;
+function refreshView(){
+ const size=prefs.font||(small.matches?13:15);
+ range.value=size;range.setAttribute('aria-valuetext',size+' px');minus.disabled=size<=9;plus.disabled=size>=24;
+ scale.textContent='Aa '+size;reset.textContent=tr('Сброс','Reset');
+ focusMode.setAttribute('aria-pressed',String(!!prefs.focus));
+ focusMode.textContent=prefs.focus?'↙':'⛶';
+ modal.classList.toggle('reading',!!prefs.focus);
+ if(!cm)return;
+ cancelAnimationFrame(viewFrame);
+ viewFrame=requestAnimationFrame(()=>{
+   const scroll=cm.getScrollInfo(),top=cm.lineAtHeight(scroll.top,'local');
+   const offset=scroll.top-cm.heightAtLine(top,'local');
+   const oldHeight=cm.defaultTextHeight();
+   cm.operation(()=>{
+     cm.getWrapperElement().style.fontSize=size+'px';
+     if(cm.getOption('lineWrapping')!==wrapBox.checked)cm.setOption('lineWrapping',wrapBox.checked);
+     if(cm.getOption('lineNumbers')!==numbersBox.checked)cm.setOption('lineNumbers',numbersBox.checked);
+     cm.refresh();
+   });
+   cm.scrollTo(null,cm.heightAtLine(top,'local')+offset*cm.defaultTextHeight()/oldHeight);
+ });
+}
+small.addEventListener('change',refreshView);
+refreshView();
+
+
 modal.addEventListener('keydown',e=>{
  const mod=e.ctrlKey||e.meta;
  const shortcut=(mod?'Ctrl+':e.altKey?'Alt+':'')+(e.key.length===1?e.key.toUpperCase():e.key);

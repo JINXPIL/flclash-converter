@@ -54,3 +54,36 @@ body.studioOpen{overflow:hidden!important}
 #studio .CodeMirror-foldgutter-open:after{content:"▾"}
 #studio .CodeMirror-foldgutter-folded:after{content:"▸"}
 @media(pointer:coarse){#studio .bar button,#studio .bar select{min-height:40px}}
+#studio .studio-view{padding:5px 10px;flex:none;background:var(--raised);border-top:1px solid var(--line)}
+#studio .studio-scale{display:grid;grid-template-columns:38px minmax(0,1fr) 38px 70px;gap:6px;align-items:center}
+#studio .studio-scale #studioFont{appearance:auto;width:100%;height:38px;min-width:0;cursor:pointer;touch-action:none;padding:0;accent-color:var(--brand);border:0}
+#studio .studio-scale button{font-size:20px;padding:0}
+#studio .studio-scale button:last-child{font-size:13px}
+#studio .studio-toggles{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px}
+#studio .studio-toggles label{min-height:36px}
+#studio .foot{border-block:1px solid var(--line);padding:2px 6px;gap:5px;font-variant-numeric:tabular-nums}
+#studio .foot span:first-child{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studio .foot span:nth-child(2){min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:end;color:var(--good)}
+#studio .foot button{min-width:40px;padding:3px 8px;min-height:34px;color:var(--brand)}
+#studio #studioView{width:65px}
+#studio #studioFocus{font-size:19px}
+#studio.reading .tabs,#studio.reading .studio-tools{display:none}
+#studio .CodeMirror{line-height:1.45;text-size-adjust:none;-webkit-text-size-adjust:none}
+#studio .CodeMirror pre.CodeMirror-line,#studio .CodeMirror pre.CodeMirror-line-like{font:inherit}
+#studio .CodeMirror-linenumber{min-width:1.6em;padding:0 3px}
+#studio .CodeMirror-foldgutter{width:17px}
+@media(max-width:600px),(pointer:coarse){
+ #studio .bar.tabs button{min-height:34px;font-size:12px;padding:4px 8px}
+ #studio .studio-tools button{min-height:36px;font-size:12px}
+ #studio .studio-tools{padding-block:3px}
+ #studio[open]{height:100dvh;max-height:100%}
+ #studio .bar:first-child>*{padding-inline:6px;min-height:38px}
+ #studio .CodeMirror-gutter-wrapper{font-size:0.91em}
+ #studio .foot{font-size:11px}
+}
+@media(max-height:440px){
+ #studio .studio-tools,#studio .tabs{display:none}
+ #studio .studio-view{padding-block:2px}
+ #studio .studio-toggles{margin:0}
+ #studio .bar:first-child{padding-block:2px}
+}
