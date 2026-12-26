@@ -19,7 +19,7 @@
     </script>
     <!-- /PWA -->
     <meta name="author" content="JINXPIL">
-    <title>INCY Tool v17.19.1 · JINXPIL</title>
+    <title>INCY Tool v17.19.2 · JINXPIL</title>
 
     <style>
         /* ================= ДИНАМИЧЕСКАЯ ТЕМА ================= */
@@ -32,6 +32,7 @@
             --header-text: #ffffff;
         }
 
+        body.theme-aero {--bg-body:#8adbff;--bg-card:#eafaff;--bg-input:#f9feff;--border-gray:#73b5d3;--accent-blue:#00578d;--accent-green:#176518;--text-main:#103958;--text-muted:#365f7a;--code-color:#084e78;--line-num-bg:#d7f0ff;--line-num-color:#37647f;--header-text:#063a60;--red-text:#ad2443;}
         body.theme-light { --bg-body:#f3f4f6; --bg-card:#ffffff; --bg-input:#ffffff; --border-gray:#d1d5db; --accent-blue:#2563eb; --accent-green:#059669; --text-main:#111827; --text-muted:#6b7280; --code-color:#0366d6; --line-num-bg:#f9fafb; --line-num-color:#6b7280; --header-text:#111827;}
         body.theme-dracula { --bg-body:#282a36; --bg-card:#44475a; --bg-input:#282a36; --border-gray:#6272a4; --accent-blue:#bd93f9; --accent-green:#50fa7b; --text-main:#f8f8f2; --text-muted:#6272a4; --code-color:#ff79c6; --line-num-bg:#282a36; --line-num-color:#6272a4;}
         body.theme-cyberpunk { --bg-body:#fcee09; --bg-card:#111111; --bg-input:#222222; --border-gray:#0bcada; --accent-blue:#0bcada; --accent-green:#ff003c; --text-main:#fcee09; --text-muted:#888888; --code-color: #0bcada; --line-num-bg:#000000; --line-num-color:#0bcada; --header-text:#111111;}
@@ -499,7 +500,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             <button class="icon-btn btn-theme" id="btnThemeToggle" data-i18n-title="hdr.themeToggle">🌓</button>
         </header>
         <div class="screen-tools">
-    <small class="appCredit" dir="ltr">v17.19.1 · JINXPIL</small>
+    <small class="appCredit" dir="ltr">v17.19.2 · JINXPIL</small>
     <button type="button" id="pcMode" aria-pressed="false"></button>
     <button type="button" id="appUpdate" hidden></button>
 </div>
@@ -527,7 +528,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             <div id="fsHeader" class="fs-header">
                 <div class="fs-header-info">
                     <span class="badge badge-blue" id="edBadge">Редактор • строк: 1</span>
-                    <input type="text" id="profileNameInput" dir="auto" value="New Config" data-i18n-title="ed.nameTitle" spellcheck="false">
+                    <input type="text" id="profileNameInput" dir="auto" value="" data-i18n-title="ed.nameTitle" spellcheck="false">
                 </div>
                 <button class="btn-action" id="btnToggleFs" data-i18n="ed.fs">⛶ На весь экран</button>
             </div>
@@ -550,7 +551,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
                     <button class="toolbar-btn btn-util" onclick="document.getElementById('jsonEditor').scrollTop=0">⬆</button>
                     <button class="toolbar-btn btn-util" onclick="document.getElementById('jsonEditor').scrollTop=999999">⬇</button>
                     <div class="toolbar-divider"></div>
-                    <button class="toolbar-btn" data-insert="  ">Tab</button>
+                    <button class="toolbar-btn" data-insert="  " data-i18n="ed.indent">Tab</button>
                     <button class="toolbar-btn" data-wrap-start='"' data-wrap-end='"'>""</button>
                     <button class="toolbar-btn" data-wrap-start='{' data-wrap-end='}'>{}</button>
                     <button class="toolbar-btn" data-wrap-start='[' data-wrap-end=']'>[]</button>
@@ -871,7 +872,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             <div id="dlgText" class="dlg-text" dir="auto"></div>
             <input type="text" id="dlgInput" class="custom-proto-input hidden" dir="auto" autocomplete="off">
             <div class="dlg-actions">
-                <button class="btn-action" id="dlgCancel">Отмена</button>
+                <button class="btn-action" id="dlgCancel" data-i18n="dlg.cancel">Отмена</button>
                 <button class="btn-action btn-action-blue" id="dlgOk">OK</button>
             </div>
         </div>
@@ -1329,6 +1330,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "s1.clearTitle": "Очистить поле",
 
             "ed.badge": "Редактор • строк: {n}",
+            "ed.newName": "Новая конфигурация",
             "ed.nameTitle": "Нажмите, чтобы изменить имя конфига",
             "ed.fs": "⛶ На весь экран",
             "ed.fsExit": "↙ Свернуть",
@@ -1424,6 +1426,9 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "bk.restored": "Восстановлено!",
 
             "th.title": "🎨 Мои темы",
+            "th.dark": "Тёмная",
+            "th.light": "Светлая",
+            "ed.indent": "Отступ",
             "th.collections": "Коллекции (пресеты и сохранённые):",
             "th.builder": "Конструктор текущей темы:",
             "th.c.bg": "Фон (Body)",
@@ -1637,6 +1642,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "s1.clearTitle": "Clear the field",
 
             "ed.badge": "Editor • {n} lines",
+            "ed.newName": "New Config",
             "ed.nameTitle": "Click to rename the config",
             "ed.fs": "⛶ Fullscreen",
             "ed.fsExit": "↙ Exit fullscreen",
@@ -1732,6 +1738,9 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "bk.restored": "Restored!",
 
             "th.title": "🎨 My themes",
+            "th.dark": "Dark",
+            "th.light": "Light",
+            "ed.indent": "Indent",
             "th.collections": "Collections (presets and saved):",
             "th.builder": "Current theme builder:",
             "th.c.bg": "Background",
@@ -1945,6 +1954,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "s1.clearTitle": "Vaciar el campo",
 
             "ed.badge": "Editor • {n} líneas",
+            "ed.newName": "Nueva configuración",
             "ed.nameTitle": "Pulsa para cambiar el nombre de la configuración",
             "ed.fs": "⛶ Pantalla completa",
             "ed.fsExit": "↙ Salir",
@@ -2040,6 +2050,9 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "bk.restored": "¡Restaurado!",
 
             "th.title": "🎨 Mis temas",
+            "th.dark": "Oscuro",
+            "th.light": "Claro",
+            "ed.indent": "Sangría",
             "th.collections": "Colecciones (predefinidos y guardados):",
             "th.builder": "Editor del tema actual:",
             "th.c.bg": "Fondo",
@@ -2253,6 +2266,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "s1.clearTitle": "清空输入框",
 
             "ed.badge": "编辑器 • {n} 行",
+            "ed.newName": "新配置",
             "ed.nameTitle": "点击修改配置名称",
             "ed.fs": "⛶ 全屏",
             "ed.fsExit": "↙ 退出全屏",
@@ -2348,6 +2362,9 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "bk.restored": "已恢复！",
 
             "th.title": "🎨 我的主题",
+            "th.dark": "深色",
+            "th.light": "浅色",
+            "ed.indent": "缩进",
             "th.collections": "主题集（预设与已保存）：",
             "th.builder": "当前主题编辑器：",
             "th.c.bg": "背景",
@@ -2561,6 +2578,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "s1.clearTitle": "清空輸入框",
 
             "ed.badge": "編輯器 • {n} 行",
+            "ed.newName": "新設定檔",
             "ed.nameTitle": "點擊以修改設定檔名稱",
             "ed.fs": "⛶ 全螢幕",
             "ed.fsExit": "↙ 結束全螢幕",
@@ -2656,6 +2674,9 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "bk.restored": "已還原！",
 
             "th.title": "🎨 我的主題",
+            "th.dark": "深色",
+            "th.light": "淺色",
+            "ed.indent": "縮排",
             "th.collections": "主題集（預設與已儲存）：",
             "th.builder": "目前主題編輯器：",
             "th.c.bg": "背景",
@@ -2869,6 +2890,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "s1.clearTitle": "پاک کردن فیلد",
 
             "ed.badge": "ویرایشگر • {n} خط",
+            "ed.newName": "پیکربندی جدید",
             "ed.nameTitle": "برای تغییر نام کانفیگ کلیک کنید",
             "ed.fs": "⛶ تمام‌صفحه",
             "ed.fsExit": "↙ خروج از تمام‌صفحه",
@@ -2964,6 +2986,9 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             "bk.restored": "بازیابی شد!",
 
             "th.title": "🎨 تم‌های من",
+            "th.dark": "تیره",
+            "th.light": "روشن",
+            "ed.indent": "تورفتگی",
             "th.collections": "مجموعه‌ها (پیش‌فرض و ذخیره‌شده):",
             "th.builder": "سازنده تم فعلی:",
             "th.c.bg": "پس‌زمینه",
@@ -3346,8 +3371,8 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             toast: g('toast'), historyList: g('historyList')
         };
 
-        const defaultJsonTemplate = '{\n    "Name": "New Config"\n}';
-        let edHist = []; let isFullscreen = false; let currentProtocol = 'incy'; let hasUnsavedChanges = false; let lastSavedJson = defaultJsonTemplate;
+        const defaultJsonTemplate = () => JSON.stringify({Name:t('ed.newName')}, null, 4);
+        let edHist = []; let isFullscreen = false; let currentProtocol = 'incy'; let hasUnsavedChanges = false; let lastSavedJson = defaultJsonTemplate();
 
         window.addEventListener('beforeunload', function (e) { if (hasUnsavedChanges && !IN_TAURI) { e.preventDefault(); e.returnValue = t('m.unsaved'); } });
 
@@ -3394,6 +3419,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             base: [
                 {id: 'default', name: 'Dark', c: '#0a0d14', colors: {'--bg-body': '#0a0d14', '--bg-card': '#111827', '--bg-input': '#1f2937', '--border-gray': '#374151', '--text-main': '#e5e7eb', '--text-muted': '#9ca3af', '--accent-blue': '#3b82f6', '--accent-green': '#10b981', '--code-color': '#60a5fa', '--line-num-bg': '#0d1117', '--line-num-color': '#6b7280'}},
                 {id: 'light', name: 'Light', c: '#f3f4f6', colors: {'--bg-body': '#f3f4f6', '--bg-card': '#ffffff', '--bg-input': '#ffffff', '--border-gray': '#d1d5db', '--text-main': '#111827', '--text-muted': '#6b7280', '--accent-blue': '#2563eb', '--accent-green': '#059669', '--code-color': '#0366d6', '--line-num-bg': '#f9fafb', '--line-num-color': '#6b7280'}},
+                {id:'aero',name:'Frutiger Aero',c:'#22ade0',colors:{"--bg-body": "#8adbff", "--bg-card": "#eafaff", "--bg-input": "#f9feff", "--border-gray": "#73b5d3", "--accent-blue": "#00578d", "--accent-green": "#176518", "--text-main": "#103958", "--text-muted": "#365f7a", "--code-color": "#084e78", "--line-num-bg": "#d7f0ff", "--line-num-color": "#37647f"}},
                 {id: 'dracula', name: 'Drac', c: '#282a36', colors: {'--bg-body': '#282a36', '--bg-card': '#44475a', '--bg-input': '#282a36', '--border-gray': '#6272a4', '--text-main': '#f8f8f2', '--text-muted': '#6272a4', '--accent-blue': '#bd93f9', '--accent-green': '#50fa7b', '--code-color': '#ff79c6', '--line-num-bg': '#282a36', '--line-num-color': '#6272a4'}},
                 {id: 'cyberpunk', name: 'Cyber', c: '#fcee09', colors: {'--bg-body': '#fcee09', '--bg-card': '#111111', '--bg-input': '#222222', '--border-gray': '#0bcada', '--text-main': '#fcee09', '--text-muted': '#888888', '--accent-blue': '#0bcada', '--accent-green': '#ff003c', '--code-color': '#0bcada', '--line-num-bg': '#000000', '--line-num-color': '#0bcada'}}
             ],
@@ -3420,7 +3446,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             } else if (bTh) {
                 if (th !== 'default') document.body.classList.add(`theme-${th}`);
                 syncPickers(bTh.colors);
-                if(g('newThemeName')) g('newThemeName').value = bTh.name + t('th.copySuffix');
+                if(g('newThemeName')) g('newThemeName').value = presetName(bTh) + t('th.copySuffix');
             }
             lsSet('incy_t', th);
             renderThemeGrid();
@@ -3443,11 +3469,14 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
 
         g('btnThemeBuilder').onclick = () => { vibe(); toggleModal('modalThemeBuilder', true); renderThemeGrid(); };
 
+        function presetName(th){
+            return th.id==='default'?t('th.dark'):th.id==='light'?t('th.light'):th.name;
+        }
         function renderThemeGrid() {
             let curr = lsGet('incy_t') || 'default';
             let html = THEMES.base.map(th =>
                 `<button class="th-btn ${curr===th.id?'active':''}" data-theme="${esc(th.id)}">
-                    <div class="th-color-dot" style="background:${safeColor(th.c)};"></div> ${esc(th.name)}
+                    <div class="th-color-dot" style="background:${safeColor(th.c)};"></div> ${esc(presetName(th))}
                  </button>`
             ).join('');
 
@@ -4245,7 +4274,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             try { els.srcInput.value = IN_TAURI ? await TAURI.invoke('clip_read') : window.mobileClip ? await window.mobileClip.read(event) : await navigator.clipboard.readText(); clearTimeout(parseTimer); handleSrc(); }
             catch(e){ els.srcInput.focus(); showT(t('m.clipDenied'), 1); }
         };
-        els.btnClear.onclick = () => { vibe(); els.srcInput.value=''; loadCfg(defaultJsonTemplate, false); showT(t('m.cleared')); edHist=[]; };
+        els.btnClear.onclick = () => { vibe(); els.srcInput.value=''; loadCfg(defaultJsonTemplate(), false); showT(t('m.cleared')); edHist=[]; };
 
         let parseTimer, srcPasted = false;
         els.srcInput.addEventListener('paste', () => { srcPasted = true; });
@@ -4344,7 +4373,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
         function loadCfg(codeStr, saveToHistoryFlag = true) {
             try {
                 g('searchBar').classList.add('hidden');
-                let cn = "New Config"; let formattedStr = codeStr;
+                let cn = t('ed.newName'); let formattedStr = codeStr;
                 try { let j = JSON.parse(codeStr); if(j.Name) cn = j.Name; formattedStr = JSON.stringify(j, null, 4); } catch(e){}
                 els.jsonEditor.value = formattedStr; lastSavedJson = formattedStr; edHist = [formattedStr]; if(appReady)els.jsonEditor.dispatchEvent(new Event("versionchange"));
                 if (els.editorBlockWrapper.classList.contains('hidden') && saveToHistoryFlag) { g('uiS2').checked = true; g('uiS2').dispatchEvent(new Event('change')); }
@@ -4357,7 +4386,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             let draft = lsGet('incy_draft');
             if(draft !== null && !isCloudLink) {
                 try { let p = JSON.parse(draft); els.jsonEditor.value = draft; els.pName.value = p.Name||t('m.draft'); updateLines(); refreshLinks(); } catch(e) { els.jsonEditor.value = draft; els.pName.value = t('m.draftRaw'); updateLines(); }
-            } else if (!isCloudLink) { els.jsonEditor.value = defaultJsonTemplate; els.pName.value = 'New Config'; updateLines(); refreshLinks(); }
+            } else if (!isCloudLink) { els.jsonEditor.value = defaultJsonTemplate(); els.pName.value = t('ed.newName'); updateLines(); refreshLinks(); }
             if(!isCloudLink)window.bindWorkspace(()=>({
                 text:els.jsonEditor.value, name:els.pName.value, source:els.srcInput.value,
                 saved:lastSavedJson, protocol:currentProtocol, auto:g('autoActivateToggle').checked,
@@ -5336,6 +5365,80 @@ body.studioOpen{overflow:hidden!important}
  #studio .studio-toggles{margin:0}
  #studio .bar:first-child{padding-block:2px}
 }
+/* Shared, offline Frutiger Aero preset. The sky is static, including in low-power mode. */
+.builder-presets{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.builder-presets button{flex:1 1 95px;min-height:42px;border-radius:12px;background:var(--input-bg);color:var(--text-color);border:1px solid var(--border-color);cursor:pointer;font:600 14px system-ui}
+.builder-presets button[aria-pressed=true],#themesGrid button.active{outline:2px solid var(--primary-color,var(--accent-blue));outline-offset:-3px}
+#themeModal [data-palette=aero],#themesGrid button[data-theme=aero]{
+ background:radial-gradient(circle at 90% 25%,#fff 0 2%,transparent 3%),radial-gradient(ellipse 75% 55% at 20% 116%,#8dd327 75%,transparent 78%),linear-gradient(#fff,#8ce5ff 47%,#51b7ed 50%,#cbffff);
+ color:#073654;border:1px solid #2289b4;box-shadow:inset 0 1px 3px white;text-shadow:0 1px #fff9;font-weight:700;white-space:nowrap;min-width:132px
+}
+#themesGrid button[data-theme=aero]{grid-column:span 2;justify-self:stretch}
+#themesGrid button[data-theme=aero] .th-color-dot{display:none}
+html[data-theme=aero]{
+ --bg-color:#8adbff;--container-bg:#eafaff;--border-color:#73b5d3;--primary-color:#00578d;--text-color:#103958;
+ --text-muted:#365f7a;--accent-color:#875200;--success-color:#176518;--danger-color:#ad2443;--input-bg:#f9feff
+}
+html[data-theme=aero] body,body.theme-aero{
+ --sky:radial-gradient(ellipse 95% 37% at 12% 117%,#48a307 46%,#a7e336 86%,#eeff9f 88%,transparent 89%),
+ radial-gradient(ellipse 93% 32% at 97% 106%,#5aab15 40%,#abe54c 88%,#f2ffc3 89%,transparent 90%),
+ radial-gradient(ellipse 27% 5% at 96% 39%,white,transparent),radial-gradient(ellipse 42% 5% at 4% 46%,#fffe,transparent),
+ radial-gradient(circle at 81% 12%,#fff 0 2%,#fff9 4%,transparent 18%),
+ linear-gradient(168deg,transparent 23%,#fff5 24%,transparent 27%),linear-gradient(#068ddd 0%,#51d4ff 23%,#ddffff 66%,#5ae2e5);
+ --glass:linear-gradient(to bottom,#ffffffed,#d1f6ffdf 47%,#87d5f3d9 49%,#e0ffffe3);
+ --shine:inset 0 1px 1px #fff,inset 0 -2px 6px #278dd333,0 2px 5px #04578026;
+ background-image:var(--sky);background-attachment:fixed;background-size:100% 100%;min-height:100dvh;color-scheme:light;
+ font-family:"Segoe UI",system-ui,sans-serif
+}
+html[data-theme=aero] .container,body.theme-aero .card{
+ background:linear-gradient(145deg,#ffffffad,#ccf4ff99 25%,#ffffffa6 76%,#d4ffdf8a),color-mix(in srgb,var(--container-bg,var(--bg-card)) 33%,transparent);
+ border:1px solid #fffe;box-shadow:inset 0 2px 5px white,0 5px 16px #035a9938;border-radius:18px
+}
+html[data-theme=aero] h2,body.theme-aero .main-header-content{
+ background:radial-gradient(circle at 8% 15%,#fffd 1px,transparent 2px),radial-gradient(circle at 8% 20%,transparent 7px,#fff9 8px,transparent 9px),
+ radial-gradient(circle at 91% 31%,#fff 2px,transparent 4px),radial-gradient(circle at 90% 34%,#ffffff4d 3px,transparent 12px,#fff9 14px,transparent 16px);
+ text-shadow:0 1px 2px white
+}
+body.theme-aero .main-header-content h1,body.theme-aero .subtitle{color:#064269}
+html[data-theme=aero] :is(.header-actions,.screen-tools,.editor-header,.input-group,#outputActions) button:not(.primary),
+body.theme-aero :is(.icon-btn,.btn-action,.toolbar-btn,.lang-pill,.screen-tools button,.fs-header button),
+:is(html[data-theme=aero],body.theme-aero) :is(#studio,#studioMenu,#versions) button:not(.primary,[aria-pressed=true]){
+ background:var(--glass);border-color:#5a9fbe;box-shadow:var(--shine);text-shadow:0 1px #fffb
+}
+html[data-theme=aero] .header-actions button.primary,body.theme-aero .btn-action-green{
+ color:#113d0d!important;background:linear-gradient(#efffcd,#c0ef75 45%,#88cf32 49%,#d1ff8a)!important;border-color:#62961d;box-shadow:var(--shine)
+}
+html[data-theme=aero] :is(.header-actions,.screen-tools,.editor-header,#outputActions) button:not(.primary),
+body.theme-aero :is(.toolbar-btn,.lang-pill,.screen-tools button,.fs-header button){color:#004476}
+html[data-theme=aero] :is(.modal-content,.code-editor-wrapper),body.theme-aero :is(.modal-card,.editor-container),
+:is(html[data-theme=aero],body.theme-aero) :is(textarea,select){box-shadow:inset 0 2px 6px #03629920,0 1px 1px white}
+:is(html[data-theme=aero],body.theme-aero) :is(#studio,#studioMenu){
+ --paper:#f6fdff;--raised:#d8f3ff;--ink:#103958;--muted:#365f7a;--line:#73b5d3;--brand:#00578d;
+ --good:#176518;--warn:#ad2443;--key:#7844b9;--string:#076d46;--num:#914309;background-image:var(--sky)
+}
+:is(html[data-theme=aero],body.theme-aero) #studio .bar{background-color:#f5fdff87}
+:is(html[data-theme=aero],body.theme-aero) #studio .foot{background-color:#effff4df}
+:is(html[data-theme=aero],body.theme-aero) #studioMenu{background:#eafaff}
+:is(html[data-theme=aero],body.theme-aero) #studio .CodeMirror{background:#f9feff}
+:is(html[data-theme=aero],body.theme-aero) #studio .CodeMirror-gutters{background:#d7f0ff}
+#studio .studio-toggles{flex-wrap:wrap;gap:5px}
+#studioMenu .bar strong{white-space:normal;overflow-wrap:anywhere}
+#studio .notice summary{cursor:pointer;color:var(--muted)}
+#studio .studio-scale button:last-child{font-size:11px;overflow-wrap:anywhere}
+#studio .bar:first-child{gap:3px}
+@media(max-width:390px){#studio .bar:first-child .primary{flex:0 1 auto;white-space:normal;overflow-wrap:anywhere;font-size:12px}}
+@media(max-width:285px){#themesGrid button[data-theme=aero]{grid-column:1/-1;min-width:0}}
+
+
+html[data-theme=aero] .header-actions button.danger{color:#a5162e}
+html[data-theme=aero] .header-actions button[data-i18n=btnLog]{color:#6033a5!important}
+html[data-theme=aero] .container .controls-group{display:flex;flex-direction:row;gap:8px;align-self:stretch}
+html[data-theme=aero] .container .paste-btn{flex:1 1 105px;min-width:0;gap:6px;flex-direction:row;overflow-wrap:anywhere}
+html[data-theme=aero] .container .paste-btn span{font-size:14px;margin:0}
+body.theme-aero #jsonEditor{background:#f9feff!important}
+body.theme-aero .card,html[data-theme=aero] .container{transition:none}
+body.theme-aero .theme-grid .th-btn{color:#083651}
+#studio .studio-toggles label{white-space:normal}
 </style>
 <script>
 /*
@@ -5461,7 +5564,24 @@ const host=document.getElementById(builder?'outputEditor':'jsonEditor');
 const hostText=()=>builder?readOutputText():host.value;
 const key=(builder?'builder':'incy')+'.studio.1';
 const privateLink=/[?&]sid=/.test(location.search);
-const tr=(ru,en)=>document.documentElement.lang.startsWith('ru')?ru:en;
+// The English source is also the fallback for an unknown language pack.
+const words={"Tabs":["Вкладки","Pestañas","标签页","分頁","زبانه‌ها"],"Document editor":["Редактор документов","Editor de documentos","文档编辑器","文件編輯器","ویرایشگر سند"],"⚠ Not saved":["⚠ Не сохранено","⚠ Sin guardar","⚠ 未保存","⚠ 尚未儲存","⚠ ذخیره نشد"],"Backups off":["Без копий","Copias desactivadas","备份已关闭","備份已關閉","پشتیبان‌گیری خاموش است"],"Document name":["Имя документа","Nombre del documento","文档名称","文件名稱","نام سند"],"Name":["Название","Nombre","名称","名稱","نام"],"Document ":["Документ ","Documento ","文档 ","文件 ","سند "],"Restored tabs from ":["Восстановлены вкладки от ","Pestañas restauradas del ","已恢复标签页，备份时间 ","已還原分頁，備份時間 ","زبانه‌ها از این زمان بازیابی شدند: "],"Close":["Закрыть","Cerrar","关闭","關閉","بستن"],"Cancel":["Отмена","Cancelar","取消","取消","لغو"],"Confirm":["Подтвердить","Confirmar","确认","確認","تأیید"],"Close tab?":["Закрыть вкладку?","¿Cerrar pestaña?","关闭标签页？","關閉分頁？","زبانه بسته شود؟"],"Export important changes first.":["Экспортируйте нужные изменения заранее.","Exporta antes los cambios importantes.","请先导出重要更改。","請先匯出重要變更。","ابتدا از تغییرات مهم خروجی بگیرید."],"Text changed. Retry.":["Текст изменился. Повторите.","El texto ha cambiado. Inténtalo de nuevo.","文本已更改，请重试。","文字已變更，請重試。","متن تغییر کرده است. دوباره تلاش کنید."],"Apply document?":["Применить документ?","¿Aplicar documento?","应用文档？","套用文件？","سند اعمال شود؟"],"Replace main editor text with ":["Заменить текст основного редактора содержимым вкладки ","¿Sustituir el texto del editor principal por ","是否将主编辑器的文本替换为 ","是否將主編輯器的文字取代為 ","متن ویرایشگر اصلی جایگزین شود با "],"Cannot open UTF-8 text file up to 5 MB.":["Не удалось открыть текстовый файл UTF-8 до 5 МБ.","No se pudo abrir el archivo de texto UTF-8. El límite es de 5 MB.","无法打开文件。请选择不超过 5 MB 的 UTF-8 文本文件。","無法開啟檔案。請選擇不超過 5 MB 的 UTF-8 文字檔。","فایل باز نشد. یک فایل متنی UTF-8 تا ۵ مگابایت انتخاب کنید."],"Find":["Найти","Buscar","查找","尋找","جست‌وجو"],"Replace with":["Заменить на","Reemplazar por","替换为","取代為","جایگزینی با"],"Word":["Слово","Palabra completa","全词匹配","全字比對","کلمهٔ کامل"],"No matches":["Совпадений нет","Sin coincidencias","未找到匹配项","找不到相符項目","موردی پیدا نشد"],"Replacement too large.":["Слишком большой результат замены.","El resultado es demasiado grande.","替换结果过大。","取代結果過大。","نتیجهٔ جایگزینی بیش از حد بزرگ است."],"Refine search (over 20,000 matches).":["Уточните запрос (более 20 000 совпадений).","Acota la búsqueda (más de 20 000 coincidencias).","匹配项超过 20,000 个，请缩小搜索范围。","相符項目超過 20,000 個，請縮小搜尋範圍。","بیش از ۲۰٬۰۰۰ مورد یافت شد. جست‌وجو را محدود کنید."],"Replace all?":["Заменить все?","¿Reemplazar todo?","全部替换？","全部取代？","همه جایگزین شوند؟"],"Replaced · ":["Заменено · ","Reemplazos · ","已替换 · ","已取代 · ","تعداد جایگزینی‌ها · "],"Previous":["Назад","Anterior","上一个","上一個","قبلی"],"Next":["Далее","Siguiente","下一个","下一個","بعدی"],"Replace":["Заменить","Reemplazar","替换","取代","جایگزینی"],"All":["Все","Todo","全部","全部","همه"],"Line":["Строка","Línea","行号","行號","خط"],"Choose JSON or YAML to validate.":["Выберите JSON или YAML для проверки.","Elige JSON o YAML para validar.","请选择 JSON 或 YAML 进行检查。","請選擇 JSON 或 YAML 進行檢查。","برای بررسی JSON یا YAML را انتخاب کنید."],"Valid syntax":["Синтаксис верный","Sintaxis correcta","语法正确","語法正確","ساختار درست است"],"Quote keys and remove trailing commas.":["Ключи пишутся в двойных кавычках. Уберите запятую перед закрывающей скобкой.","Usa comillas dobles en las claves y elimina las comas finales.","键名请用双引号，并删除末尾多余的逗号。","鍵名請用雙引號，並刪除結尾多餘的逗號。","نام کلیدها را داخل گیومهٔ دوتایی بگذارید و ویرگول انتهایی را حذف کنید."],"Put a colon after the key.":["После ключа требуется двоеточие.","Añade dos puntos después de la clave.","请在键名后添加冒号。","請在鍵名後加上冒號。","بعد از کلید دونقطه بگذارید."],"Check commas between values, quotes and matching brackets.":["Проверьте запятые между значениями, кавычки и парные скобки.","Comprueba las comas entre valores, las comillas y los cierres de llaves y corchetes.","请检查值之间的逗号、引号以及括号是否配对。","請檢查值之間的逗號、引號與括號是否成對。","ویرگول‌های بین مقادیر، گیومه‌ها و جفت بودن پرانتزها و کروشه‌ها را بررسی کنید."],"Rename the duplicate key.":["Ключ повторяется. Переименуйте один из ключей.","Cambia el nombre de la clave duplicada.","请修改重复的键名。","請修改重複的鍵名。","نام کلید تکراری را تغییر دهید."],"Check indentation and spaces after colons.":["Проверьте отступы пробелами и пробел после двоеточия.","Comprueba la sangría y los espacios después de los dos puntos.","请检查缩进和冒号后的空格。","請檢查縮排及冒號後的空格。","تورفتگی و فاصلهٔ پس از دونقطه را بررسی کنید."],"New":["Создать","Nuevo","新建","新增","جدید"],"Open":["Открыть","Abrir","打开","開啟","باز کردن"],"From editor":["Из редактора","Desde el editor","从编辑器导入","從編輯器匯入","از ویرایشگر"],"Save as":["Скачать","Guardar como","另存为","另存新檔","ذخیره با نام"],"Find & replace":["Найти и заменить","Buscar y reemplazar","查找和替换","尋找與取代","جست‌وجو و جایگزینی"],"Go to":["Строка","Ir a línea","跳转到行","跳至指定行","رفتن به خط"],"Validate":["Проверить","Validar","检查","檢查","بررسی"],"Fold":["Свернуть","Plegar","折叠","摺疊","جمع کردن"],"Unfold":["Развернуть","Desplegar","展开","展開","باز کردن بلوک‌ها"],"Close tab":["Закрыть вкладку","Cerrar pestaña","关闭标签页","關閉分頁","بستن زبانه"],"Tools":["Инструменты","Herramientas","工具","工具","ابزارها"],"About":["О программе","Acerca de","关于","關於","دربارهٔ برنامه"],"Device theme":["Тема устройства","Tema del dispositivo","跟随系统主题","跟隨裝置主題","تم دستگاه"],"Low resource mode":["Экономия ресурсов","Modo de bajo consumo","节能模式","節能模式","حالت کم‌مصرف"],"Local backups":["Локальные резервные копии","Copias locales","本地备份","本機備份","نسخه‌های پشتیبان محلی"],"Tabs are stored unencrypted on this device. Closing this window keeps tabs open.":["Вкладки сохраняются на устройстве без шифрования. Закрытие окна оставляет вкладки открытыми.","Las pestañas se guardan sin cifrar en este dispositivo. Cerrar la ventana no cierra las pestañas.","标签页以明文保存在此设备上。关闭窗口后仍会保留标签页。","分頁以明文儲存在此裝置上。關閉視窗後仍會保留分頁。","زبانه‌ها بدون رمزگذاری در این دستگاه ذخیره می‌شوند. با بستن پنجره، زبانه‌ها باز می‌مانند."],"Previous backup":["Предыдущая копия","Copia anterior","上次备份","上次備份","نسخهٔ پشتیبان قبلی"],"No backup yet":["Копии пока нет","Aún no hay copias","暂无备份","尚無備份","هنوز نسخهٔ پشتیبانی نیست"],"Open backup in new tabs?":["Открыть копию в новых вкладках?","¿Abrir la copia en pestañas nuevas?","在新标签页中打开备份？","在新分頁中開啟備份？","نسخهٔ پشتیبان در زبانه‌های جدید باز شود؟"],"Clear backups":["Удалить копии","Borrar copias","清除备份","清除備份","حذف نسخه‌های پشتیبان"],"Clear backups?":["Удалить копии?","¿Borrar las copias?","清除所有备份？","清除所有備份？","نسخه‌های پشتیبان حذف شوند؟"],"Tab autosave will be disabled.":["Автосохранение вкладок будет отключено.","Se desactivará el guardado automático de las pestañas.","将关闭标签页自动保存。","將關閉分頁自動儲存。","ذخیرهٔ خودکار زبانه‌ها خاموش می‌شود."],"Toolbar & shortcuts":["Панель и клавиши","Barra y atajos","工具栏和快捷键","工具列與快速鍵","نوار ابزار و میان‌برها"],"Toggle current block":["Свернуть блок под курсором","Plegar o desplegar el bloque actual","折叠或展开当前代码块","摺疊或展開目前的程式碼區塊","باز یا جمع کردن بلوک فعلی"],"YAML and JSON configuration builder":["Конструктор сетевых конфигураций YAML и JSON","Generador de configuraciones de red YAML y JSON","YAML 和 JSON 网络配置生成器","YAML 與 JSON 網路設定產生器","سازندهٔ پیکربندی شبکه با YAML و JSON"],"INCY and HAPP profile and link editor":["Редактор профилей и ссылок INCY и HAPP","Editor de perfiles y enlaces de INCY y HAPP","INCY 和 HAPP 配置与链接编辑器","INCY 與 HAPP 設定檔和連結編輯器","ویرایشگر پروفایل و پیوند INCY و HAPP"],"Release notes":["Журнал изменений","Historial de versiones","更新日志","更新紀錄","تاریخچهٔ تغییرات"],"Faster clearing, font zoom and compact tab view.":["Быстрая очистка больших документов, масштаб и компактный режим во вкладках.","Borrado más rápido, tamaño de letra ajustable y vista compacta en pestañas.","加快大型文档清空速度，支持字体缩放和紧凑视图。","加快大型文件清空速度，支援字型縮放與精簡檢視。","پاک کردن سریع‌تر سندهای بزرگ، تغییر اندازهٔ متن و نمای فشردهٔ زبانه‌ها."],"Tabs, find and replace, syntax checks, backups and file handling.":["Вкладки, поиск с заменой, проверка синтаксиса, резервные копии и открытие файлов.","Pestañas, búsqueda y reemplazo, validación de sintaxis, copias y apertura de archivos.","新增标签页、查找和替换、语法检查、备份及文件打开功能。","新增分頁、尋找與取代、語法檢查、備份及開啟檔案功能。","زبانه‌ها، جست‌وجو و جایگزینی، بررسی ساختار، پشتیبان‌گیری و باز کردن فایل‌ها."],"Comparison, history and portable EXE updates.":["Сравнение, история версий и обновление переносимых EXE.","Comparación, historial y actualización de EXE portátiles.","新增对比、版本历史和便携版 EXE 更新。","新增比較、版本紀錄及可攜式 EXE 更新。","مقایسه، تاریخچهٔ نسخه‌ها و به‌روزرسانی EXE قابل حمل."],"Automatic interface language selection.":["Автоматический выбор языка интерфейса.","Selección automática del idioma de la interfaz.","自动选择界面语言。","自動選擇介面語言。","انتخاب خودکار زبان رابط کاربری."],"All commands":["Все команды","Todos los comandos","全部命令","所有命令","همهٔ فرمان‌ها"],"Rename":["Переименовать","Renombrar","重命名","重新命名","تغییر نام"],"Format":["Формат","Formato","格式","格式","قالب"],"Settings":["Настройки","Ajustes","设置","設定","تنظیمات"],"Apply":["Применить","Aplicar","应用","套用","اعمال"],"Back":["Назад","Volver","返回","返回","بازگشت"],"Zoom & wrap":["Масштаб и перенос","Escala y ajuste de línea","缩放和换行","縮放與換行","اندازه و شکست خط"],"Toggle panels":["Скрыть или вернуть панели","Mostrar u ocultar paneles","显示或隐藏面板","顯示或隱藏面板","نمایش یا پنهان کردن پنل‌ها"],"Smaller":["Уменьшить","Reducir","缩小","縮小","کوچک‌تر"],"Text size":["Размер текста","Tamaño del texto","文字大小","文字大小","اندازهٔ متن"],"Larger":["Увеличить","Ampliar","放大","放大","بزرگ‌تر"],"Reset font size":["Сбросить размер","Restablecer el tamaño","重置文字大小","重設文字大小","بازنشانی اندازهٔ متن"],"Wrap":["Перенос","Ajustar líneas","自动换行","自動換行","شکست خط"],"Line numbers":["Номера строк","Números de línea","行号","行號","شمارهٔ خط‌ها"],"Done":["Готово","Listo","完成","完成","انجام شد"],"Reset":["Сброс","Restaurar","重置","重設","بازنشانی"],"Desktop":["Для ПК","Escritorio","桌面版","桌面版","رومیزی"],"Match case":["Учитывать регистр","Distinguir mayúsculas","区分大小写","區分大小寫","حساس به بزرگی حروف"],"Undo":["Отменить","Deshacer","撤销","復原","واگرد"],"Redo":["Повторить","Rehacer","重做","重做","انجام دوباره"],"Light":["Светлая","Claro","浅色","淺色","روشن"],"Dark":["Тёмная","Oscuro","深色","深色","تیره"],"Indent":["Отступ","Sangría","缩进","縮排","تورفتگی"],"Technical details":["Технические подробности","Detalles técnicos","技术详情","技術細節","جزئیات فنی"],"Translations and optional Frutiger Aero theme.":["Улучшены переводы и добавлена тема Frutiger Aero.","Traducciones y tema opcional Frutiger Aero.","完善翻译，新增可选的 Frutiger Aero 主题。","改善翻譯，新增可選用的 Frutiger Aero 主題。","بهبود ترجمه‌ها و افزودن تم اختیاری Frutiger Aero."]};
+function dateText(time,onlyTime=false){
+ const locale=lang()==='zh'?'zh-CN':lang();
+ return new Date(time)[onlyTime?'toLocaleTimeString':'toLocaleString'](locale);
+}
+function lang(){
+ const tag=document.documentElement.lang;
+ const code=/^zh-(TW|Hant)/i.test(tag)?'zh-TW':tag.split('-')[0];
+ return ['ru','es','zh','zh-TW','fa','en'].includes(code)?code:'en';
+}
+function tr(key){return words[key]?.[['ru','es','zh','zh-TW','fa'].indexOf(lang())]??key}
+const bindings=[];
+function live(fn){bindings.push(fn);fn()}
+function caption(node,key){
+ live(()=>{node.title=node.ariaLabel=tr(key)});
+ return node;
+}
 const get=(name,def)=>{try{return JSON.parse(localStorage.getItem(key+name))??def}catch{return def}};
 const prefs=get('.prefs',{hidden:[],backup:true,auto:false,eco:false});
 const make=(parent,tag,text='',cls='')=>{
@@ -5482,13 +5602,19 @@ search.hidden=jump.hidden=true;
 const slot=make(modal,'div');slot.style.display='contents';
 const note=make(modal,'div','','notice');note.setAttribute('role','status');
 const footer=make(modal,'div','','bar foot'),pos=make(footer,'span'),storage=make(footer,'span');
-function report(text='',error=false){note.textContent=text;note.classList.toggle('error',error)}
+function report(text='',error=false,detail=''){
+ note.textContent=text;note.classList.toggle('error',error);
+ if(detail){
+  const box=make(note,'details');make(box,'summary',tr('Technical details'));
+  make(box,'div',detail).dir='ltr';
+ }
+}
 const launcher=btn(document.getElementById('versionsBtn').parentElement,'',()=>open());
 launcher.id='studioBtn';
-const label=()=>{launcher.textContent='▤ '+tr('Вкладки','Tabs')+(docs.length?' · '+docs.length:'');launcher.title=launcher.ariaLabel=tr('Редактор документов','Document editor')};
+const label=()=>{launcher.textContent='▤ '+tr('Tabs')+(docs.length?' · '+docs.length:'');launcher.title=launcher.ariaLabel=tr('Document editor')};
 let cm,current,docs=[],serial=0,delay,dirty=false,restored=false;
 label();
-new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
 const scheme=matchMedia('(prefers-color-scheme: light)');
 function appearance(){
  document.body.classList.toggle('studioEco',!!prefs.eco);
@@ -5502,12 +5628,12 @@ function appearance(){
 function settings(){try{localStorage.setItem(key+'.prefs',JSON.stringify(prefs))}catch{failed()}}
 scheme.addEventListener('change',appearance);
 document.addEventListener('click',e=>{
- if(prefs.auto&&e.target.closest('#btnThemeToggle,[onclick="toggleAppTheme()"],[data-theme].th-btn')){
+ if(prefs.auto&&e.target.closest('#btnThemeToggle,[onclick="toggleAppTheme()"],[data-theme].th-btn,[data-palette]')){
    prefs.auto=false;settings();
  }
 },true);
 appearance();
-function failed(){storage.textContent=tr('⚠ Не сохранено','⚠ Not saved');launcher.title=storage.textContent}
+function failed(){storage.textContent=tr('⚠ Not saved');launcher.title=storage.textContent}
 const enabled=()=>!privateLink&&prefs.backup;
 function store(mode,work){
  return new Promise((resolve,reject)=>{
@@ -5539,10 +5665,10 @@ function persist(){
      }
      s.put(data,'current');
    };
- }).then(()=>{if(!dirty)storage.textContent='✓ '+new Date(data.date).toLocaleTimeString()}).catch(()=>{dirty=true;failed()});
+ }).then(()=>{if(!dirty)storage.textContent='✓ '+dateText(data.date,true)}).catch(()=>{dirty=true;failed()});
 }
 function changed(){
- if(!enabled()){storage.textContent=tr('Без копий','Backups off');return}
+ if(!enabled()){storage.textContent=tr('Backups off');return}
  dirty=true;storage.textContent='…';clearTimeout(delay);delay=setTimeout(persist,prefs.eco?900:320);
 }
 addEventListener('pagehide',persist);
@@ -5568,8 +5694,8 @@ function render(){
 }
 const modeFor=m=>m==='JSON'?'application/json':m==='YAML'?'text/x-yaml':'text/plain';
 function rename(){
- sheet(tr('Имя документа','Document name'));
- const title=field(menu,tr('Название','Name'));title.value=current.name;
+ sheet(tr('Document name'));
+ const title=field(menu,'Name');title.value=current.name;
  title.maxLength=120;
  const done=()=>{if(!title.value.trim())return;current.name=title.value.trim();menu.close();render();changed()};
  btn(menu,'✓',done);title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done()}};
@@ -5585,10 +5711,10 @@ function select(d){
 }
 function add(text='',name='',mode='',cursor){
  let n=++serial;
- while(!name&&docs.some(d=>d.name.startsWith(tr('Документ ','Document ')+n+'.')))n=++serial;
+ while(!name&&docs.some(d=>d.name.startsWith(tr('Document ')+n+'.')))n=++serial;
  if(!mode)mode=/\.json$/i.test(name)?'JSON':/\.ya?ml$/i.test(name)?'YAML':/^\s*[{[]/.test(text)?'JSON':/\.txt$/i.test(name)?'TXT':builder?'YAML':'JSON';
  text=text.replace(/^\uFEFF/,'');
- if(!name)name=tr('Документ ','Document ')+n+'.'+mode.toLowerCase();
+ if(!name)name=tr('Document ')+n+'.'+mode.toLowerCase();
  const d={name,mode,doc:new CodeMirror.Doc(text,modeFor(mode))};
  docs.push(d);select(d);if(cursor)d.doc.setCursor(cursor);
 }
@@ -5600,7 +5726,7 @@ async function open(incoming){
    restored=true;ready=Promise.resolve(null);
    if(data?.rows?.length){
      for(const r of data.rows)add(r.text,r.name,r.mode,r.cursor);
-     select(docs[data.active]||docs[0]);report(tr('Восстановлены вкладки от ','Restored tabs from ')+new Date(data.date).toLocaleString());
+     select(docs[data.active]||docs[0]);report(tr('Restored tabs from ')+dateText(data.date));
    }
  }
  if(incoming)for(const r of incoming)add(r.text,r.name);
@@ -5610,16 +5736,17 @@ async function open(incoming){
 function leave(){persist();modal.close()}
 modal.onclose=()=>{view.hidden=true;scale.setAttribute('aria-expanded','false');document.body.classList.remove('studioOpen');persist()};
 function sheet(title){
+ menu.dataset.screen="";
  menu.replaceChildren();const bar=make(menu,'div','','bar');make(bar,'strong',title);
- btn(bar,'✕',()=>menu.close(),tr('Закрыть','Close'));if(!menu.open)menu.showModal();
+ btn(bar,'✕',()=>menu.close(),tr('Close'));if(!menu.open)menu.showModal();
 }
 function confirmAction(title,text,run){
  sheet(title);make(menu,'p',text);
- btn(menu,tr('Отмена','Cancel'),()=>menu.close());
- btn(menu,tr('Подтвердить','Confirm'),()=>{menu.close();run()});
+ btn(menu,tr('Cancel'),()=>menu.close());
+ btn(menu,tr('Confirm'),()=>{menu.close();run()});
 }
 function closeDoc(){
- confirmAction(tr('Закрыть вкладку?','Close tab?'),current.name+' · '+tr('Экспортируйте нужные изменения заранее.','Export important changes first.'),()=>{
+ confirmAction(tr('Close tab?'),current.name+' · '+tr('Export important changes first.'),()=>{
   const i=docs.indexOf(current);docs.splice(i,1);
   if(docs.length)select(docs[Math.max(0,i-1)]);
   else{current=null;label();changed();leave()}
@@ -5628,17 +5755,17 @@ function closeDoc(){
 function apply(){
  const text=cm.getValue(),old=hostText();
  const commit=()=>{
-  if(hostText()!==old||cm.getValue()!==text)return report(tr('Текст изменился. Повторите.','Text changed. Retry.'),true);
+  if(hostText()!==old||cm.getValue()!==text)return report(tr('Text changed. Retry.'),true);
   if(builder)restoreOutputText(text);else{saveEdState(old);host.value=text;saveEdState(text)}
   host.dispatchEvent(new Event('input',{bubbles:true}));
   if(!builder){linter();refreshLinks()}
   leave();
  };
  if(text===old)return leave();
- confirmAction(tr('Применить документ?','Apply document?'),tr('Заменить текст основного редактора содержимым вкладки ','Replace main editor text with ')+current.name+'?',commit);
+ confirmAction(tr('Apply document?'),tr('Replace main editor text with ')+'⁨'+current.name+'⁩'+(lang()==='fa'?'؟':lang().startsWith('zh')?'？':'?'),commit);
 }
 const picker=make(modal,'input');picker.type='file';picker.multiple=true;picker.hidden=true;picker.accept='.json,.yml,.yaml,.txt,.conf,text/plain';
-const unreadable=()=>report(tr('Не удалось открыть текстовый файл UTF-8 до 5 МБ.','Cannot open UTF-8 text file up to 5 MB.'),true);
+const unreadable=()=>report(tr('Cannot open UTF-8 text file up to 5 MB.'),true);
 picker.onchange=async()=>{
  const files=[...picker.files];picker.value='';let bad=false;
  for(const f of files)try{
@@ -5657,10 +5784,13 @@ async function save(){
  }catch{failed()}
 }
 function field(row,title){
- const el=make(row,'input');el.placeholder=el.ariaLabel=title;el.type='text';return el;
+ const el=make(row,'input');el.type='text';
+ const apply=()=>{el.placeholder=el.ariaLabel=tr(title)};
+ if(row===menu)apply();else live(apply);
+ return el;
 }
-const term=field(search,tr('Найти','Find')),replacement=field(search,tr('Заменить на','Replace with'));
-const sensitive=check(search,'Aa',false,()=>{}),whole=check(search,tr('Слово','Word'),false,()=>{});
+const term=field(search,'Find'),replacement=field(search,'Replace with');
+const sensitive=check(search,'Aa',false,()=>{}),whole=check(search,tr('Word'),false,()=>{});
 function matches(start,back=false){
  const query=term.value;
  const cursor=cm.getSearchCursor(query,start,{caseFold:!sensitive.checked,multiline:false});
@@ -5676,7 +5806,7 @@ function matches(start,back=false){
 function find(back=false){
  if(!term.value)return term.focus();
  const hit=matches(cm.getCursor(back?'from':'to'),back)()||matches(back?{line:cm.lastLine(),ch:Infinity}:{line:0,ch:0},back)();
- if(!hit)return report(tr('Совпадений нет','No matches'),true);
+ if(!hit)return report(tr('No matches'),true);
  report();cm.setSelection(hit.a,hit.b);cm.scrollIntoView(hit.a,50);return hit;
 }
 function replaceOne(){
@@ -5690,21 +5820,21 @@ function replaceAll(){
  if(!term.value)return;
  const next=matches({line:0,ch:0}),hits=[];let h;
  while((h=next())){
-   if((hits.length+1)*replacement.value.length>10485760)return report(tr('Слишком большой результат замены.','Replacement too large.'),true);
-   if(hits.length>=20000)return report(tr('Уточните запрос (более 20 000 совпадений).','Refine search (over 20,000 matches).'),true);
+   if((hits.length+1)*replacement.value.length>10485760)return report(tr('Replacement too large.'),true);
+   if(hits.length>=20000)return report(tr('Refine search (over 20,000 matches).'),true);
    hits.push(h);
  }
  if(!hits.length)return find();
  const value=replacement.value,doc=current,gen=cm.changeGeneration();
- confirmAction(tr('Заменить все?','Replace all?'),term.value+' → '+value+' · '+hits.length,()=>{
+ confirmAction(tr('Replace all?'),term.value+' → '+value+' · '+hits.length,()=>{
   if(doc!==current||!cm.isClean(gen))return;
   cm.operation(()=>{for(const r of hits.reverse())cm.replaceRange(value,r.a,r.b,'studio-replace')});
-  report(tr('Заменено · ','Replaced · ')+hits.length);
+  report(tr('Replaced · ')+hits.length);
  });
 }
-btn(search,'↑',()=>find(true),tr('Назад','Previous'));btn(search,'↓',()=>find(),tr('Далее','Next'));
-btn(search,tr('Заменить','Replace'),replaceOne);btn(search,tr('Все','All'),replaceAll);
-btn(search,'✕',()=>{search.hidden=true;cm.focus()});
+const previousButton=btn(search,'↑',()=>find(true),tr('Previous'));const nextButton=btn(search,'↓',()=>find(),tr('Next'));
+const replaceButton=btn(search,'',replaceOne),allButton=btn(search,'',replaceAll);
+const closeSearch=btn(search,'✕',()=>{search.hidden=true;cm.focus()});
 term.onkeydown=e=>{if(e.key==='Enter')find(e.shiftKey)};
 replacement.onkeydown=e=>{if(e.key==='Enter')replaceOne()};
 function showSearch(){
@@ -5712,7 +5842,7 @@ function showSearch(){
  if(cm.somethingSelected()&&!cm.getSelection().includes('\n'))term.value=cm.getSelection();
  term.focus();term.select();
 }
-const line=field(jump,tr('Строка','Line'));line.type='number';line.min=1;
+const line=field(jump,'Line');line.type='number';line.min=1;
 function go(n,col=0){
  if(!Number.isInteger(n)||n<1||n>cm.lineCount())return report('1 – '+cm.lineCount(),true);
  jump.hidden=true;
@@ -5720,16 +5850,16 @@ function go(n,col=0){
  for(const m of cm.findMarksAt(at))if(m.__isFold)m.clear();
  cm.focus();cm.setCursor(at);cm.scrollIntoView(at,70);
 }
-btn(jump,'↵',()=>{report();go(+line.value)});btn(jump,'✕',()=>jump.hidden=true);
+const gotoButton=btn(jump,'↵',()=>{report();go(+line.value)});const closeJump=btn(jump,'✕',()=>jump.hidden=true);
 line.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go(+line.value)}};
 function navigate(){search.hidden=true;jump.hidden=false;line.max=cm.lineCount();line.value=cm.getCursor().line+1;line.focus();line.select()}
 function validate(){
  const text=cm.getValue(),json=current.mode==='JSON';
- if(current.mode==='TXT')return report(tr('Выберите JSON или YAML для проверки.','Choose JSON or YAML to validate.'));
+ if(current.mode==='TXT')return report(tr('Choose JSON or YAML to validate.'));
  try{
   if(json)JSON.parse(text);
   else jsyaml.load(text,{schema:jsyaml.JSON_SCHEMA});
-  report('✓ '+current.mode+' · '+tr('Синтаксис верный','Valid syntax'));
+  report('✓ '+current.mode+' · '+tr('Valid syntax'));
  }catch(err){
   let row=err.mark?.line,col=err.mark?.column;
   if(json){
@@ -5740,119 +5870,122 @@ function validate(){
   row=Math.min(row??0,cm.lastLine());col=Math.min(col??0,cm.getLine(row).length);
   go(row+1,col);
   const msg=err.reason||err.message;
-  const help=json?(/property|double-quoted/i.test(msg)?tr('Ключи пишутся в двойных кавычках. Уберите запятую перед закрывающей скобкой.','Quote keys and remove trailing commas.'):
-    /colon|':'/.test(msg)?tr('После ключа требуется двоеточие.','Put a colon after the key.'):
-    tr('Проверьте запятые между значениями, кавычки и парные скобки.','Check commas between values, quotes and matching brackets.')):
-    /duplicat/i.test(msg)?tr('Ключ повторяется. Переименуйте один из ключей.','Rename the duplicate key.'):tr('Проверьте отступы пробелами и пробел после двоеточия.','Check indentation and spaces after colons.');
-  report((row+1)+':'+(col+1)+' · '+help+'\n'+msg.slice(0,160),true);
+  const help=json?(/property|double-quoted/i.test(msg)?tr('Quote keys and remove trailing commas.'):
+    /colon|':'/.test(msg)?tr('Put a colon after the key.'):
+    tr('Check commas between values, quotes and matching brackets.')):
+    /duplicat/i.test(msg)?tr('Rename the duplicate key.'):tr('Check indentation and spaces after colons.');
+  report((row+1)+':'+(col+1)+' · '+help,true,msg.slice(0,160));
  }
 }
-const actions=[
- ['new','＋ '+tr('Создать','New'),()=>add(),'Alt+N'],
- ['open',tr('Открыть','Open'),()=>picker.click(),'Ctrl+O'],
- ['import',tr('Из редактора','From editor'),()=>add(hostText())],
- ['save',tr('Скачать','Save as'),save,'Ctrl+S'],
- ['search',tr('Найти и заменить','Find & replace'),showSearch,'Ctrl+F'],
- ['goto',tr('Строка','Go to'),navigate,'Ctrl+G'],
- ['check','✓ '+tr('Проверить','Validate'),validate,'Ctrl+Enter'],
- ['fold',tr('Свернуть','Fold'),()=>cm.execCommand('foldAll')],
- ['expand',tr('Развернуть','Unfold'),()=>cm.execCommand('unfoldAll')],
+const actions=()=>[
+ ['new','＋ '+tr('New'),()=>add(),'Alt+N'],
+ ['open',tr('Open'),()=>picker.click(),'Ctrl+O'],
+ ['import',tr('From editor'),()=>add(hostText())],
+ ['save',tr('Save as'),save,'Ctrl+S'],
+ ['search',tr('Find & replace'),showSearch,'Ctrl+F'],
+ ['goto',tr('Go to'),navigate,'Ctrl+G'],
+ ['check','✓ '+tr('Validate'),validate,'Ctrl+Enter'],
+ ['fold',tr('Fold'),()=>cm.execCommand('foldAll')],
+ ['expand',tr('Unfold'),()=>cm.execCommand('unfoldAll')],
  ['undo','↶',()=>cm.undo(),'Ctrl+Z'],['redo','↷',()=>cm.redo(),'Ctrl+Y'],
- ['close',tr('Закрыть вкладку','Close tab'),closeDoc,'Alt+W']
+ ['close',tr('Close tab'),closeDoc,'Alt+W']
 ];
+function actionText(id,title){return id==='undo'?tr('Undo'):id==='redo'?tr('Redo'):title}
 function toolbar(){
  tools.replaceChildren();
- for(const [id,title,run,k] of actions){
+ for(const [id,title,run,k] of actions()){
   if(prefs.hidden.includes(id))continue;
-  const b=btn(tools,title,run,title+(k?' · '+k:''));b.dataset.action=id;
+  const b=btn(tools,title,run,actionText(id,title)+(k?' · '+k:''));b.dataset.action=id;
  }
 }
 function options(){
- sheet(tr('Инструменты','Tools'));
- btn(menu,tr('О программе','About'),about);
+ sheet(tr('Tools'));menu.dataset.screen='options';
+ btn(menu,tr('About'),about);
  const option=(id,title,run)=>{
   check(menu,title,prefs[id],v=>{prefs[id]=v;settings();run(v)});
  };
- option('auto',tr('Тема устройства','Device theme'),appearance);
- option('eco',tr('Экономия ресурсов','Low resource mode'),appearance);
+ option('auto',tr('Device theme'),appearance);
+ option('eco',tr('Low resource mode'),appearance);
  if(!privateLink){
-  option('backup',tr('Локальные резервные копии','Local backups'),v=>{
-   if(v)changed();else{clearTimeout(delay);dirty=false;storage.textContent=tr('Без копий','Backups off')}
+  option('backup',tr('Local backups'),v=>{
+   if(v)changed();else{clearTimeout(delay);dirty=false;storage.textContent=tr('Backups off')}
   });
-  make(menu,'p',tr('Вкладки сохраняются на устройстве без шифрования. Закрытие окна оставляет вкладки открытыми.','Tabs are stored unencrypted on this device. Closing this window keeps tabs open.'));
-  btn(menu,tr('Предыдущая копия','Previous backup'),async()=>{
+  make(menu,'p',tr('Tabs are stored unencrypted on this device. Closing this window keeps tabs open.'));
+  btn(menu,tr('Previous backup'),async()=>{
     try{
      const data=await store('readonly',s=>s.get('previous'));
-     if(!data)return make(menu,'p',tr('Копии пока нет','No backup yet'));
-     confirmAction(tr('Открыть копию в новых вкладках?','Open backup in new tabs?'),new Date(data.date).toLocaleString(),()=>open(data.rows));
+     if(!data)return make(menu,'p',tr('No backup yet'));
+     confirmAction(tr('Open backup in new tabs?'),dateText(data.date),()=>open(data.rows));
     }catch{failed()}
   });
-  btn(menu,tr('Удалить копии','Clear backups'),()=>confirmAction(tr('Удалить копии?','Clear backups?'),tr('Автосохранение вкладок будет отключено.','Tab autosave will be disabled.'),async()=>{
+  btn(menu,tr('Clear backups'),()=>confirmAction(tr('Clear backups?'),tr('Tab autosave will be disabled.'),async()=>{
     prefs.backup=false;settings();dirty=false;clearTimeout(delay);
-    try{await store('readwrite',s=>s.clear());storage.textContent=tr('Без копий','Backups off')}catch{failed()}
+    try{await store('readwrite',s=>s.clear());storage.textContent=tr('Backups off')}catch{failed()}
   }));
  }
- make(menu,'h3',tr('Панель и клавиши','Toolbar & shortcuts'));
- for(const [id,title,run,k] of actions)check(menu,title+(k?' · '+k:''),!prefs.hidden.includes(id),v=>{
+ make(menu,'h3',tr('Toolbar & shortcuts'));
+ for(const [id,title,run,k] of actions())check(menu,actionText(id,title)+(k?' · '+k:''),!prefs.hidden.includes(id),v=>{
    prefs.hidden=v?prefs.hidden.filter(x=>x!==id):[...prefs.hidden,id];settings();toolbar();
  });
- make(menu,'p','Ctrl+Q · '+tr('Свернуть блок под курсором','Toggle current block'));
+ make(menu,'p','Ctrl+Q · '+tr('Toggle current block'));
 }
 function about(){
- sheet(tr('О программе','About'));
+ sheet(tr('About'));menu.dataset.screen='about';
  make(menu,'h3',app+' '+document.querySelector('.appCredit').textContent.split('·')[0]);
- make(menu,'p','© JINXPIL · '+(window.__TAURI_INTERNALS__?'Desktop':location.hostname==='appassets.androidplatform.net'?'Android':'HTML'));
- make(menu,'p',builder?tr('Конструктор сетевых конфигураций YAML и JSON','YAML and JSON configuration builder'):tr('Редактор профилей и ссылок INCY и HAPP','INCY and HAPP profile and link editor'));
- make(menu,'h3',tr('Журнал изменений','Release notes'));
+ make(menu,'p','© JINXPIL · '+(window.__TAURI_INTERNALS__?tr('Desktop'):location.hostname==='appassets.androidplatform.net'?'Android':'HTML'));
+ make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
+ make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
-  ['17.19.1',tr('Быстрая очистка больших документов, масштаб и компактный режим во вкладках.','Faster clearing, font zoom and compact tab view.')],
-  ['17.19.0',tr('Вкладки, поиск с заменой, проверка синтаксиса, резервные копии и открытие файлов.','Tabs, find and replace, syntax checks, backups and file handling.')],
-  ['17.18.0',tr('Сравнение, история версий и обновление переносимых EXE.','Comparison, history and portable EXE updates.')],
-  ['17.17.5',tr('Автоматический выбор языка интерфейса.','Automatic interface language selection.')]
+  ['17.19.2',tr('Translations and optional Frutiger Aero theme.')],
+  ['17.19.1',tr('Faster clearing, font zoom and compact tab view.')],
+  ['17.19.0',tr('Tabs, find and replace, syntax checks, backups and file handling.')],
+  ['17.18.0',tr('Comparison, history and portable EXE updates.')],
+  ['17.17.5',tr('Automatic interface language selection.')]
  ]){make(menu,'strong','v'+version);make(menu,'p',desc)}
  make(menu,'p','CodeMirror '+CodeMirror.version+' · js-yaml · MIT');
  make(menu,'p','github.com/JINXPIL/flclash-converter');
 }
 const credit=document.querySelector('.appCredit');
 credit.tabIndex=0;credit.role='button';credit.style.cursor='pointer';credit.onclick=about;credit.onkeydown=e=>{if(['Enter',' '].includes(e.key))about()};
-btn(header,'☰',()=>{
- sheet(tr('Все команды','All commands'));
+const commands=btn(header,'☰',()=>{
+ sheet(tr('All commands'));
  if(docs.length>1){
-   make(menu,'h3',tr('Вкладки','Tabs'));
+   make(menu,'h3',tr('Tabs'));
    for(const d of docs)btn(menu,(d===current?'✓ ':'')+d.name,()=>{menu.close();select(d)});
-   make(menu,'h3',tr('Инструменты','Tools'));
+   make(menu,'h3',tr('Tools'));
  }
- for(const [,title,run] of actions)btn(menu,title,()=>{menu.close();run()});
- btn(menu,tr('Переименовать','Rename'),rename);
-},tr('Все команды','All commands'));
-const format=make(header,'select');format.ariaLabel=tr('Формат','Format');
+ for(const [id,title,run] of actions())btn(menu,actionText(id,title),()=>{menu.close();run()});
+ btn(menu,tr('Rename'),rename);
+},tr('All commands'));
+const format=caption(make(header,'select'),'Format');
 for(const m of ['JSON','YAML','TXT'])make(format,'option',m);
 format.onchange=()=>{
  current.name=current.name.replace(/\.(json|ya?ml|txt)$/i,'.'+format.value.toLowerCase());
  render();current.mode=format.value;cm.setOption('mode',modeFor(format.value));changed();report()};
-btn(header,'⚙',options,tr('Настройки','Settings'));
-btn(header,tr('Применить','Apply'),apply).className='primary';
-btn(header,'✕',leave,tr('Назад','Back'));
+const settingsButton=btn(header,'⚙',options,tr('Settings'));
+const applyButton=btn(header,'',apply);applyButton.className='primary';
+const backButton=btn(header,'✕',leave,tr('Back'));
 toolbar();
 // Keep the scale controls outside the scrolling tool strip and the scaled text.
 const view=make(modal,'div','','studio-view');view.hidden=true;footer.before(view);
 const small=matchMedia('(max-width:600px), (pointer:coarse)');
-const scale=btn(footer,'Aa',()=>{view.hidden=!view.hidden;scale.setAttribute('aria-expanded',String(!view.hidden));refreshView()},tr('Масштаб и перенос','Zoom & wrap'));
+const scale=btn(footer,'Aa',()=>{view.hidden=!view.hidden;scale.setAttribute('aria-expanded',String(!view.hidden));refreshView()},tr('Zoom & wrap'));
 scale.id='studioView';
-const focusMode=btn(footer,'⛶',()=>{prefs.focus=!prefs.focus;settings();refreshView()},tr('Скрыть или вернуть панели','Toggle panels'));
+const focusMode=btn(footer,'⛶',()=>{prefs.focus=!prefs.focus;settings();refreshView()},tr('Toggle panels'));
 focusMode.id='studioFocus';
 const row=make(view,'div','','studio-scale');
-const minus=btn(row,'−',()=>resize(-1),tr('Уменьшить','Smaller'));
+const minus=btn(row,'−',()=>resize(-1),tr('Smaller'));
 const range=make(row,'input');range.type='range';range.min=9;range.max=24;range.id='studioFont';
-range.ariaLabel=tr('Размер текста','Text size');
-const plus=btn(row,'+',()=>resize(1),tr('Увеличить','Larger'));
-const reset=btn(row,'100%',()=>{prefs.font=small.matches?13:15;settings();refreshView()},tr('Сбросить размер','Reset font size'));
+caption(range,'Text size');
+const plus=btn(row,'+',()=>resize(1),tr('Larger'));
+const reset=btn(row,'100%',()=>{prefs.font=small.matches?13:15;settings();refreshView()},tr('Reset font size'));
 const toggles=make(view,'div','','studio-toggles');
-const wrapBox=check(toggles,tr('Перенос','Wrap'),prefs.wrap!==false,v=>{prefs.wrap=v;settings();refreshView()});
+const wrapBox=check(toggles,tr('Wrap'),prefs.wrap!==false,v=>{prefs.wrap=v;settings();refreshView()});
 wrapBox.id='studioWrap';
 const numbersBox=check(toggles,'123',prefs.numbers!==false,v=>{prefs.numbers=v;settings();refreshView()});
-numbersBox.ariaLabel=tr('Номера строк','Line numbers');
-btn(toggles,tr('Готово','Done'),()=>scale.click());
+caption(numbersBox,'Line numbers');
+caption(wrapBox,'Wrap');
+const doneButton=btn(toggles,'',()=>scale.click());
 let viewFrame;
 function resize(step){
  prefs.font=Math.max(9,Math.min(24,+range.value+step));settings();refreshView();
@@ -5862,7 +5995,7 @@ range.onchange=settings;
 function refreshView(){
  const size=prefs.font||(small.matches?13:15);
  range.value=size;range.setAttribute('aria-valuetext',size+' px');minus.disabled=size<=9;plus.disabled=size>=24;
- scale.textContent='Aa '+size;reset.textContent=tr('Сброс','Reset');
+ scale.textContent='Aa '+size;reset.textContent=tr('Reset');
  focusMode.setAttribute('aria-pressed',String(!!prefs.focus));
  focusMode.textContent=prefs.focus?'↙':'⛶';
  modal.classList.toggle('reading',!!prefs.focus);
@@ -5881,6 +6014,25 @@ function refreshView(){
    cm.scrollTo(null,cm.heightAtLine(top,'local')+offset*cm.defaultTextHeight()/oldHeight);
  });
 }
+for(const [node,key] of [[commands,'All commands'],[backButton,'Back'],[settingsButton,'Settings'],
+ [previousButton,'Previous'],[nextButton,'Next'],[closeSearch,'Close'],[closeJump,'Close'],[gotoButton,'Go to'],
+ [sensitive,'Match case'],[scale,'Zoom & wrap'],[focusMode,'Toggle panels'],[minus,'Smaller'],[plus,'Larger'],[reset,'Reset font size']])caption(node,key);
+for(const [node,key] of [[applyButton,'Apply'],[doneButton,'Done'],[replaceButton,'Replace'],[allButton,'All']]){
+ caption(node,key);live(()=>node.textContent=tr(key));
+}
+live(()=>{
+ whole.parentElement.lastChild.textContent=tr('Word');
+ wrapBox.parentElement.lastChild.textContent=tr('Wrap');
+ reset.textContent=tr('Reset');
+ credit.title=credit.ariaLabel=tr('About');
+ if(!enabled())storage.textContent=tr('Backups off');
+});
+new MutationObserver(()=>{
+ for(const apply of bindings)apply();
+ label();toolbar();
+ if(menu.open&&menu.dataset.screen==='options')options();
+ if(menu.open&&menu.dataset.screen==='about')about();
+}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 small.addEventListener('change',refreshView);
 refreshView();
 
@@ -5888,7 +6040,7 @@ refreshView();
 modal.addEventListener('keydown',e=>{
  const mod=e.ctrlKey||e.meta;
  const shortcut=(mod?'Ctrl+':e.altKey?'Alt+':'')+(e.key.length===1?e.key.toUpperCase():e.key);
- const action=actions.find(a=>a[3]===shortcut);
+ const action=actions().find(a=>a[3]===shortcut);
  if(action){e.preventDefault();e.stopPropagation();action[2]()}
 },true);
 modal.onkeydown=menu.onkeydown=e=>e.stopPropagation();

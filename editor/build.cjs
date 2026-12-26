@@ -4,12 +4,16 @@ process.chdir(__dirname);
 const read=file=>fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n').trim();
 const cm=file=>read('node_modules/codemirror/'+file);
 (async()=>{
- const css=cm('lib/codemirror.css')+'\n'+cm('addon/fold/foldgutter.css')+'\n'+read('studio.css');
+ const css=cm('lib/codemirror.css')+'\n'+cm('addon/fold/foldgutter.css')+'\n'+read('studio.css')+'\n'+read('aero.css');
  const sources=['lib/codemirror','mode/javascript/javascript','mode/yaml/yaml','addon/search/searchcursor','addon/fold/foldcode','addon/fold/brace-fold','addon/fold/indent-fold','addon/fold/foldgutter'];
  const vendor=await require('terser').minify(sources.map(p=>cm(p+'.js')).join(';\n'),{format:{max_line_len:3000}});
  const licenses=cm('LICENSE')+'\n'+read('node_modules/js-yaml/LICENSE');
  const start='<!-- document-studio -->',end='<!-- /document-studio -->';
- const js=vendor.code+';\n'+read('node_modules/js-yaml/dist/js-yaml.min.js')+';\n'+read('studio.js');
+ const words=JSON.parse(read('locales.json'));
+ for(const [key,row] of Object.entries(words))if(row.length!==5||row.some(v=>!v.trim()))throw Error(key);
+ const studio=read('studio.js').replace('/* STUDIO_LOCALES */{}',()=>JSON.stringify(words));
+ for(const [,key] of studio.matchAll(/\btr\('([^']+)'\)/g))if(!Object.hasOwn(words,key))throw Error('Missing translation: '+key);
+ const js=vendor.code+';\n'+read('node_modules/js-yaml/dist/js-yaml.min.js')+';\n'+studio;
  const block=[start,'<style>',css.replace(/[ \t]+$/gm,''),'</style>','<script>','/*',licenses,'*/',js.replace(/<\/script/gi,'<\\/script'),'</script>',end].join('\n');
  for(const name of ['../index.html','../INCY_Tool.html']){
    const html=read(name);
