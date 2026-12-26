@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.19.1 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.19.2 ULTRA</h1>
 
 <p align="center">
   Network Builder 可將連結、檔案和訂閱轉換為適用於 FlClash 等用戶端的設定檔。你可以直接在瀏覽器中檢查及編輯結果。
@@ -46,7 +46,7 @@
 <p align="center">
   <a href="#start"><b>快速入門</b></a> · <a href="#profiles"><b>設定檔</b></a> · <a href="#formats"><b>格式</b></a> · <a href="#clients"><b>用戶端</b></a> · <a href="#faq"><b>常見問題</b></a> · <a href="#changes"><b>更新內容</b></a> · <a href="#tools"><b>工具與參考資料</b></a>
 </p>
-**Tabs** 可編輯 JSON、YAML 與文字。**Apply** 確認後將目前文件傳回主編輯器。**☰** 顯示全部命令，**⚙** 設定備份、工具列、系統主題與節能模式。Ctrl+F 搜尋取代，Ctrl+G 跳至指定行，Ctrl+Enter 檢查語法。分頁預設在本機以明文儲存，請單獨匯出重要檔案。Android 支援分享文字與檔案。
+**分頁** 可編輯 JSON、YAML 與文字。**套用** 確認後將目前文件傳回主編輯器。**☰** 顯示全部命令，**⚙** 設定備份、工具列、系統主題與節能模式。Ctrl+F 搜尋取代，Ctrl+G 跳至指定行，Ctrl+Enter 檢查語法。分頁預設在本機以明文儲存，請單獨匯出重要檔案。Android 支援分享文字與檔案。
 
 
 ### 📱 Android 8 以上版本
@@ -61,7 +61,7 @@
 
 從 17.17.1 起，Android 和桌面應用程式會在本機儲存輸入內容和草稿，並在更新前確認儲存成功。請直接覆蓋安裝，勿解除安裝或清除資料。使用 17.17 時，請先匯出重要文件。
 
-**[下載 Android 版](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.19.1.apk`
+**[下載 Android 版](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.19.2.apk`
 
 17.11 版會與 17.05 版並存。切換前請在舊應用程式中備份資料。資料不會自動移轉。
 
@@ -317,10 +317,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 在 **Assets** 下載所需的 HTML 檔案，再用瀏覽器開啟。ZIP 包含三個頁面、設定檔、六種語言的 README 和 Throne 指南。
 
-- `Network-Builder-17.19.1.html` · Network Builder
+- `Network-Builder-17.19.2.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.19.1.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.19.2.zip` · HTML + JSON + YAML + README
 
 也可單獨下載 JSON 設定檔、DEEPLINK 檔案、Mihomo 設定檔及 Tauri 原始碼壓縮檔。校驗值請見 `SHA256SUMS.txt`。只有本版本提供的安裝程式才會附上。
 
