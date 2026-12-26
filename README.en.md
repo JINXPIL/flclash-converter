@@ -9,7 +9,7 @@
   <a href="./README.es.md">🇪🇸 Español</a>
 </p>
 
-<h1 align="center">⚡ Network Builder v17.18.0 ULTRA</h1>
+<h1 align="center">⚡ Network Builder v17.19.0 ULTRA</h1>
 
 <p align="center">
   Network Builder turns links, files and subscriptions into configurations for FlClash and other clients. Review and edit the result in your browser.
@@ -46,6 +46,8 @@ Open either web app and choose Install app or Add to Home Screen in your browser
 <p align="center">
   <a href="#start"><b>Quick start</b></a> · <a href="#profiles"><b>Profiles</b></a> · <a href="#formats"><b>Formats</b></a> · <a href="#clients"><b>Clients</b></a> · <a href="#faq"><b>FAQ</b></a> · <a href="#changes"><b>What’s new</b></a> · <a href="#tools"><b>Tools and reference</b></a>
 </p>
+**Tabs** beside Versions opens the JSON, YAML and text editor. **From editor** copies the current configuration. **Apply** replaces the main text after confirmation. Use **☰** for commands and **⚙** for toolbar settings, backups, device theme and low resource mode. Ctrl+F finds and replaces, Ctrl+G jumps to a line, Ctrl+Enter checks syntax. Select the version for release notes. Open tabs are stored locally without encryption by default. Export important files separately. Android accepts shared text and files.
+
 
 ### 📱 Android 8 or later
 
@@ -59,7 +61,7 @@ From 17.18.0, portable Windows apps replace the verified EXE in place after conf
 
 Starting with 17.17.1, Android and desktop apps store the current input and draft locally and check that saving succeeds before updating. Install over the previous version without uninstalling or clearing app data. On 17.17, export important documents first.
 
-**[Download for Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.18.0.apk`
+**[Download for Android](https://github.com/JINXPIL/flclash-converter/releases/latest)** · `Network-Builder-17.19.0.apk`
 
 Version 17.11 installs alongside the 17.05 APK. Back up your data in the old app before switching. Data is not migrated automatically.
 
@@ -315,10 +317,10 @@ Parsing runs in the browser. The page loads external dependencies and checks ver
 
 To run a page in your browser, download its HTML file under **Assets**. The ZIP contains all three pages, profiles, six READMEs and Throne guides.
 
-- `Network-Builder-17.18.0.html` · Network Builder
+- `Network-Builder-17.19.0.html` · Network Builder
 - `INCY_Tool.html` · INCY Config Tool
 - `install.html` · INCY / Happ
-- `Network-Builder-v17.18.0.zip` · HTML + JSON + YAML + README
+- `Network-Builder-v17.19.0.zip` · HTML + JSON + YAML + README
 
 JSON profiles, DEEPLINK files, Mihomo configurations and the Tauri source archive are also available separately. See `SHA256SUMS.txt` for checksums. Installers are included only when supplied for that version.
 

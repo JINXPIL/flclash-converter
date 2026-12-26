@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "codemirror": "^5.65.21",
+    "js-yaml": "^4.3.3",
+    "terser": "^5.51.4"
+  }
+}
