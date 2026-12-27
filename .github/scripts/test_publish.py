@@ -9,12 +9,13 @@ from unittest.mock import patch
 os.environ.update(TAG="v17.16", GH_REPO="test/local", GITHUB_RUN_ID="42",
                   CHECKSUM_SCRIPT=str(Path(__file__).with_name("checksums.py").resolve()))
 import publish
+from collect import TARGETS
 
 publish.release_id = "123"
 files = {"manual.zip": b"manual"}
 history = []
-builds = ["apk-INCY-Tool", "desktop-Network-Builder-Linux", "docker-arm64"]
-names = ["INCY-Tool-17.16.apk", "Builder.deb", "image.tar.gz"]
+builds = ["apk-INCY-Tool", "desktop-Network-Builder-x86_64-pc-windows-msvc", "docker-arm64"]
+names = ["INCY-Tool-17.16.apk", "Network-Builder-17.16-Windows-x64.exe", "image.tar.gz"]
 
 
 def fake(*args):
@@ -60,4 +61,26 @@ if __name__ == "__main__":
         broken = False
         assert not publish.collect(set())
         assert history[-1] == history[0] | set(names)
+        # Exercise every artifact name emitted by the desktop matrix.
+        builds[:] = [f"desktop-{app}-{target}" for app in ("Network-Builder", "INCY-Tool")
+                     for target in TARGETS]
+        names[:] = [f"{app}-17.16-{system}-{cpu}.{formats[0]}"
+                    for app in ("Network-Builder", "INCY-Tool")
+                    for system, cpu, formats in TARGETS.values()]
+        seen = set()
+        assert not publish.collect(seen)
+        assert len(seen) == 14 and set(names) <= files.keys()
+        try:
+            publish.verify_desktop()
+        except SystemExit as error:
+            assert "INCY-Tool-17.16-Windows-x64.msi" in str(error)
+        else:
+            raise AssertionError("Incomplete release passed the final check")
+        for app in ("Network-Builder", "INCY-Tool"):
+            for system, cpu, formats in TARGETS.values():
+                for ext in formats[1:]:
+                    files[f"{app}-17.16-{system}-{cpu}.{ext}"] = b"binary"
+        publish.publish([])
+        publish.verify_desktop()
+        assert b"INCY-Tool-17.16-Windows-x64.exe" in files[publish.SUMS]
         os.chdir(Path(__file__).resolve().parent)

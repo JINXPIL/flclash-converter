@@ -1,0 +1,18 @@
+name: Release publication tests
+on:
+  pull_request:
+    paths:
+      - '.github/scripts/**'
+      - '.github/workflows/release*.yml'
+      - '.github/workflows/desktop.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/test_collect.py
+      - run: python3 .github/scripts/test_publish.py

@@ -8,6 +8,8 @@ import sys
 import tempfile
 import time
 
+from collect import missing_desktop
+
 TAG = os.environ["TAG"]
 RUN = os.environ["GITHUB_RUN_ID"]
 API = "repos/" + os.environ["GH_REPO"]
@@ -48,7 +50,7 @@ def collect(seen):
     data = json.loads(gh("api", f"{API}/actions/runs/{RUN}/artifacts?per_page=100"))
     for item in sorted(data["artifacts"], key=lambda a: not a["name"].startswith("apk-")):
         name = item["name"]
-        if item["id"] in seen or not re.fullmatch(r"(apk|desktop|docker)-[A-Za-z0-9-]+", name):
+        if item["id"] in seen or not re.fullmatch(r"(apk|desktop|docker)-[A-Za-z0-9_-]+", name):
             continue
         try:
             with tempfile.TemporaryDirectory() as tmp:
@@ -68,6 +70,13 @@ def collect(seen):
     return failed
 
 
+def verify_desktop():
+    missing = missing_desktop(TAG, {a["name"] for a in assets()})
+    if missing:
+        sys.exit(f"::error::Missing desktop packages: {', '.join(missing)}. "
+                 f"Run Release files from main with tag {TAG} to add missing files.")
+
+
 def stream():
     seen = set()
     errors = 0
@@ -81,8 +90,9 @@ def stream():
                 raise RuntimeError(f"Unpublished artifacts: {failed}")
             if end:
                 publish([])
+                verify_desktop()
                 if end["conclusion"] != "success":
-                    sys.exit("Some builds failed. Ready files are attached. Retry failed jobs.")
+                    sys.exit("Some builds failed. Ready files are attached. Run Release files from main with the same tag.")
                 return
             errors = 0
         except (subprocess.CalledProcessError, RuntimeError) as exc:

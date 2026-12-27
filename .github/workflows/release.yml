@@ -24,6 +24,10 @@ jobs:
     outputs:
       build: ${{ steps.check.outputs.build }}
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
       - id: check
         name: Avoid a second build when a new tag also publishes a release
         env:
@@ -34,7 +38,8 @@ jobs:
           set -euo pipefail
           [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)*([+-][A-Za-z0-9.-]+)?$ ]]
           if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx 'SHA256SUMS.txt'; then
+             gh release view "$TAG" --json assets --jq '.assets[] | select(.state == "uploaded") | .name' |
+               python3 .github/scripts/collect.py --check; then
             echo "Already packaged $TAG. Use Run workflow to add missing assets." >> "$GITHUB_STEP_SUMMARY"
             echo "build=false" >> "$GITHUB_OUTPUT"
           else
@@ -158,7 +163,7 @@ jobs:
     steps:
       - run: test "$OK" = true
         env:
-          OK: ${{ !contains(needs.*.result, 'failure') }}
+          OK: ${{ needs.desktop.result == 'success' && needs.android.result == 'success' && needs.docker.result == 'success' }}
   package:
     needs: plan
     if: needs.plan.outputs.build == 'true'
