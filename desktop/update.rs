@@ -36,6 +36,7 @@ fn package(id: &str, tag: &str, platform: &str, arch: &str, portable: bool) -> O
         _ => return None,
     };
     let cpu = match arch {
+        "x86" if platform == "windows" => "x86",
         "x86_64" => "x64",
         "aarch64" => "arm64",
         _ => return None,
@@ -313,6 +314,18 @@ mod tests {
         let id = "io.github.jinxpil.incytool";
         assert!(version("v17.17") > version("v17.16.1"));
         assert!(version("v17.17/other").is_none());
+        for (platform, arch, portable, suffix) in [
+            ("windows", "x86", true, "Windows-x86.exe"),
+            ("windows", "aarch64", false, "Windows-arm64.msi"),
+            ("linux", "aarch64", false, "Linux-arm64.deb"),
+            ("macos", "x86_64", false, "macOS-x64.dmg"),
+        ] {
+            assert_eq!(
+                package(id, "v17.17", platform, arch, portable).unwrap(),
+                format!("INCY-Tool-17.17-{suffix}")
+            );
+        }
+        assert!(package(id, "v17.17", "linux", "x86", false).is_none());
         assert_eq!(
             package(id, "v17.17", "windows", "x86_64", false).unwrap(),
             "INCY-Tool-17.17-Windows-x64.msi"

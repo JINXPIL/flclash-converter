@@ -1,7 +1,7 @@
 name: Desktop packages
 on:
   pull_request:
-    paths: ['desktop/**', '.github/workflows/desktop.yml', '.github/scripts/desktop.py', 'incy-tool-tauri.zip']
+    paths: ['desktop/**', '.github/workflows/desktop.yml', '.github/scripts/desktop.py', '.github/scripts/collect.py', 'incy-tool-tauri.zip']
   workflow_call:
     inputs:
       tag:
@@ -15,17 +15,18 @@ jobs:
       fail-fast: false
       matrix:
         app: [Network-Builder, INCY-Tool]
-        os: [windows-latest, ubuntu-22.04, macos-latest]
-        include:
-          - os: windows-latest
-            bundles: msi
-          - os: ubuntu-22.04
-            bundles: deb,appimage
-          - os: macos-latest
-            bundles: dmg
-    runs-on: ${{ matrix.os }}
+        platform:
+          - {runner: windows-2025, target: x86_64-pc-windows-msvc, bundles: msi}
+          - {runner: windows-2025, target: aarch64-pc-windows-msvc, bundles: msi}
+          - {runner: windows-2025, target: i686-pc-windows-msvc, bundles: msi}
+          - {runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu, bundles: 'deb,appimage'}
+          - {runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, bundles: deb}
+          - {runner: macos-15-intel, target: x86_64-apple-darwin, bundles: 'app,dmg'}
+          - {runner: macos-latest, target: aarch64-apple-darwin, bundles: 'app,dmg'}
+    runs-on: ${{ matrix.platform.runner }}
     timeout-minutes: 60
     env:
+      APP_TARGET: ${{ matrix.platform.target }}
       APP: ${{ matrix.app }}
       TAG: ${{ inputs.tag || 'v17.13' }}
       CARGO_PROFILE_RELEASE_LTO: 'false'
@@ -50,6 +51,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libxdo-dev
       - run: rustup default stable
+      - run: rustup target add ${{ matrix.platform.target }}
       - run: npm ci
         working-directory: incy-tool
       - if: matrix.app == 'Network-Builder'
@@ -57,12 +59,12 @@ jobs:
         working-directory: incy-tool
       - name: Build native bundles
         working-directory: incy-tool
-        run: npm run build -- --bundles ${{ matrix.bundles }}
+        run: npm run build -- --target ${{ matrix.platform.target }} --bundles ${{ matrix.platform.bundles }}
       - name: Collect and verify formats
         run: python .github/scripts/collect.py
       - uses: actions/upload-artifact@v4
         with:
-          name: desktop-${{ matrix.app }}-${{ runner.os }}
+          name: desktop-${{ matrix.app }}-${{ matrix.platform.target }}
           path: packages/*
           if-no-files-found: error
           retention-days: 7

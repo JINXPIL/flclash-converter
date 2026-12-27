@@ -69,6 +69,35 @@ function appearance(){
  cm.setOption('maxHighlightLength',prefs.eco?500:10000);cm.setOption('workTime',prefs.eco?20:100)}
 }
 function settings(){try{localStorage.setItem(key+'.prefs',JSON.stringify(prefs))}catch{failed()}}
+// Dim the application only. No wake lock, device brightness change or polling.
+const inkIdle=make(document.createElement('div'),'label','','inkIdle');
+const idleBox=make(inkIdle,'input');idleBox.type='checkbox';idleBox.checked=!!prefs.inkIdle;
+const idleCaption=make(inkIdle,'span');
+live(()=>idleCaption.textContent=tr('Dim after 90 seconds of inactivity'));
+document.querySelector(builder?'.builder-presets':'#themesGrid').after(inkIdle);
+const idleEvents=['pointerdown','pointermove','keydown','input','wheel','touchstart','scroll','focusin'];
+let idleTimer,watching=false;
+function wake(){
+ clearTimeout(idleTimer);
+ document.documentElement.classList.remove('inkRest');
+ if(watching&&!document.hidden)idleTimer=setTimeout(()=>document.documentElement.classList.add('inkRest'),90000);
+}
+function monitorIdle(){
+ const enabled=!!prefs.inkIdle&&document.documentElement.dataset.skin==='ink';
+ if(enabled!==watching){
+   watching=enabled;
+   for(const action of idleEvents){
+     if(enabled)document.addEventListener(action,wake,{capture:true,passive:true});
+     else document.removeEventListener(action,wake,true);
+   }
+ }
+ wake();
+}
+idleBox.onchange=()=>{prefs.inkIdle=idleBox.checked;settings();monitorIdle()};
+document.addEventListener('visibilitychange',monitorIdle);
+window.addEventListener('amoled-change',monitorIdle);
+monitorIdle();
+
 scheme.addEventListener('change',appearance);
 window.addEventListener('manual-theme',()=>{if(prefs.auto){prefs.auto=false;settings()}});
 document.addEventListener('click',e=>{
@@ -486,6 +515,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.19.5',tr('AMOLED mode and additional desktop architectures.')],
   ['17.19.4',tr('New themes, day and night memory, improved tab closing.')],
   ['17.19.3',tr('Close, reopen, duplicate and find tabs. Compact mobile toolbar.')],
   ['17.19.2',tr('Translations and optional Frutiger Aero theme.')],

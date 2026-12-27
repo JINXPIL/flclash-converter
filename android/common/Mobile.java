@@ -75,6 +75,8 @@ public final class Mobile {
     private final Activity activity;
     private final FrameLayout frame;
     private boolean full, busy;
+    private final int originalStatus, originalNavigation;
+    private final boolean originalContrast;
     private AlertDialog progress;
     private File ready;
     private String[] words;
@@ -84,6 +86,10 @@ public final class Mobile {
 
     public Mobile(Activity a, WebView web) {
         activity=a;
+        Window window=a.getWindow();
+        originalStatus=window.getStatusBarColor();
+        originalNavigation=window.getNavigationBarColor();
+        originalContrast=Build.VERSION.SDK_INT>=29&&window.isNavigationBarContrastEnforced();
         frame=new FrameLayout(a);
         frame.addView(web, new FrameLayout.LayoutParams(-1,-1));
         a.setContentView(frame);
@@ -142,7 +148,14 @@ public final class Mobile {
     }
     public boolean handle(String command, android.webkit.WebMessagePort port){
         if(command==null||!command.startsWith("ui:"))return false;
-        if(command.startsWith("ui:clip:"))clipboard(command.substring(8),port);
+        if(command.equals("ui:ink:on")||command.equals("ui:ink:off")){
+            boolean ink=command.equals("ui:ink:on");
+            Window window=activity.getWindow();
+            frame.setBackgroundColor(ink?android.graphics.Color.BLACK:android.graphics.Color.TRANSPARENT);
+            window.setStatusBarColor(ink?android.graphics.Color.BLACK:originalStatus);
+            window.setNavigationBarColor(ink?android.graphics.Color.BLACK:originalNavigation);
+            if(Build.VERSION.SDK_INT>=29)window.setNavigationBarContrastEnforced(!ink&&originalContrast);
+        }else if(command.startsWith("ui:clip:"))clipboard(command.substring(8),port);
         else if(command.equals("ui:full")||command.equals("ui:normal")){
             full=command.equals("ui:full");restore();
         }else if(command.startsWith("ui:update:")&&!busy){
