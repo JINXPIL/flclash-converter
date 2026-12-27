@@ -3,6 +3,7 @@ from pathlib import Path
 import os
 import shutil
 import subprocess
+import sys
 
 TARGETS = {
     "x86_64-pc-windows-msvc": ("Windows", "x64", ("exe", "msi")),
@@ -40,6 +41,16 @@ def verify(source, cpu):
                         "-verify_arch", "x86_64" if cpu == "x64" else "arm64"], check=True)
 
 
+def missing_desktop(tag, uploaded):
+    expected = {
+        f"{app}-{tag[1:]}-{system}-{cpu}.{ext}"
+        for app in ("Network-Builder", "INCY-Tool")
+        for system, cpu, formats in TARGETS.values()
+        for ext in formats
+    }
+    return sorted(expected.difference(uploaded))
+
+
 def collect():
     target = os.environ["APP_TARGET"]
     os_name, cpu, formats = TARGETS[target]
@@ -62,4 +73,8 @@ def collect():
 
 
 if __name__ == "__main__":
-    collect()
+    if sys.argv[1:] == ["--check"]:
+        names = set(sys.stdin.read().splitlines())
+        sys.exit(int("SHA256SUMS.txt" not in names or bool(missing_desktop(os.environ["TAG"], names))))
+    else:
+        collect()
