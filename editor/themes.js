@@ -1,6 +1,8 @@
 // Keep a separate last choice for each brightness, including custom INCY themes.
 const extraThemes=/* PALETTES */[];
 function palettePair(builder,custom=()=>null){
+ const meta=document.querySelector('meta[name="theme-color"]');
+ const previousColor=meta?.content;
  const dark=builder?'dark':'default';
  const active=builder?'flclash_net_apptheme':'incy_t';
  const prefix=builder?'flclash_last_':'incy_last_';
@@ -25,7 +27,10 @@ function palettePair(builder,custom=()=>null){
  }
  function show(id,manual=true){
    const root=document.documentElement;
+   const wasInk=root.dataset.skin==='ink';
    if(preset(id))root.dataset.skin=id;else delete root.dataset.skin;
+   if(meta)meta.content=id==='ink'?'#000000':previousColor;
+   if(wasInk!==(id==='ink'))window.dispatchEvent(new Event('amoled-change'));
    const control=document.querySelector(builder?'[onclick="toggleAppTheme()"]':'#btnThemeToggle');
    if(control)control.textContent=day(id)?'🌙':'☀️';
    if(manual){

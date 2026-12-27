@@ -1,0 +1,41 @@
+/* Keep black pixels black, including modal editors and the gutters. */
+html[data-skin=ink],html[data-skin=ink] body {
+ transition:none!important;color-scheme:dark; background:#000!important; --surface:#000;
+}
+html[data-skin=ink] :is(.container,.card,.main-header,.screen-tools,.modal-card,.modal-content,
+ .editor-container,.code-editor-wrapper,.line-numbers,.editor-header,.fs-header,
+ #configPane,#outputEditor,#jsonEditor,#editorBlockWrapper,#deskPanel,#deskRail,
+ #versions,#studio,#studioMenu,.updateNotice,.webUpdate),
+html[data-skin=ink] #studio :is(.bar,.tabRail,.docTab,.CodeMirror,.CodeMirror-gutters,.studio-view) {
+ background:#000!important;
+}
+html[data-skin=ink] :is(#studio,#studioMenu){--raised:#000;--paper:#000000;--ink:#dadde1;--line:#393f45}
+html[data-skin=ink] #studio .docTab:has([aria-pressed=true]){border-color:var(--brand)}
+html[data-skin=ink] #studio .docTab [aria-pressed=true]{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+html[data-skin=ink] :is(.header-actions,.screen-tools,.toolbar,.card,#studio,#studioMenu) button:not(:disabled):not(.primary):not([aria-pressed=true]):not(.active):not(.th-btn){
+ background-color:#000
+}
+html[data-skin=ink] :is(.container,.card,#studio) :is(.primary,.btn-download,.btn-convert,.btn-action-blue){
+ background:#07141e!important;color:#9acbff!important;border:1px solid #5997c7
+}
+html[data-skin=ink] :is(input,textarea,select,button):focus-visible{outline:2px solid #91c8ff;outline-offset:-2px}
+html[data-skin=ink] :is(button,input,textarea,.modal-card,.card,.container,.modal-content,.modal-overlay,.code-editor-wrapper,.editor-container,.tabRail,.studio-view){
+ transition:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+html[data-skin=ink] .modal-overlay,html[data-skin=ink] dialog::backdrop{background:#000d}
+html[data-skin=ink] :is(.main-header-content h1,h2,.subtitle,.appCredit){animation:none!important;text-shadow:none!important}
+html[data-skin=ink] .CodeMirror-selected{background:#21425d}
+.inkIdle{display:none}
+html[data-skin=ink] .inkIdle{display:flex;align-items:center;gap:10px;min-height:44px;text-transform:none;font:14px/1.35 system-ui;color:#d9e3ed;margin:6px 0;cursor:pointer}
+html[data-skin=ink] .inkIdle input{appearance:auto;width:20px;height:20px;flex:none;margin:0;accent-color:#91c8ff}
+html[data-skin=ink].inkRest body::after,html[data-skin=ink].inkRest dialog[open]::after{
+ content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:rgba(0,0,0,.58)
+}
+@media (pointer:coarse){
+ #studio .tabRail .tabClose,#studio .tabRail>button,#studio .foot button{min-width:44px;min-height:44px}
+}
+@media(max-width:359px){
+ #studio .tabRail .docTab button:first-child{max-width:calc(100vw - 210px)}
+ #studio .bar:first-child{gap:2px;padding-inline:3px}
+ #studio .bar:first-child select{max-width:24vw}
+}

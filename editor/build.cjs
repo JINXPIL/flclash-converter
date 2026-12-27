@@ -6,7 +6,7 @@ const cm=file=>read('node_modules/codemirror/'+file);
 (async()=>{
  const {css:palettes,presets}=require('./palettes.cjs');
  const head=['<!-- theme-presets -->','<script>',read('themes.js').replace('/* PALETTES */[]',()=>JSON.stringify(presets)),'</script>','<!-- /theme-presets -->'].join('\n');
- const css=cm('lib/codemirror.css')+'\n'+cm('addon/fold/foldgutter.css')+'\n'+read('studio.css')+'\n'+read('aero.css')+palettes+read('themes.css');
+ const css=cm('lib/codemirror.css')+'\n'+cm('addon/fold/foldgutter.css')+'\n'+read('studio.css')+'\n'+read('aero.css')+palettes+read('themes.css')+'\n'+read('amoled.css');
  const sources=['lib/codemirror','mode/javascript/javascript','mode/yaml/yaml','addon/search/searchcursor','addon/fold/foldcode','addon/fold/brace-fold','addon/fold/indent-fold','addon/fold/foldgutter'];
  const vendor=await require('terser').minify(sources.map(p=>cm(p+'.js')).join(';\n'),{format:{max_line_len:3000}});
  const licenses=cm('LICENSE')+'\n'+read('node_modules/js-yaml/LICENSE');

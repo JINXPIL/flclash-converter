@@ -712,5 +712,19 @@
     "恢复",
     "還原",
     "بازیابی"
+  ],
+  "Dim after 90 seconds of inactivity": [
+    "Затемнять через 90 секунд бездействия",
+    "Atenuar tras 90 segundos de inactividad",
+    "闲置 90 秒后调暗界面",
+    "閒置 90 秒後調暗介面",
+    "کاهش روشنایی پس از ۹۰ ثانیه بی‌کاری"
+  ],
+  "AMOLED mode and additional desktop architectures.": [
+    "Улучшен режим AMOLED и добавлены сборки для других процессоров ПК.",
+    "Modo AMOLED y nuevas arquitecturas de escritorio.",
+    "优化 AMOLED 模式，支持更多桌面处理器架构。",
+    "改善 AMOLED 模式，支援更多桌面處理器架構。",
+    "بهبود حالت AMOLED و پشتیبانی از معماری‌های بیشتر در رایانه."
   ]
 }
