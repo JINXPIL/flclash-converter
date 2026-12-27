@@ -63,14 +63,14 @@ const scheme=matchMedia('(prefers-color-scheme: light)');
 function appearance(){
  document.body.classList.toggle('studioEco',!!prefs.eco);
  if(prefs.auto){
-   if(builder){document.documentElement.dataset.theme=scheme.matches?'light':'dark';ThemeManager.load()}
-   else setTheme(scheme.matches?'light':'default');
+   (builder?choosePalette:setTheme)(themeMemory.choice(scheme.matches),false);
  }
  if(cm){cm.setOption('cursorBlinkRate',prefs.eco?0:530);cm.setOption('viewportMargin',prefs.eco?2:10);
  cm.setOption('maxHighlightLength',prefs.eco?500:10000);cm.setOption('workTime',prefs.eco?20:100)}
 }
 function settings(){try{localStorage.setItem(key+'.prefs',JSON.stringify(prefs))}catch{failed()}}
 scheme.addEventListener('change',appearance);
+window.addEventListener('manual-theme',()=>{if(prefs.auto){prefs.auto=false;settings()}});
 document.addEventListener('click',e=>{
  if(prefs.auto&&e.target.closest('#btnThemeToggle,[onclick="toggleAppTheme()"],[data-theme].th-btn,[data-palette]')){
    prefs.auto=false;settings();
@@ -124,7 +124,11 @@ function init(){
  cm=CodeMirror(slot,{lineNumbers:true,lineWrapping:true,foldGutter:true,gutters:['CodeMirror-linenumbers','CodeMirror-foldgutter'],
    inputStyle:'textarea',indentUnit:2,tabSize:2,extraKeys:{'Ctrl-Q':c=>c.foldCode(c.getCursor()),'Tab':c=>c.execCommand('insertSoftTab')}});
  cm.on('change',()=>{
-   if(current){current.edited=true;current.node.classList.add('edited')}
+   if(current){
+     current.edited=current.initialEdit||!current.doc.isClean(current.generation);
+     current.node.classList.toggle('edited',current.edited);
+     current.close.disabled=docs.length===1&&!!current.placeholder&&!current.edited;
+   }
    report();changed();
  });
  cm.on('cursorActivity',showPosition);
@@ -160,7 +164,7 @@ function listTabs(){
      const pick=btn(row,(d===current?'✓ ':'')+d.name,()=>{menu.close();select(d)});
      pick.dir='auto';pick.setAttribute('aria-pressed',String(d===current));
      btn(row,'✎',()=>rename(d),tr('Rename')+' · '+d.name);
-     btn(row,'×',()=>{menu.close();closeDoc(d)},tr('Close tab')+' · '+d.name);
+     btn(row,'×',()=>{menu.close();closeDoc(d)},tr('Close tab')+' · '+d.name).disabled=d.close.disabled;
    }
    if(!list.children.length)make(list,'p',tr('No matches'));
  };
@@ -195,6 +199,7 @@ function render(){
      };
    }
    d.pick.title=d.pick.ariaLabel=d.pick.textContent=d.name;
+   d.close.disabled=docs.length===1&&!!d.placeholder&&!d.edited;
    d.close.title=d.close.ariaLabel=tr('Close tab')+' · '+d.name;
    d.node.classList.toggle('edited',!!d.edited);
    d.pick.setAttribute('aria-pressed',String(d===current));
@@ -204,6 +209,7 @@ function render(){
  if(current)current.node.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function closeDoc(d=current){
+ if(!d||!docs.includes(d)||d.close.disabled)return;
  const remove=()=>{
    const index=docs.indexOf(d);
    if(index<0)return;
@@ -212,10 +218,12 @@ function closeDoc(d=current){
      closed.push({d,index});
      if(closed.length>5)closed.shift();
    }
-   if(!docs.length){add();current.placeholder=true}
+   if(!docs.length){add();current.placeholder=true;render()}
    else if(d===current)select(docs[Math.min(index,docs.length-1)]);
    else{render();changed()}
    current.pick.focus({preventScroll:true});
+   report(tr('Tab closed'));
+   btn(note,tr('Restore tab'),undoClose).className='undoTab';
    persist();
  };
  if(d.edited)confirmAction(tr('Close tab?'),d.name+' · '+tr('Export important changes first.'),remove);
@@ -244,7 +252,9 @@ function add(text='',name='',mode='',cursor,edited=false,defer=false){
  if(!mode)mode=/\.json$/i.test(name)?'JSON':/\.ya?ml$/i.test(name)?'YAML':/^\s*[{[]/.test(text)?'JSON':/\.txt$/i.test(name)?'TXT':builder?'YAML':'JSON';
  text=text.replace(/^\uFEFF/,'');
  if(!name)name=tr('Document ')+n+'.'+mode.toLowerCase();
- const d={name,mode,edited,doc:new CodeMirror.Doc(text,modeFor(mode))};
+ const d={name,mode,edited,initialEdit:edited,doc:new CodeMirror.Doc(text,modeFor(mode))};
+ d.generation=d.doc.changeGeneration();
+ if(docs.length===1&&docs[0].placeholder&&!docs[0].edited)docs.pop();
  docs.push(d);if(cursor)d.doc.setCursor(cursor);if(!defer)select(d);
 }
 async function open(incoming){
@@ -441,7 +451,10 @@ function options(){
  const option=(id,title,run)=>{
   check(menu,title,prefs[id],v=>{prefs[id]=v;settings();run(v)});
  };
- option('auto',tr('Device theme'),appearance);
+ option('auto',tr('Device theme'),on=>{
+   if(!on)(builder?choosePalette:setTheme)(themeMemory.saved(),false);
+   appearance();
+ });
  option('eco',tr('Low resource mode'),appearance);
  if(!privateLink){
   option('backup',tr('Local backups'),v=>{
@@ -473,6 +486,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.19.4',tr('New themes, day and night memory, improved tab closing.')],
   ['17.19.3',tr('Close, reopen, duplicate and find tabs. Compact mobile toolbar.')],
   ['17.19.2',tr('Translations and optional Frutiger Aero theme.')],
   ['17.19.1',tr('Faster clearing, font zoom and compact tab view.')],

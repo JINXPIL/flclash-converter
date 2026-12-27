@@ -1,0 +1,53 @@
+#themeModal .builder-presets,#modalThemeBuilder #themesGrid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px;overflow:visible
+}
+#themeModal .builder-presets button,#modalThemeBuilder #themesGrid .th-btn{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#themesGrid button[data-theme=aero],#themesGrid button[data-theme=evil]{grid-column:auto}
+#themesGrid button[data-theme=evil] .th-color-dot{display:none}
+#themeModal button[data-palette][aria-pressed=true],#modalThemeBuilder #themesGrid .active{outline:2px solid currentColor;outline-offset:-3px}
+#themeModal button[data-palette][aria-pressed=true]::before,#themesGrid button.active::before{content:'✓ ';font-weight:bold}
+html[data-skin]:not([data-skin=ink],[data-skin=evil]) body{
+ background-image:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--glow) 27%,transparent),transparent 46%),
+ radial-gradient(ellipse at 92% 92%,color-mix(in srgb,var(--halo) 25%,transparent),transparent 48%);
+ background-attachment:fixed;min-height:100dvh
+}
+html[data-skin] .container,html[data-skin] body .card{border-color:var(--edge);box-shadow:0 10px 24px #0002}
+html[data-skin] body .main-header-content h1{background:none;color:var(--glow);-webkit-text-fill-color:currentColor}
+html[data-skin] body .subtitle{color:var(--text-muted)}
+html[data-skin] #studio .primary,html[data-skin] .header-actions button.primary,html[data-skin] .btn-download,html[data-skin] .btn-convert{background:var(--glow);color:var(--surface)}
+html[data-skin=evil] body{
+ --eclipse:radial-gradient(circle at 86% var(--orbit,16vh),#110518 0 4.1vh,#ffdbd9 4.25vh,#ff2546 4.55vh,#ff174d80 5.5vh,transparent 12vh),
+ radial-gradient(ellipse 96% 32% at 92% 112%,#0b0310 64%,#730528 84%,#ff4a70 86%,transparent 87%),
+ radial-gradient(ellipse 85% 43% at 9% 117%,#150419 58%,#ab0834 83%,#ff7992 85%,transparent 86%),
+ linear-gradient(165deg,#070111 2%,#38072f 45%,#aa0f3f 78%,#100116);
+ background-attachment:fixed;background-image:var(--eclipse);background-size:100% 100%
+}
+html[data-skin=evil] :is(.card,.container,.modal-content,.modal-card){background:linear-gradient(140deg,#49132b50,#180920de 37%,#27091cb0);box-shadow:inset 0 1px #ff9aaf75,0 6px 25px #07010e80}
+html[data-skin=evil] #studio .tabRail,html[data-skin=evil] #studio>.bar:first-child{background:linear-gradient(115deg,#440c22,#1a071f 65%,#660b28)}
+html[data-skin=evil] :is(.toolbar-btn,.btn-action,.icon-btn,.screen-tools button,#studio .bar button,#studioMenu button):not(.primary,[aria-pressed=true]),
+#themeModal button[data-palette=evil],#themesGrid button[data-theme=evil]{
+ color:#ffedf3;background:linear-gradient(#822a48,#53132f 46%,#2c071c 49%,#65112f);
+ box-shadow:inset 0 1px 2px #ffcddd99,inset 0 -2px 6px #ec17484d,0 2px 5px #10031299;border:1px solid #aa425c
+}
+html[data-skin=evil] #studio .docTab button.tabClose{background:transparent;box-shadow:none;border:0}
+html[data-skin=evil] #studio .CodeMirror{background:#110916}
+html[data-skin=synth] body .card,html[data-skin=synth] .container{box-shadow:0 0 16px #f5009840,inset 0 2px #61eaff}
+html[data-skin=paper] body{font-family:Georgia,serif}
+html[data-skin=ink] #studio .CodeMirror{background:black}
+
+
+html[data-skin] .container .controls-group{display:flex;flex-flow:row wrap;gap:8px;align-self:stretch}
+html[data-skin] .container .paste-btn{flex:1 1 105px;min-width:0;gap:6px;flex-direction:row;overflow-wrap:anywhere}
+html[data-skin] .container .paste-btn span{font-size:14px;margin:0}
+html[data-skin] .header-actions button[data-i18n=btnLog]{color:var(--halo)!important}
+html[data-skin=evil] .header-actions button[data-i18n=btnLog]{color:#ffe0ff!important}
+#themeModal .themeTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#themeModal .themeTop h3{margin:0;overflow-wrap:anywhere}
+#themeModal .themeTop button{min-width:42px;height:42px;font-size:20px;cursor:pointer;background:var(--input-bg);color:var(--text-color);border:1px solid var(--border-color);border-radius:10px}
+#studio .tabRail .tabClose:disabled,#studioMenu .docRow button:disabled{opacity:.35;cursor:default}
+#studio .notice .undoTab{color:var(--brand);margin-inline-start:8px;padding:4px 10px;min-height:36px}
+
+html[data-skin=evil] body.theme-evil{--orbit:7vh}
+html[data-skin=evil] :is(#themeModal .modal-content,#modalThemeBuilder .modal-card){background:linear-gradient(145deg,#390c24,#15091b 48%,#25091c)}
+html[data-skin=evil] :is(textarea,input)::placeholder{color:#caa5b7}
+html[data-skin=evil] .tabRail .docTab button:first-child{background:transparent;box-shadow:none;border:0}

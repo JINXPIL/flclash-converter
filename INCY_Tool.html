@@ -19,7 +19,7 @@
     </script>
     <!-- /PWA -->
     <meta name="author" content="JINXPIL">
-    <title>INCY Tool v17.19.3 · JINXPIL</title>
+    <title>INCY Tool v17.19.4 · JINXPIL</title>
 
     <style>
         /* ================= ДИНАМИЧЕСКАЯ ТЕМА ================= */
@@ -483,6 +483,47 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
 .updateNotice::backdrop {background:#0009}
 .updateNotice button {width:100%;padding:10px;border:0;border-radius:8px;color:var(--view-bg);background:var(--view-accent);font-weight:bold;cursor:pointer}
 </style>
+<!-- theme-presets -->
+<script>
+// Keep a separate last choice for each brightness, including custom INCY themes.
+const extraThemes=[{"id":"evil","name":"Frutiger Aero Evil","day":false,"c":"#ff829b","colors":{"--bg-body":"#09020e","--bg-card":"#200e23","--bg-input":"#110916","--border-gray":"#814059","--text-main":"#ffe8ee","--text-muted":"#e0abc1","--accent-blue":"#ff829b","--accent-green":"#70ead6","--code-color":"#ff829b","--line-num-bg":"#200e23","--line-num-color":"#e0abc1"}},{"id":"aurora","name":"Aurora","day":false,"c":"#56f6d2","colors":{"--bg-body":"#041d26","--bg-card":"#0e3039","--bg-input":"#071e2b","--border-gray":"#317577","--text-main":"#d9fff7","--text-muted":"#98c5c6","--accent-blue":"#56f6d2","--accent-green":"#9fffa0","--code-color":"#56f6d2","--line-num-bg":"#0e3039","--line-num-color":"#98c5c6"}},{"id":"synth","name":"Synthwave","day":false,"c":"#61eaff","colors":{"--bg-body":"#180b36","--bg-card":"#2b174d","--bg-input":"#160e2b","--border-gray":"#73549f","--text-main":"#f7edff","--text-muted":"#c9afe2","--accent-blue":"#61eaff","--accent-green":"#8bfad7","--code-color":"#61eaff","--line-num-bg":"#2b174d","--line-num-color":"#c9afe2"}},{"id":"ink","name":"AMOLED","day":false,"c":"#9acbff","colors":{"--bg-body":"#000000","--bg-card":"#080808","--bg-input":"#000000","--border-gray":"#454545","--text-main":"#f4f4f4","--text-muted":"#b6b6b6","--accent-blue":"#9acbff","--accent-green":"#84ecb2","--code-color":"#9acbff","--line-num-bg":"#080808","--line-num-color":"#b6b6b6"}},{"id":"ember","name":"Ember","day":false,"c":"#ffb66e","colors":{"--bg-body":"#1b100d","--bg-card":"#30211b","--bg-input":"#1c130f","--border-gray":"#78523b","--text-main":"#fff0db","--text-muted":"#d9bba1","--accent-blue":"#ffb66e","--accent-green":"#c1e88b","--code-color":"#ffb66e","--line-num-bg":"#30211b","--line-num-color":"#d9bba1"}},{"id":"forest","name":"Deep Forest","day":false,"c":"#b8ea80","colors":{"--bg-body":"#071811","--bg-card":"#132c23","--bg-input":"#0b1c16","--border-gray":"#436954","--text-main":"#effbe3","--text-muted":"#b3c9b9","--accent-blue":"#b8ea80","--accent-green":"#77ecc4","--code-color":"#b8ea80","--line-num-bg":"#132c23","--line-num-color":"#b3c9b9"}},{"id":"sakura","name":"Sakura","day":true,"c":"#982356","colors":{"--bg-body":"#ffe2ef","--bg-card":"#fff6fa","--bg-input":"#fffbfc","--border-gray":"#d8a3b8","--text-main":"#49253a","--text-muted":"#80536c","--accent-blue":"#982356","--accent-green":"#176842","--code-color":"#982356","--line-num-bg":"#fff6fa","--line-num-color":"#80536c"}},{"id":"lagoon","name":"Lagoon","day":true,"c":"#005f78","colors":{"--bg-body":"#a2e8e3","--bg-card":"#e2fbf8","--bg-input":"#f6fffe","--border-gray":"#72b8b8","--text-main":"#103a42","--text-muted":"#37676c","--accent-blue":"#005f78","--accent-green":"#076041","--code-color":"#005f78","--line-num-bg":"#e2fbf8","--line-num-color":"#37676c"}},{"id":"paper","name":"Sepia","day":true,"c":"#754021","colors":{"--bg-body":"#e8d8b8","--bg-card":"#faf0d9","--bg-input":"#fff9ed","--border-gray":"#c1ae89","--text-main":"#392c1c","--text-muted":"#6b5b40","--accent-blue":"#754021","--accent-green":"#355f28","--code-color":"#754021","--line-num-bg":"#faf0d9","--line-num-color":"#6b5b40"}},{"id":"lilac","name":"Lavender","day":true,"c":"#5b339c","colors":{"--bg-body":"#e2dafa","--bg-card":"#f5f1ff","--bg-input":"#fdfbff","--border-gray":"#b8a7de","--text-main":"#302348","--text-muted":"#65547b","--accent-blue":"#5b339c","--accent-green":"#146750","--code-color":"#5b339c","--line-num-bg":"#f5f1ff","--line-num-color":"#65547b"}}];
+function palettePair(builder,custom=()=>null){
+ const dark=builder?'dark':'default';
+ const active=builder?'flclash_net_apptheme':'incy_t';
+ const prefix=builder?'flclash_last_':'incy_last_';
+ const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ const put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+ const preset=id=>extraThemes.find(p=>p.id===id);
+ const valid=id=>[dark,'aero','light'].includes(id)||preset(id)||(!builder&&(['dracula','cyberpunk'].includes(id)||custom(id)));
+ function day(id){
+   if(custom(id)){
+     const color=custom(id).colors['--bg-card']||custom(id).colors['--bg-body'];
+     if(/^#[a-f0-9]{6}$/i.test(color)){
+       const [r,g,b]=color.slice(1).match(/../g).map(x=>parseInt(x,16));
+       return r*299+g*587+b*114>=150000;
+     }
+   }
+   return ['aero','light'].includes(id)||!!preset(id)?.day;
+ }
+ const saved=()=>valid(get(active))?get(active):dark;
+ function choice(light){
+   const id=get(prefix+(light?'light':'dark'));
+   return valid(id)&&day(id)===light?id:light?'light':dark;
+ }
+ function show(id,manual=true){
+   const root=document.documentElement;
+   if(preset(id))root.dataset.skin=id;else delete root.dataset.skin;
+   const control=document.querySelector(builder?'[onclick="toggleAppTheme()"]':'#btnThemeToggle');
+   if(control)control.textContent=day(id)?'🌙':'☀️';
+   if(manual){
+     put(active,id);
+     put(prefix+(day(id)?'light':'dark'),id);
+   }
+ }
+ return {valid,choice,saved,show,opposite:id=>choice(!day(id))};
+}
+</script>
+<!-- /theme-presets -->
 </head>
 <body>
 
@@ -500,7 +541,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             <button class="icon-btn btn-theme" id="btnThemeToggle" data-i18n-title="hdr.themeToggle">🌓</button>
         </header>
         <div class="screen-tools">
-    <small class="appCredit" dir="ltr">v17.19.3 · JINXPIL</small>
+    <small class="appCredit" dir="ltr">v17.19.4 · JINXPIL</small>
     <button type="button" id="pcMode" aria-pressed="false"></button>
     <button type="button" id="appUpdate" hidden></button>
 </div>
@@ -3423,6 +3464,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
                 {id: 'default', name: 'Dark', c: '#0a0d14', colors: {'--bg-body': '#0a0d14', '--bg-card': '#111827', '--bg-input': '#1f2937', '--border-gray': '#374151', '--text-main': '#e5e7eb', '--text-muted': '#9ca3af', '--accent-blue': '#3b82f6', '--accent-green': '#10b981', '--code-color': '#60a5fa', '--line-num-bg': '#0d1117', '--line-num-color': '#6b7280'}},
                 {id: 'light', name: 'Light', c: '#f3f4f6', colors: {'--bg-body': '#f3f4f6', '--bg-card': '#ffffff', '--bg-input': '#ffffff', '--border-gray': '#d1d5db', '--text-main': '#111827', '--text-muted': '#6b7280', '--accent-blue': '#2563eb', '--accent-green': '#059669', '--code-color': '#0366d6', '--line-num-bg': '#f9fafb', '--line-num-color': '#6b7280'}},
                 {id:'aero',name:'Frutiger Aero',c:'#22ade0',colors:{"--bg-body": "#8adbff", "--bg-card": "#eafaff", "--bg-input": "#f9feff", "--border-gray": "#73b5d3", "--accent-blue": "#00578d", "--accent-green": "#176518", "--text-main": "#103958", "--text-muted": "#365f7a", "--code-color": "#084e78", "--line-num-bg": "#d7f0ff", "--line-num-color": "#37647f"}},
+                ...extraThemes,
                 {id: 'dracula', name: 'Drac', c: '#282a36', colors: {'--bg-body': '#282a36', '--bg-card': '#44475a', '--bg-input': '#282a36', '--border-gray': '#6272a4', '--text-main': '#f8f8f2', '--text-muted': '#6272a4', '--accent-blue': '#bd93f9', '--accent-green': '#50fa7b', '--code-color': '#ff79c6', '--line-num-bg': '#282a36', '--line-num-color': '#6272a4'}},
                 {id: 'cyberpunk', name: 'Cyber', c: '#fcee09', colors: {'--bg-body': '#fcee09', '--bg-card': '#111111', '--bg-input': '#222222', '--border-gray': '#0bcada', '--text-main': '#fcee09', '--text-muted': '#888888', '--accent-blue': '#0bcada', '--accent-green': '#ff003c', '--code-color': '#0bcada', '--line-num-bg': '#000000', '--line-num-color': '#0bcada'}}
             ],
@@ -3435,10 +3477,16 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
 
         const PICKERS = { cpCbg: '--bg-body', cpCcrd: '--bg-card', cpCin: '--bg-input', cpCbdr: '--border-gray', cpCtx: '--text-main', cpCmut: '--text-muted', cpCacc: '--accent-blue', cpCok: '--accent-green', cpCcode: '--code-color', cpCnumBg: '--line-num-bg', cpCnumTx: '--line-num-color' };
 
-        const setTheme = th => {
+        const themeMemory=palettePair(false,id=>THEMES.get(id));
+        let activeTheme;
+        const setTheme = (th,manual=true) => {
+            if(!themeMemory.valid(th))th='default';
+            activeTheme=th;
+            themeMemory.show(th,manual);
+            if(manual)window.dispatchEvent(new Event('manual-theme'));
             window.freezeTheme();
             for(const c of [...document.body.classList]) if(c.startsWith('theme-')) document.body.classList.remove(c);
-            for(const prop of Object.values(PICKERS)) document.documentElement.style.removeProperty(prop);
+            for(const prop of Object.values(PICKERS)){document.documentElement.style.removeProperty(prop);document.body.style.removeProperty(prop)}
             let uTh = THEMES.get(th);
             let bTh = THEMES.base.find(x=>x.id===th);
 
@@ -3451,24 +3499,11 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
                 syncPickers(bTh.colors);
                 if(g('newThemeName')) g('newThemeName').value = presetName(bTh) + t('th.copySuffix');
             }
-            lsSet('incy_t', th);
             renderThemeGrid();
         };
 
-        setTheme(lsGet('incy_t') || 'default');
-
-        // Умный тумблер Луна/Солнце с памятью
-        g('btnThemeToggle').onclick = () => {
-            vibe();
-            let curr = lsGet('incy_t') || 'default';
-            if (curr !== 'light') {
-                lsSet('incy_last_dark', curr);
-                setTheme('light');
-            } else {
-                let lastDark = lsGet('incy_last_dark') || 'default';
-                setTheme(lastDark);
-            }
-        };
+        setTheme(themeMemory.saved());
+        g('btnThemeToggle').onclick=()=>{vibe();setTheme(themeMemory.opposite(activeTheme))};
 
         g('btnThemeBuilder').onclick = () => { vibe(); toggleModal('modalThemeBuilder', true); renderThemeGrid(); };
 
@@ -3476,7 +3511,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             return th.id==='default'?t('th.dark'):th.id==='light'?t('th.light'):th.name;
         }
         function renderThemeGrid() {
-            let curr = lsGet('incy_t') || 'default';
+            let curr = activeTheme;
             let html = THEMES.base.map(th =>
                 `<button class="th-btn ${curr===th.id?'active':''}" data-theme="${esc(th.id)}">
                     <div class="th-color-dot" style="background:${safeColor(th.c)};"></div> ${esc(presetName(th))}
@@ -3498,7 +3533,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
             let th = e.target.closest('[data-theme]'); if (th) setTheme(th.dataset.theme);
         });
 
-        window.delThemeObj = (id) => { vibe(); THEMES.del(id); if(lsGet('incy_t')===id) setTheme('default'); };
+        window.delThemeObj = (id) => { vibe(); THEMES.del(id); if(activeTheme===id) setTheme('default'); };
 
         function syncPickers(colorsObj) {
             if(!colorsObj) return;
@@ -3510,11 +3545,11 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
 
         window.applyColorsLive = () => {
             let c = getColorsFromPickers();
-            for(let k in c) document.documentElement.style.setProperty(k, c[k]);
+            for(let k in c) document.body.style.setProperty(k, c[k]);
         };
 
         window.resetThemeColors = () => {
-            vibe(); setTheme(lsGet('incy_t') || 'default'); showT(t('th.reset'));
+            vibe(); setTheme(activeTheme,false); showT(t('th.reset'));
         };
 
         window.saveCustomThemeToCollection = () => {
@@ -3536,7 +3571,7 @@ html.desktopSite #step1-card .abs-buttons button {padding:6px;flex:auto}
         };
 
         window.exportCurrentThemeAsFile = async () => {
-            vibe(); let curr = lsGet('incy_t') || 'default';
+            vibe(); let curr = activeTheme;
             let th = THEMES.get(curr);
             if(!th) { showT(t('th.saveFirst'), 1); return; }
             try {
@@ -5489,6 +5524,118 @@ body.theme-aero #jsonEditor{background:#f9feff!important}
 body.theme-aero .card,html[data-theme=aero] .container{transition:none}
 body.theme-aero .theme-grid .th-btn{color:#083651}
 #studio .studio-toggles label{white-space:normal}
+html[data-theme=evil]{--bg-color:#09020e;--container-bg:#200e23;--input-bg:#110916;--border-color:#814059;--text-color:#ffe8ee;--text-muted:#e0abc1;--primary-color:#ff829b;--accent-color:#e5a3ff;--success-color:#70ead6;--danger-color:#ff9199}
+body.theme-evil{--bg-body:#09020e;--bg-card:#200e23;--bg-input:#110916;--border-gray:#814059;--text-main:#ffe8ee;--text-muted:#e0abc1;--accent-blue:#ff829b;--accent-green:#70ead6;--code-color:#ff829b;--line-num-bg:#200e23;--line-num-color:#e0abc1;--header-text:#ffe8ee;--red-text:#ff9199}
+html[data-skin=evil] :is(#studio,#studioMenu){--paper:#110916;--raised:#200e23;--line:#814059;--ink:#ffe8ee;--muted:#e0abc1;--brand:#ff829b;--good:#70ead6;--warn:#ff9199;--key:#e5a3ff;--string:#70ead6;--num:#ff829b}
+html[data-skin=evil]{--glow:#ff829b;--halo:#e5a3ff;--surface:#200e23;--edge:#814059;--letters:#ffe8ee;color-scheme:dark}
+#themeModal button[data-palette=evil],#themesGrid button[data-theme=evil]{background:linear-gradient(120deg,#110916,#200e23 73%,#814059);color:#ffe8ee;border:1px solid #814059;box-shadow:inset 0 -3px #ff829b}
+
+html[data-theme=aurora]{--bg-color:#041d26;--container-bg:#0e3039;--input-bg:#071e2b;--border-color:#317577;--text-color:#d9fff7;--text-muted:#98c5c6;--primary-color:#56f6d2;--accent-color:#c2a6ff;--success-color:#9fffa0;--danger-color:#ff9199}
+body.theme-aurora{--bg-body:#041d26;--bg-card:#0e3039;--bg-input:#071e2b;--border-gray:#317577;--text-main:#d9fff7;--text-muted:#98c5c6;--accent-blue:#56f6d2;--accent-green:#9fffa0;--code-color:#56f6d2;--line-num-bg:#0e3039;--line-num-color:#98c5c6;--header-text:#d9fff7;--red-text:#ff9199}
+html[data-skin=aurora] :is(#studio,#studioMenu){--paper:#071e2b;--raised:#0e3039;--line:#317577;--ink:#d9fff7;--muted:#98c5c6;--brand:#56f6d2;--good:#9fffa0;--warn:#ff9199;--key:#c2a6ff;--string:#9fffa0;--num:#56f6d2}
+html[data-skin=aurora]{--glow:#56f6d2;--halo:#c2a6ff;--surface:#0e3039;--edge:#317577;--letters:#d9fff7;color-scheme:dark}
+#themeModal button[data-palette=aurora],#themesGrid button[data-theme=aurora]{background:linear-gradient(120deg,#071e2b,#0e3039 73%,#317577);color:#d9fff7;border:1px solid #317577;box-shadow:inset 0 -3px #56f6d2}
+
+html[data-theme=synth]{--bg-color:#180b36;--container-bg:#2b174d;--input-bg:#160e2b;--border-color:#73549f;--text-color:#f7edff;--text-muted:#c9afe2;--primary-color:#61eaff;--accent-color:#ff89cd;--success-color:#8bfad7;--danger-color:#ff9199}
+body.theme-synth{--bg-body:#180b36;--bg-card:#2b174d;--bg-input:#160e2b;--border-gray:#73549f;--text-main:#f7edff;--text-muted:#c9afe2;--accent-blue:#61eaff;--accent-green:#8bfad7;--code-color:#61eaff;--line-num-bg:#2b174d;--line-num-color:#c9afe2;--header-text:#f7edff;--red-text:#ff9199}
+html[data-skin=synth] :is(#studio,#studioMenu){--paper:#160e2b;--raised:#2b174d;--line:#73549f;--ink:#f7edff;--muted:#c9afe2;--brand:#61eaff;--good:#8bfad7;--warn:#ff9199;--key:#ff89cd;--string:#8bfad7;--num:#61eaff}
+html[data-skin=synth]{--glow:#61eaff;--halo:#ff89cd;--surface:#2b174d;--edge:#73549f;--letters:#f7edff;color-scheme:dark}
+#themeModal button[data-palette=synth],#themesGrid button[data-theme=synth]{background:linear-gradient(120deg,#160e2b,#2b174d 73%,#73549f);color:#f7edff;border:1px solid #73549f;box-shadow:inset 0 -3px #61eaff}
+
+html[data-theme=ink]{--bg-color:#000000;--container-bg:#080808;--input-bg:#000000;--border-color:#454545;--text-color:#f4f4f4;--text-muted:#b6b6b6;--primary-color:#9acbff;--accent-color:#ffc983;--success-color:#84ecb2;--danger-color:#ff9199}
+body.theme-ink{--bg-body:#000000;--bg-card:#080808;--bg-input:#000000;--border-gray:#454545;--text-main:#f4f4f4;--text-muted:#b6b6b6;--accent-blue:#9acbff;--accent-green:#84ecb2;--code-color:#9acbff;--line-num-bg:#080808;--line-num-color:#b6b6b6;--header-text:#f4f4f4;--red-text:#ff9199}
+html[data-skin=ink] :is(#studio,#studioMenu){--paper:#000000;--raised:#080808;--line:#454545;--ink:#f4f4f4;--muted:#b6b6b6;--brand:#9acbff;--good:#84ecb2;--warn:#ff9199;--key:#ffc983;--string:#84ecb2;--num:#9acbff}
+html[data-skin=ink]{--glow:#9acbff;--halo:#ffc983;--surface:#080808;--edge:#454545;--letters:#f4f4f4;color-scheme:dark}
+#themeModal button[data-palette=ink],#themesGrid button[data-theme=ink]{background:linear-gradient(120deg,#000000,#080808 73%,#454545);color:#f4f4f4;border:1px solid #454545;box-shadow:inset 0 -3px #9acbff}
+
+html[data-theme=ember]{--bg-color:#1b100d;--container-bg:#30211b;--input-bg:#1c130f;--border-color:#78523b;--text-color:#fff0db;--text-muted:#d9bba1;--primary-color:#ffb66e;--accent-color:#ff9491;--success-color:#c1e88b;--danger-color:#ff9199}
+body.theme-ember{--bg-body:#1b100d;--bg-card:#30211b;--bg-input:#1c130f;--border-gray:#78523b;--text-main:#fff0db;--text-muted:#d9bba1;--accent-blue:#ffb66e;--accent-green:#c1e88b;--code-color:#ffb66e;--line-num-bg:#30211b;--line-num-color:#d9bba1;--header-text:#fff0db;--red-text:#ff9199}
+html[data-skin=ember] :is(#studio,#studioMenu){--paper:#1c130f;--raised:#30211b;--line:#78523b;--ink:#fff0db;--muted:#d9bba1;--brand:#ffb66e;--good:#c1e88b;--warn:#ff9199;--key:#ff9491;--string:#c1e88b;--num:#ffb66e}
+html[data-skin=ember]{--glow:#ffb66e;--halo:#ff9491;--surface:#30211b;--edge:#78523b;--letters:#fff0db;color-scheme:dark}
+#themeModal button[data-palette=ember],#themesGrid button[data-theme=ember]{background:linear-gradient(120deg,#1c130f,#30211b 73%,#78523b);color:#fff0db;border:1px solid #78523b;box-shadow:inset 0 -3px #ffb66e}
+
+html[data-theme=forest]{--bg-color:#071811;--container-bg:#132c23;--input-bg:#0b1c16;--border-color:#436954;--text-color:#effbe3;--text-muted:#b3c9b9;--primary-color:#b8ea80;--accent-color:#ffce83;--success-color:#77ecc4;--danger-color:#ff9199}
+body.theme-forest{--bg-body:#071811;--bg-card:#132c23;--bg-input:#0b1c16;--border-gray:#436954;--text-main:#effbe3;--text-muted:#b3c9b9;--accent-blue:#b8ea80;--accent-green:#77ecc4;--code-color:#b8ea80;--line-num-bg:#132c23;--line-num-color:#b3c9b9;--header-text:#effbe3;--red-text:#ff9199}
+html[data-skin=forest] :is(#studio,#studioMenu){--paper:#0b1c16;--raised:#132c23;--line:#436954;--ink:#effbe3;--muted:#b3c9b9;--brand:#b8ea80;--good:#77ecc4;--warn:#ff9199;--key:#ffce83;--string:#77ecc4;--num:#b8ea80}
+html[data-skin=forest]{--glow:#b8ea80;--halo:#ffce83;--surface:#132c23;--edge:#436954;--letters:#effbe3;color-scheme:dark}
+#themeModal button[data-palette=forest],#themesGrid button[data-theme=forest]{background:linear-gradient(120deg,#0b1c16,#132c23 73%,#436954);color:#effbe3;border:1px solid #436954;box-shadow:inset 0 -3px #b8ea80}
+
+html[data-theme=sakura]{--bg-color:#ffe2ef;--container-bg:#fff6fa;--input-bg:#fffbfc;--border-color:#d8a3b8;--text-color:#49253a;--text-muted:#80536c;--primary-color:#982356;--accent-color:#6b429b;--success-color:#176842;--danger-color:#ab2145}
+body.theme-sakura{--bg-body:#ffe2ef;--bg-card:#fff6fa;--bg-input:#fffbfc;--border-gray:#d8a3b8;--text-main:#49253a;--text-muted:#80536c;--accent-blue:#982356;--accent-green:#176842;--code-color:#982356;--line-num-bg:#fff6fa;--line-num-color:#80536c;--header-text:#49253a;--red-text:#ab2145}
+html[data-skin=sakura] :is(#studio,#studioMenu){--paper:#fffbfc;--raised:#fff6fa;--line:#d8a3b8;--ink:#49253a;--muted:#80536c;--brand:#982356;--good:#176842;--warn:#ab2145;--key:#6b429b;--string:#176842;--num:#982356}
+html[data-skin=sakura]{--glow:#982356;--halo:#6b429b;--surface:#fff6fa;--edge:#d8a3b8;--letters:#49253a;color-scheme:light}
+#themeModal button[data-palette=sakura],#themesGrid button[data-theme=sakura]{background:linear-gradient(120deg,#fffbfc,#fff6fa 73%,#d8a3b8);color:#49253a;border:1px solid #d8a3b8;box-shadow:inset 0 -3px #982356}
+
+html[data-theme=lagoon]{--bg-color:#a2e8e3;--container-bg:#e2fbf8;--input-bg:#f6fffe;--border-color:#72b8b8;--text-color:#103a42;--text-muted:#37676c;--primary-color:#005f78;--accent-color:#7d4421;--success-color:#076041;--danger-color:#ab2145}
+body.theme-lagoon{--bg-body:#a2e8e3;--bg-card:#e2fbf8;--bg-input:#f6fffe;--border-gray:#72b8b8;--text-main:#103a42;--text-muted:#37676c;--accent-blue:#005f78;--accent-green:#076041;--code-color:#005f78;--line-num-bg:#e2fbf8;--line-num-color:#37676c;--header-text:#103a42;--red-text:#ab2145}
+html[data-skin=lagoon] :is(#studio,#studioMenu){--paper:#f6fffe;--raised:#e2fbf8;--line:#72b8b8;--ink:#103a42;--muted:#37676c;--brand:#005f78;--good:#076041;--warn:#ab2145;--key:#7d4421;--string:#076041;--num:#005f78}
+html[data-skin=lagoon]{--glow:#005f78;--halo:#7d4421;--surface:#e2fbf8;--edge:#72b8b8;--letters:#103a42;color-scheme:light}
+#themeModal button[data-palette=lagoon],#themesGrid button[data-theme=lagoon]{background:linear-gradient(120deg,#f6fffe,#e2fbf8 73%,#72b8b8);color:#103a42;border:1px solid #72b8b8;box-shadow:inset 0 -3px #005f78}
+
+html[data-theme=paper]{--bg-color:#e8d8b8;--container-bg:#faf0d9;--input-bg:#fff9ed;--border-color:#c1ae89;--text-color:#392c1c;--text-muted:#6b5b40;--primary-color:#754021;--accent-color:#753258;--success-color:#355f28;--danger-color:#ab2145}
+body.theme-paper{--bg-body:#e8d8b8;--bg-card:#faf0d9;--bg-input:#fff9ed;--border-gray:#c1ae89;--text-main:#392c1c;--text-muted:#6b5b40;--accent-blue:#754021;--accent-green:#355f28;--code-color:#754021;--line-num-bg:#faf0d9;--line-num-color:#6b5b40;--header-text:#392c1c;--red-text:#ab2145}
+html[data-skin=paper] :is(#studio,#studioMenu){--paper:#fff9ed;--raised:#faf0d9;--line:#c1ae89;--ink:#392c1c;--muted:#6b5b40;--brand:#754021;--good:#355f28;--warn:#ab2145;--key:#753258;--string:#355f28;--num:#754021}
+html[data-skin=paper]{--glow:#754021;--halo:#753258;--surface:#faf0d9;--edge:#c1ae89;--letters:#392c1c;color-scheme:light}
+#themeModal button[data-palette=paper],#themesGrid button[data-theme=paper]{background:linear-gradient(120deg,#fff9ed,#faf0d9 73%,#c1ae89);color:#392c1c;border:1px solid #c1ae89;box-shadow:inset 0 -3px #754021}
+
+html[data-theme=lilac]{--bg-color:#e2dafa;--container-bg:#f5f1ff;--input-bg:#fdfbff;--border-color:#b8a7de;--text-color:#302348;--text-muted:#65547b;--primary-color:#5b339c;--accent-color:#902559;--success-color:#146750;--danger-color:#ab2145}
+body.theme-lilac{--bg-body:#e2dafa;--bg-card:#f5f1ff;--bg-input:#fdfbff;--border-gray:#b8a7de;--text-main:#302348;--text-muted:#65547b;--accent-blue:#5b339c;--accent-green:#146750;--code-color:#5b339c;--line-num-bg:#f5f1ff;--line-num-color:#65547b;--header-text:#302348;--red-text:#ab2145}
+html[data-skin=lilac] :is(#studio,#studioMenu){--paper:#fdfbff;--raised:#f5f1ff;--line:#b8a7de;--ink:#302348;--muted:#65547b;--brand:#5b339c;--good:#146750;--warn:#ab2145;--key:#902559;--string:#146750;--num:#5b339c}
+html[data-skin=lilac]{--glow:#5b339c;--halo:#902559;--surface:#f5f1ff;--edge:#b8a7de;--letters:#302348;color-scheme:light}
+#themeModal button[data-palette=lilac],#themesGrid button[data-theme=lilac]{background:linear-gradient(120deg,#fdfbff,#f5f1ff 73%,#b8a7de);color:#302348;border:1px solid #b8a7de;box-shadow:inset 0 -3px #5b339c}
+#themeModal .builder-presets,#modalThemeBuilder #themesGrid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px;overflow:visible
+}
+#themeModal .builder-presets button,#modalThemeBuilder #themesGrid .th-btn{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#themesGrid button[data-theme=aero],#themesGrid button[data-theme=evil]{grid-column:auto}
+#themesGrid button[data-theme=evil] .th-color-dot{display:none}
+#themeModal button[data-palette][aria-pressed=true],#modalThemeBuilder #themesGrid .active{outline:2px solid currentColor;outline-offset:-3px}
+#themeModal button[data-palette][aria-pressed=true]::before,#themesGrid button.active::before{content:'✓ ';font-weight:bold}
+html[data-skin]:not([data-skin=ink],[data-skin=evil]) body{
+ background-image:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--glow) 27%,transparent),transparent 46%),
+ radial-gradient(ellipse at 92% 92%,color-mix(in srgb,var(--halo) 25%,transparent),transparent 48%);
+ background-attachment:fixed;min-height:100dvh
+}
+html[data-skin] .container,html[data-skin] body .card{border-color:var(--edge);box-shadow:0 10px 24px #0002}
+html[data-skin] body .main-header-content h1{background:none;color:var(--glow);-webkit-text-fill-color:currentColor}
+html[data-skin] body .subtitle{color:var(--text-muted)}
+html[data-skin] #studio .primary,html[data-skin] .header-actions button.primary,html[data-skin] .btn-download,html[data-skin] .btn-convert{background:var(--glow);color:var(--surface)}
+html[data-skin=evil] body{
+ --eclipse:radial-gradient(circle at 86% var(--orbit,16vh),#110518 0 4.1vh,#ffdbd9 4.25vh,#ff2546 4.55vh,#ff174d80 5.5vh,transparent 12vh),
+ radial-gradient(ellipse 96% 32% at 92% 112%,#0b0310 64%,#730528 84%,#ff4a70 86%,transparent 87%),
+ radial-gradient(ellipse 85% 43% at 9% 117%,#150419 58%,#ab0834 83%,#ff7992 85%,transparent 86%),
+ linear-gradient(165deg,#070111 2%,#38072f 45%,#aa0f3f 78%,#100116);
+ background-attachment:fixed;background-image:var(--eclipse);background-size:100% 100%
+}
+html[data-skin=evil] :is(.card,.container,.modal-content,.modal-card){background:linear-gradient(140deg,#49132b50,#180920de 37%,#27091cb0);box-shadow:inset 0 1px #ff9aaf75,0 6px 25px #07010e80}
+html[data-skin=evil] #studio .tabRail,html[data-skin=evil] #studio>.bar:first-child{background:linear-gradient(115deg,#440c22,#1a071f 65%,#660b28)}
+html[data-skin=evil] :is(.toolbar-btn,.btn-action,.icon-btn,.screen-tools button,#studio .bar button,#studioMenu button):not(.primary,[aria-pressed=true]),
+#themeModal button[data-palette=evil],#themesGrid button[data-theme=evil]{
+ color:#ffedf3;background:linear-gradient(#822a48,#53132f 46%,#2c071c 49%,#65112f);
+ box-shadow:inset 0 1px 2px #ffcddd99,inset 0 -2px 6px #ec17484d,0 2px 5px #10031299;border:1px solid #aa425c
+}
+html[data-skin=evil] #studio .docTab button.tabClose{background:transparent;box-shadow:none;border:0}
+html[data-skin=evil] #studio .CodeMirror{background:#110916}
+html[data-skin=synth] body .card,html[data-skin=synth] .container{box-shadow:0 0 16px #f5009840,inset 0 2px #61eaff}
+html[data-skin=paper] body{font-family:Georgia,serif}
+html[data-skin=ink] #studio .CodeMirror{background:black}
+
+
+html[data-skin] .container .controls-group{display:flex;flex-flow:row wrap;gap:8px;align-self:stretch}
+html[data-skin] .container .paste-btn{flex:1 1 105px;min-width:0;gap:6px;flex-direction:row;overflow-wrap:anywhere}
+html[data-skin] .container .paste-btn span{font-size:14px;margin:0}
+html[data-skin] .header-actions button[data-i18n=btnLog]{color:var(--halo)!important}
+html[data-skin=evil] .header-actions button[data-i18n=btnLog]{color:#ffe0ff!important}
+#themeModal .themeTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#themeModal .themeTop h3{margin:0;overflow-wrap:anywhere}
+#themeModal .themeTop button{min-width:42px;height:42px;font-size:20px;cursor:pointer;background:var(--input-bg);color:var(--text-color);border:1px solid var(--border-color);border-radius:10px}
+#studio .tabRail .tabClose:disabled,#studioMenu .docRow button:disabled{opacity:.35;cursor:default}
+#studio .notice .undoTab{color:var(--brand);margin-inline-start:8px;padding:4px 10px;min-height:36px}
+
+html[data-skin=evil] body.theme-evil{--orbit:7vh}
+html[data-skin=evil] :is(#themeModal .modal-content,#modalThemeBuilder .modal-card){background:linear-gradient(145deg,#390c24,#15091b 48%,#25091c)}
+html[data-skin=evil] :is(textarea,input)::placeholder{color:#caa5b7}
+html[data-skin=evil] .tabRail .docTab button:first-child{background:transparent;box-shadow:none;border:0}
 </style>
 <script>
 /*
@@ -5615,7 +5762,7 @@ const hostText=()=>builder?readOutputText():host.value;
 const key=(builder?'builder':'incy')+'.studio.1';
 const privateLink=/[?&]sid=/.test(location.search);
 // The English source is also the fallback for an unknown language pack.
-const words={"Tabs":["Вкладки","Pestañas","标签页","分頁","زبانه‌ها"],"Document editor":["Редактор документов","Editor de documentos","文档编辑器","文件編輯器","ویرایشگر سند"],"⚠ Not saved":["⚠ Не сохранено","⚠ Sin guardar","⚠ 未保存","⚠ 尚未儲存","⚠ ذخیره نشد"],"Backups off":["Без копий","Copias desactivadas","备份已关闭","備份已關閉","پشتیبان‌گیری خاموش است"],"Document name":["Имя документа","Nombre del documento","文档名称","文件名稱","نام سند"],"Name":["Название","Nombre","名称","名稱","نام"],"Document ":["Документ ","Documento ","文档 ","文件 ","سند "],"Restored tabs from ":["Восстановлены вкладки от ","Pestañas restauradas del ","已恢复标签页，备份时间 ","已還原分頁，備份時間 ","زبانه‌ها از این زمان بازیابی شدند: "],"Close":["Закрыть","Cerrar","关闭","關閉","بستن"],"Cancel":["Отмена","Cancelar","取消","取消","لغو"],"Confirm":["Подтвердить","Confirmar","确认","確認","تأیید"],"Close tab?":["Закрыть вкладку?","¿Cerrar pestaña?","关闭标签页？","關閉分頁？","زبانه بسته شود؟"],"Export important changes first.":["Экспортируйте нужные изменения заранее.","Exporta antes los cambios importantes.","请先导出重要更改。","請先匯出重要變更。","ابتدا از تغییرات مهم خروجی بگیرید."],"Text changed. Retry.":["Текст изменился. Повторите.","El texto ha cambiado. Inténtalo de nuevo.","文本已更改，请重试。","文字已變更，請重試。","متن تغییر کرده است. دوباره تلاش کنید."],"Apply document?":["Применить документ?","¿Aplicar documento?","应用文档？","套用文件？","سند اعمال شود؟"],"Replace main editor text with ":["Заменить текст основного редактора содержимым вкладки ","¿Sustituir el texto del editor principal por ","是否将主编辑器的文本替换为 ","是否將主編輯器的文字取代為 ","متن ویرایشگر اصلی جایگزین شود با "],"Cannot open UTF-8 text file up to 5 MB.":["Не удалось открыть текстовый файл UTF-8 до 5 МБ.","No se pudo abrir el archivo de texto UTF-8. El límite es de 5 MB.","无法打开文件。请选择不超过 5 MB 的 UTF-8 文本文件。","無法開啟檔案。請選擇不超過 5 MB 的 UTF-8 文字檔。","فایل باز نشد. یک فایل متنی UTF-8 تا ۵ مگابایت انتخاب کنید."],"Find":["Найти","Buscar","查找","尋找","جست‌وجو"],"Replace with":["Заменить на","Reemplazar por","替换为","取代為","جایگزینی با"],"Word":["Слово","Palabra completa","全词匹配","全字比對","کلمهٔ کامل"],"No matches":["Совпадений нет","Sin coincidencias","未找到匹配项","找不到相符項目","موردی پیدا نشد"],"Replacement too large.":["Слишком большой результат замены.","El resultado es demasiado grande.","替换结果过大。","取代結果過大。","نتیجهٔ جایگزینی بیش از حد بزرگ است."],"Refine search (over 20,000 matches).":["Уточните запрос (более 20 000 совпадений).","Acota la búsqueda (más de 20 000 coincidencias).","匹配项超过 20,000 个，请缩小搜索范围。","相符項目超過 20,000 個，請縮小搜尋範圍。","بیش از ۲۰٬۰۰۰ مورد یافت شد. جست‌وجو را محدود کنید."],"Replace all?":["Заменить все?","¿Reemplazar todo?","全部替换？","全部取代？","همه جایگزین شوند؟"],"Replaced · ":["Заменено · ","Reemplazos · ","已替换 · ","已取代 · ","تعداد جایگزینی‌ها · "],"Previous":["Назад","Anterior","上一个","上一個","قبلی"],"Next":["Далее","Siguiente","下一个","下一個","بعدی"],"Replace":["Заменить","Reemplazar","替换","取代","جایگزینی"],"All":["Все","Todo","全部","全部","همه"],"Line":["Строка","Línea","行号","行號","خط"],"Choose JSON or YAML to validate.":["Выберите JSON или YAML для проверки.","Elige JSON o YAML para validar.","请选择 JSON 或 YAML 进行检查。","請選擇 JSON 或 YAML 進行檢查。","برای بررسی JSON یا YAML را انتخاب کنید."],"Valid syntax":["Синтаксис верный","Sintaxis correcta","语法正确","語法正確","ساختار درست است"],"Quote keys and remove trailing commas.":["Ключи пишутся в двойных кавычках. Уберите запятую перед закрывающей скобкой.","Usa comillas dobles en las claves y elimina las comas finales.","键名请用双引号，并删除末尾多余的逗号。","鍵名請用雙引號，並刪除結尾多餘的逗號。","نام کلیدها را داخل گیومهٔ دوتایی بگذارید و ویرگول انتهایی را حذف کنید."],"Put a colon after the key.":["После ключа требуется двоеточие.","Añade dos puntos después de la clave.","请在键名后添加冒号。","請在鍵名後加上冒號。","بعد از کلید دونقطه بگذارید."],"Check commas between values, quotes and matching brackets.":["Проверьте запятые между значениями, кавычки и парные скобки.","Comprueba las comas entre valores, las comillas y los cierres de llaves y corchetes.","请检查值之间的逗号、引号以及括号是否配对。","請檢查值之間的逗號、引號與括號是否成對。","ویرگول‌های بین مقادیر، گیومه‌ها و جفت بودن پرانتزها و کروشه‌ها را بررسی کنید."],"Rename the duplicate key.":["Ключ повторяется. Переименуйте один из ключей.","Cambia el nombre de la clave duplicada.","请修改重复的键名。","請修改重複的鍵名。","نام کلید تکراری را تغییر دهید."],"Check indentation and spaces after colons.":["Проверьте отступы пробелами и пробел после двоеточия.","Comprueba la sangría y los espacios después de los dos puntos.","请检查缩进和冒号后的空格。","請檢查縮排及冒號後的空格。","تورفتگی و فاصلهٔ پس از دونقطه را بررسی کنید."],"New":["Создать","Nuevo","新建","新增","جدید"],"Open":["Открыть","Abrir","打开","開啟","باز کردن"],"From editor":["Из редактора","Desde el editor","从编辑器导入","從編輯器匯入","از ویرایشگر"],"Save as":["Скачать","Guardar como","另存为","另存新檔","ذخیره با نام"],"Find & replace":["Найти и заменить","Buscar y reemplazar","查找和替换","尋找與取代","جست‌وجو و جایگزینی"],"Go to":["Строка","Ir a línea","跳转到行","跳至指定行","رفتن به خط"],"Validate":["Проверить","Validar","检查","檢查","بررسی"],"Fold":["Свернуть","Plegar","折叠","摺疊","جمع کردن"],"Unfold":["Развернуть","Desplegar","展开","展開","باز کردن بلوک‌ها"],"Close tab":["Закрыть вкладку","Cerrar pestaña","关闭标签页","關閉分頁","بستن زبانه"],"Tools":["Инструменты","Herramientas","工具","工具","ابزارها"],"About":["О программе","Acerca de","关于","關於","دربارهٔ برنامه"],"Device theme":["Тема устройства","Tema del dispositivo","跟随系统主题","跟隨裝置主題","تم دستگاه"],"Low resource mode":["Экономия ресурсов","Modo de bajo consumo","节能模式","節能模式","حالت کم‌مصرف"],"Local backups":["Локальные резервные копии","Copias locales","本地备份","本機備份","نسخه‌های پشتیبان محلی"],"Tabs are stored unencrypted on this device. Closing this window keeps tabs open.":["Вкладки сохраняются на устройстве без шифрования. Закрытие окна оставляет вкладки открытыми.","Las pestañas se guardan sin cifrar en este dispositivo. Cerrar la ventana no cierra las pestañas.","标签页以明文保存在此设备上。关闭窗口后仍会保留标签页。","分頁以明文儲存在此裝置上。關閉視窗後仍會保留分頁。","زبانه‌ها بدون رمزگذاری در این دستگاه ذخیره می‌شوند. با بستن پنجره، زبانه‌ها باز می‌مانند."],"Previous backup":["Предыдущая копия","Copia anterior","上次备份","上次備份","نسخهٔ پشتیبان قبلی"],"No backup yet":["Копии пока нет","Aún no hay copias","暂无备份","尚無備份","هنوز نسخهٔ پشتیبانی نیست"],"Open backup in new tabs?":["Открыть копию в новых вкладках?","¿Abrir la copia en pestañas nuevas?","在新标签页中打开备份？","在新分頁中開啟備份？","نسخهٔ پشتیبان در زبانه‌های جدید باز شود؟"],"Clear backups":["Удалить копии","Borrar copias","清除备份","清除備份","حذف نسخه‌های پشتیبان"],"Clear backups?":["Удалить копии?","¿Borrar las copias?","清除所有备份？","清除所有備份？","نسخه‌های پشتیبان حذف شوند؟"],"Tab autosave will be disabled.":["Автосохранение вкладок будет отключено.","Se desactivará el guardado automático de las pestañas.","将关闭标签页自动保存。","將關閉分頁自動儲存。","ذخیرهٔ خودکار زبانه‌ها خاموش می‌شود."],"Toolbar & shortcuts":["Панель и клавиши","Barra y atajos","工具栏和快捷键","工具列與快速鍵","نوار ابزار و میان‌برها"],"Toggle current block":["Свернуть блок под курсором","Plegar o desplegar el bloque actual","折叠或展开当前代码块","摺疊或展開目前的程式碼區塊","باز یا جمع کردن بلوک فعلی"],"YAML and JSON configuration builder":["Конструктор сетевых конфигураций YAML и JSON","Generador de configuraciones de red YAML y JSON","YAML 和 JSON 网络配置生成器","YAML 與 JSON 網路設定產生器","سازندهٔ پیکربندی شبکه با YAML و JSON"],"INCY and HAPP profile and link editor":["Редактор профилей и ссылок INCY и HAPP","Editor de perfiles y enlaces de INCY y HAPP","INCY 和 HAPP 配置与链接编辑器","INCY 與 HAPP 設定檔和連結編輯器","ویرایشگر پروفایل و پیوند INCY و HAPP"],"Release notes":["Журнал изменений","Historial de versiones","更新日志","更新紀錄","تاریخچهٔ تغییرات"],"Faster clearing, font zoom and compact tab view.":["Быстрая очистка больших документов, масштаб и компактный режим во вкладках.","Borrado más rápido, tamaño de letra ajustable y vista compacta en pestañas.","加快大型文档清空速度，支持字体缩放和紧凑视图。","加快大型文件清空速度，支援字型縮放與精簡檢視。","پاک کردن سریع‌تر سندهای بزرگ، تغییر اندازهٔ متن و نمای فشردهٔ زبانه‌ها."],"Tabs, find and replace, syntax checks, backups and file handling.":["Вкладки, поиск с заменой, проверка синтаксиса, резервные копии и открытие файлов.","Pestañas, búsqueda y reemplazo, validación de sintaxis, copias y apertura de archivos.","新增标签页、查找和替换、语法检查、备份及文件打开功能。","新增分頁、尋找與取代、語法檢查、備份及開啟檔案功能。","زبانه‌ها، جست‌وجو و جایگزینی، بررسی ساختار، پشتیبان‌گیری و باز کردن فایل‌ها."],"Comparison, history and portable EXE updates.":["Сравнение, история версий и обновление переносимых EXE.","Comparación, historial y actualización de EXE portátiles.","新增对比、版本历史和便携版 EXE 更新。","新增比較、版本紀錄及可攜式 EXE 更新。","مقایسه، تاریخچهٔ نسخه‌ها و به‌روزرسانی EXE قابل حمل."],"Automatic interface language selection.":["Автоматический выбор языка интерфейса.","Selección automática del idioma de la interfaz.","自动选择界面语言。","自動選擇介面語言。","انتخاب خودکار زبان رابط کاربری."],"All commands":["Все команды","Todos los comandos","全部命令","所有命令","همهٔ فرمان‌ها"],"Rename":["Переименовать","Renombrar","重命名","重新命名","تغییر نام"],"Format":["Формат","Formato","格式","格式","قالب"],"Settings":["Настройки","Ajustes","设置","設定","تنظیمات"],"Apply":["Применить","Aplicar","应用","套用","اعمال"],"Back":["Назад","Volver","返回","返回","بازگشت"],"Zoom & wrap":["Масштаб и перенос","Escala y ajuste de línea","缩放和换行","縮放與換行","اندازه و شکست خط"],"Toggle panels":["Скрыть или вернуть панели","Mostrar u ocultar paneles","显示或隐藏面板","顯示或隱藏面板","نمایش یا پنهان کردن پنل‌ها"],"Smaller":["Уменьшить","Reducir","缩小","縮小","کوچک‌تر"],"Text size":["Размер текста","Tamaño del texto","文字大小","文字大小","اندازهٔ متن"],"Larger":["Увеличить","Ampliar","放大","放大","بزرگ‌تر"],"Reset font size":["Сбросить размер","Restablecer el tamaño","重置文字大小","重設文字大小","بازنشانی اندازهٔ متن"],"Wrap":["Перенос","Ajustar líneas","自动换行","自動換行","شکست خط"],"Line numbers":["Номера строк","Números de línea","行号","行號","شمارهٔ خط‌ها"],"Done":["Готово","Listo","完成","完成","انجام شد"],"Reset":["Сброс","Restaurar","重置","重設","بازنشانی"],"Desktop":["Для ПК","Escritorio","桌面版","桌面版","رومیزی"],"Match case":["Учитывать регистр","Distinguir mayúsculas","区分大小写","區分大小寫","حساس به بزرگی حروف"],"Undo":["Отменить","Deshacer","撤销","復原","واگرد"],"Redo":["Повторить","Rehacer","重做","重做","انجام دوباره"],"Light":["Светлая","Claro","浅色","淺色","روشن"],"Dark":["Тёмная","Oscuro","深色","深色","تیره"],"Indent":["Отступ","Sangría","缩进","縮排","تورفتگی"],"Technical details":["Технические подробности","Detalles técnicos","技术详情","技術細節","جزئیات فنی"],"Translations and optional Frutiger Aero theme.":["Улучшены переводы и добавлена тема Frutiger Aero.","Traducciones y tema opcional Frutiger Aero.","完善翻译，新增可选的 Frutiger Aero 主题。","改善翻譯，新增可選用的 Frutiger Aero 主題。","بهبود ترجمه‌ها و افزودن تم اختیاری Frutiger Aero."],"Update available":["Доступно обновление","Actualización disponible","有可用更新","有可用更新","به‌روزرسانی موجود است"],"Later":["Позже","Más tarde","稍后","稍後","بعداً"],"Update now":["Обновить сейчас","Actualizar ahora","立即更新","立即更新","اکنون به‌روزرسانی کنید"],"Reopen closed tab":["Вернуть закрытую вкладку","Reabrir pestaña cerrada","重新打开已关闭的标签页","重新開啟已關閉的分頁","باز کردن دوبارهٔ زبانهٔ بسته‌شده"],"Duplicate tab":["Создать копию вкладки","Duplicar pestaña","复制标签页","複製分頁","ایجاد نسخهٔ مشابه زبانه"],"Close, reopen, duplicate and find tabs. Compact mobile toolbar.":["Закрытие, возврат, копирование и поиск вкладок. Компактная панель на телефоне.","Cierre, recuperación, duplicación y búsqueda de pestañas. Barra móvil compacta.","关闭、恢复、复制和查找标签页。精简移动工具栏。","關閉、還原、複製與尋找分頁。精簡行動工具列。","بستن، بازیابی، تکثیر و جستجوی زبانه‌ها و نوار ابزار جمع‌وجور موبایل."]};
+const words={"Tabs":["Вкладки","Pestañas","标签页","分頁","زبانه‌ها"],"Document editor":["Редактор документов","Editor de documentos","文档编辑器","文件編輯器","ویرایشگر سند"],"⚠ Not saved":["⚠ Не сохранено","⚠ Sin guardar","⚠ 未保存","⚠ 尚未儲存","⚠ ذخیره نشد"],"Backups off":["Без копий","Copias desactivadas","备份已关闭","備份已關閉","پشتیبان‌گیری خاموش است"],"Document name":["Имя документа","Nombre del documento","文档名称","文件名稱","نام سند"],"Name":["Название","Nombre","名称","名稱","نام"],"Document ":["Документ ","Documento ","文档 ","文件 ","سند "],"Restored tabs from ":["Восстановлены вкладки от ","Pestañas restauradas del ","已恢复标签页，备份时间 ","已還原分頁，備份時間 ","زبانه‌ها از این زمان بازیابی شدند: "],"Close":["Закрыть","Cerrar","关闭","關閉","بستن"],"Cancel":["Отмена","Cancelar","取消","取消","لغو"],"Confirm":["Подтвердить","Confirmar","确认","確認","تأیید"],"Close tab?":["Закрыть вкладку?","¿Cerrar pestaña?","关闭标签页？","關閉分頁？","زبانه بسته شود؟"],"Export important changes first.":["Экспортируйте нужные изменения заранее.","Exporta antes los cambios importantes.","请先导出重要更改。","請先匯出重要變更。","ابتدا از تغییرات مهم خروجی بگیرید."],"Text changed. Retry.":["Текст изменился. Повторите.","El texto ha cambiado. Inténtalo de nuevo.","文本已更改，请重试。","文字已變更，請重試。","متن تغییر کرده است. دوباره تلاش کنید."],"Apply document?":["Применить документ?","¿Aplicar documento?","应用文档？","套用文件？","سند اعمال شود؟"],"Replace main editor text with ":["Заменить текст основного редактора содержимым вкладки ","¿Sustituir el texto del editor principal por ","是否将主编辑器的文本替换为 ","是否將主編輯器的文字取代為 ","متن ویرایشگر اصلی جایگزین شود با "],"Cannot open UTF-8 text file up to 5 MB.":["Не удалось открыть текстовый файл UTF-8 до 5 МБ.","No se pudo abrir el archivo de texto UTF-8. El límite es de 5 MB.","无法打开文件。请选择不超过 5 MB 的 UTF-8 文本文件。","無法開啟檔案。請選擇不超過 5 MB 的 UTF-8 文字檔。","فایل باز نشد. یک فایل متنی UTF-8 تا ۵ مگابایت انتخاب کنید."],"Find":["Найти","Buscar","查找","尋找","جست‌وجو"],"Replace with":["Заменить на","Reemplazar por","替换为","取代為","جایگزینی با"],"Word":["Слово","Palabra completa","全词匹配","全字比對","کلمهٔ کامل"],"No matches":["Совпадений нет","Sin coincidencias","未找到匹配项","找不到相符項目","موردی پیدا نشد"],"Replacement too large.":["Слишком большой результат замены.","El resultado es demasiado grande.","替换结果过大。","取代結果過大。","نتیجهٔ جایگزینی بیش از حد بزرگ است."],"Refine search (over 20,000 matches).":["Уточните запрос (более 20 000 совпадений).","Acota la búsqueda (más de 20 000 coincidencias).","匹配项超过 20,000 个，请缩小搜索范围。","相符項目超過 20,000 個，請縮小搜尋範圍。","بیش از ۲۰٬۰۰۰ مورد یافت شد. جست‌وجو را محدود کنید."],"Replace all?":["Заменить все?","¿Reemplazar todo?","全部替换？","全部取代？","همه جایگزین شوند؟"],"Replaced · ":["Заменено · ","Reemplazos · ","已替换 · ","已取代 · ","تعداد جایگزینی‌ها · "],"Previous":["Назад","Anterior","上一个","上一個","قبلی"],"Next":["Далее","Siguiente","下一个","下一個","بعدی"],"Replace":["Заменить","Reemplazar","替换","取代","جایگزینی"],"All":["Все","Todo","全部","全部","همه"],"Line":["Строка","Línea","行号","行號","خط"],"Choose JSON or YAML to validate.":["Выберите JSON или YAML для проверки.","Elige JSON o YAML para validar.","请选择 JSON 或 YAML 进行检查。","請選擇 JSON 或 YAML 進行檢查。","برای بررسی JSON یا YAML را انتخاب کنید."],"Valid syntax":["Синтаксис верный","Sintaxis correcta","语法正确","語法正確","ساختار درست است"],"Quote keys and remove trailing commas.":["Ключи пишутся в двойных кавычках. Уберите запятую перед закрывающей скобкой.","Usa comillas dobles en las claves y elimina las comas finales.","键名请用双引号，并删除末尾多余的逗号。","鍵名請用雙引號，並刪除結尾多餘的逗號。","نام کلیدها را داخل گیومهٔ دوتایی بگذارید و ویرگول انتهایی را حذف کنید."],"Put a colon after the key.":["После ключа требуется двоеточие.","Añade dos puntos después de la clave.","请在键名后添加冒号。","請在鍵名後加上冒號。","بعد از کلید دونقطه بگذارید."],"Check commas between values, quotes and matching brackets.":["Проверьте запятые между значениями, кавычки и парные скобки.","Comprueba las comas entre valores, las comillas y los cierres de llaves y corchetes.","请检查值之间的逗号、引号以及括号是否配对。","請檢查值之間的逗號、引號與括號是否成對。","ویرگول‌های بین مقادیر، گیومه‌ها و جفت بودن پرانتزها و کروشه‌ها را بررسی کنید."],"Rename the duplicate key.":["Ключ повторяется. Переименуйте один из ключей.","Cambia el nombre de la clave duplicada.","请修改重复的键名。","請修改重複的鍵名。","نام کلید تکراری را تغییر دهید."],"Check indentation and spaces after colons.":["Проверьте отступы пробелами и пробел после двоеточия.","Comprueba la sangría y los espacios después de los dos puntos.","请检查缩进和冒号后的空格。","請檢查縮排及冒號後的空格。","تورفتگی و فاصلهٔ پس از دونقطه را بررسی کنید."],"New":["Создать","Nuevo","新建","新增","جدید"],"Open":["Открыть","Abrir","打开","開啟","باز کردن"],"From editor":["Из редактора","Desde el editor","从编辑器导入","從編輯器匯入","از ویرایشگر"],"Save as":["Скачать","Guardar como","另存为","另存新檔","ذخیره با نام"],"Find & replace":["Найти и заменить","Buscar y reemplazar","查找和替换","尋找與取代","جست‌وجو و جایگزینی"],"Go to":["Строка","Ir a línea","跳转到行","跳至指定行","رفتن به خط"],"Validate":["Проверить","Validar","检查","檢查","بررسی"],"Fold":["Свернуть","Plegar","折叠","摺疊","جمع کردن"],"Unfold":["Развернуть","Desplegar","展开","展開","باز کردن بلوک‌ها"],"Close tab":["Закрыть вкладку","Cerrar pestaña","关闭标签页","關閉分頁","بستن زبانه"],"Tools":["Инструменты","Herramientas","工具","工具","ابزارها"],"About":["О программе","Acerca de","关于","關於","دربارهٔ برنامه"],"Device theme":["Тема устройства","Tema del dispositivo","跟随系统主题","跟隨裝置主題","تم دستگاه"],"Low resource mode":["Экономия ресурсов","Modo de bajo consumo","节能模式","節能模式","حالت کم‌مصرف"],"Local backups":["Локальные резервные копии","Copias locales","本地备份","本機備份","نسخه‌های پشتیبان محلی"],"Tabs are stored unencrypted on this device. Closing this window keeps tabs open.":["Вкладки сохраняются на устройстве без шифрования. Закрытие окна оставляет вкладки открытыми.","Las pestañas se guardan sin cifrar en este dispositivo. Cerrar la ventana no cierra las pestañas.","标签页以明文保存在此设备上。关闭窗口后仍会保留标签页。","分頁以明文儲存在此裝置上。關閉視窗後仍會保留分頁。","زبانه‌ها بدون رمزگذاری در این دستگاه ذخیره می‌شوند. با بستن پنجره، زبانه‌ها باز می‌مانند."],"Previous backup":["Предыдущая копия","Copia anterior","上次备份","上次備份","نسخهٔ پشتیبان قبلی"],"No backup yet":["Копии пока нет","Aún no hay copias","暂无备份","尚無備份","هنوز نسخهٔ پشتیبانی نیست"],"Open backup in new tabs?":["Открыть копию в новых вкладках?","¿Abrir la copia en pestañas nuevas?","在新标签页中打开备份？","在新分頁中開啟備份？","نسخهٔ پشتیبان در زبانه‌های جدید باز شود؟"],"Clear backups":["Удалить копии","Borrar copias","清除备份","清除備份","حذف نسخه‌های پشتیبان"],"Clear backups?":["Удалить копии?","¿Borrar las copias?","清除所有备份？","清除所有備份？","نسخه‌های پشتیبان حذف شوند؟"],"Tab autosave will be disabled.":["Автосохранение вкладок будет отключено.","Se desactivará el guardado automático de las pestañas.","将关闭标签页自动保存。","將關閉分頁自動儲存。","ذخیرهٔ خودکار زبانه‌ها خاموش می‌شود."],"Toolbar & shortcuts":["Панель и клавиши","Barra y atajos","工具栏和快捷键","工具列與快速鍵","نوار ابزار و میان‌برها"],"Toggle current block":["Свернуть блок под курсором","Plegar o desplegar el bloque actual","折叠或展开当前代码块","摺疊或展開目前的程式碼區塊","باز یا جمع کردن بلوک فعلی"],"YAML and JSON configuration builder":["Конструктор сетевых конфигураций YAML и JSON","Generador de configuraciones de red YAML y JSON","YAML 和 JSON 网络配置生成器","YAML 與 JSON 網路設定產生器","سازندهٔ پیکربندی شبکه با YAML و JSON"],"INCY and HAPP profile and link editor":["Редактор профилей и ссылок INCY и HAPP","Editor de perfiles y enlaces de INCY y HAPP","INCY 和 HAPP 配置与链接编辑器","INCY 與 HAPP 設定檔和連結編輯器","ویرایشگر پروفایل و پیوند INCY و HAPP"],"Release notes":["Журнал изменений","Historial de versiones","更新日志","更新紀錄","تاریخچهٔ تغییرات"],"Faster clearing, font zoom and compact tab view.":["Быстрая очистка больших документов, масштаб и компактный режим во вкладках.","Borrado más rápido, tamaño de letra ajustable y vista compacta en pestañas.","加快大型文档清空速度，支持字体缩放和紧凑视图。","加快大型文件清空速度，支援字型縮放與精簡檢視。","پاک کردن سریع‌تر سندهای بزرگ، تغییر اندازهٔ متن و نمای فشردهٔ زبانه‌ها."],"Tabs, find and replace, syntax checks, backups and file handling.":["Вкладки, поиск с заменой, проверка синтаксиса, резервные копии и открытие файлов.","Pestañas, búsqueda y reemplazo, validación de sintaxis, copias y apertura de archivos.","新增标签页、查找和替换、语法检查、备份及文件打开功能。","新增分頁、尋找與取代、語法檢查、備份及開啟檔案功能。","زبانه‌ها، جست‌وجو و جایگزینی، بررسی ساختار، پشتیبان‌گیری و باز کردن فایل‌ها."],"Comparison, history and portable EXE updates.":["Сравнение, история версий и обновление переносимых EXE.","Comparación, historial y actualización de EXE portátiles.","新增对比、版本历史和便携版 EXE 更新。","新增比較、版本紀錄及可攜式 EXE 更新。","مقایسه، تاریخچهٔ نسخه‌ها و به‌روزرسانی EXE قابل حمل."],"Automatic interface language selection.":["Автоматический выбор языка интерфейса.","Selección automática del idioma de la interfaz.","自动选择界面语言。","自動選擇介面語言。","انتخاب خودکار زبان رابط کاربری."],"All commands":["Все команды","Todos los comandos","全部命令","所有命令","همهٔ فرمان‌ها"],"Rename":["Переименовать","Renombrar","重命名","重新命名","تغییر نام"],"Format":["Формат","Formato","格式","格式","قالب"],"Settings":["Настройки","Ajustes","设置","設定","تنظیمات"],"Apply":["Применить","Aplicar","应用","套用","اعمال"],"Back":["Назад","Volver","返回","返回","بازگشت"],"Zoom & wrap":["Масштаб и перенос","Escala y ajuste de línea","缩放和换行","縮放與換行","اندازه و شکست خط"],"Toggle panels":["Скрыть или вернуть панели","Mostrar u ocultar paneles","显示或隐藏面板","顯示或隱藏面板","نمایش یا پنهان کردن پنل‌ها"],"Smaller":["Уменьшить","Reducir","缩小","縮小","کوچک‌تر"],"Text size":["Размер текста","Tamaño del texto","文字大小","文字大小","اندازهٔ متن"],"Larger":["Увеличить","Ampliar","放大","放大","بزرگ‌تر"],"Reset font size":["Сбросить размер","Restablecer el tamaño","重置文字大小","重設文字大小","بازنشانی اندازهٔ متن"],"Wrap":["Перенос","Ajustar líneas","自动换行","自動換行","شکست خط"],"Line numbers":["Номера строк","Números de línea","行号","行號","شمارهٔ خط‌ها"],"Done":["Готово","Listo","完成","完成","انجام شد"],"Reset":["Сброс","Restaurar","重置","重設","بازنشانی"],"Desktop":["Для ПК","Escritorio","桌面版","桌面版","رومیزی"],"Match case":["Учитывать регистр","Distinguir mayúsculas","区分大小写","區分大小寫","حساس به بزرگی حروف"],"Undo":["Отменить","Deshacer","撤销","復原","واگرد"],"Redo":["Повторить","Rehacer","重做","重做","انجام دوباره"],"Light":["Светлая","Claro","浅色","淺色","روشن"],"Dark":["Тёмная","Oscuro","深色","深色","تیره"],"Indent":["Отступ","Sangría","缩进","縮排","تورفتگی"],"Technical details":["Технические подробности","Detalles técnicos","技术详情","技術細節","جزئیات فنی"],"Translations and optional Frutiger Aero theme.":["Улучшены переводы и добавлена тема Frutiger Aero.","Traducciones y tema opcional Frutiger Aero.","完善翻译，新增可选的 Frutiger Aero 主题。","改善翻譯，新增可選用的 Frutiger Aero 主題。","بهبود ترجمه‌ها و افزودن تم اختیاری Frutiger Aero."],"Update available":["Доступно обновление","Actualización disponible","有可用更新","有可用更新","به‌روزرسانی موجود است"],"Later":["Позже","Más tarde","稍后","稍後","بعداً"],"Update now":["Обновить сейчас","Actualizar ahora","立即更新","立即更新","اکنون به‌روزرسانی کنید"],"Reopen closed tab":["Вернуть закрытую вкладку","Reabrir pestaña cerrada","重新打开已关闭的标签页","重新開啟已關閉的分頁","باز کردن دوبارهٔ زبانهٔ بسته‌شده"],"Duplicate tab":["Создать копию вкладки","Duplicar pestaña","复制标签页","複製分頁","ایجاد نسخهٔ مشابه زبانه"],"Close, reopen, duplicate and find tabs. Compact mobile toolbar.":["Закрытие, возврат, копирование и поиск вкладок. Компактная панель на телефоне.","Cierre, recuperación, duplicación y búsqueda de pestañas. Barra móvil compacta.","关闭、恢复、复制和查找标签页。精简移动工具栏。","關閉、還原、複製與尋找分頁。精簡行動工具列。","بستن، بازیابی، تکثیر و جستجوی زبانه‌ها و نوار ابزار جمع‌وجور موبایل."],"New themes, day and night memory, improved tab closing.":["Новые темы, память дневной и ночной темы, улучшенное закрытие вкладок.","Nuevos temas, memoria de temas diurnos y nocturnos y mejoras al cerrar pestañas.","新增主题，记住日间和夜间主题，改进标签页关闭操作。","新增主題，記住日間和夜間主題，改善分頁關閉操作。","پوسته‌های جدید، به‌خاطر سپردن پوستهٔ روز و شب و بهبود بستن زبانه‌ها."],"Tab closed":["Вкладка закрыта","Pestaña cerrada","标签页已关闭","分頁已關閉","زبانه بسته شد"],"Restore tab":["Вернуть","Recuperar","恢复","還原","بازیابی"]};
 function dateText(time,onlyTime=false){
  const locale=lang()==='zh'?'zh-CN':lang();
  return new Date(time)[onlyTime?'toLocaleTimeString':'toLocaleString'](locale);
@@ -5672,14 +5819,14 @@ const scheme=matchMedia('(prefers-color-scheme: light)');
 function appearance(){
  document.body.classList.toggle('studioEco',!!prefs.eco);
  if(prefs.auto){
-   if(builder){document.documentElement.dataset.theme=scheme.matches?'light':'dark';ThemeManager.load()}
-   else setTheme(scheme.matches?'light':'default');
+   (builder?choosePalette:setTheme)(themeMemory.choice(scheme.matches),false);
  }
  if(cm){cm.setOption('cursorBlinkRate',prefs.eco?0:530);cm.setOption('viewportMargin',prefs.eco?2:10);
  cm.setOption('maxHighlightLength',prefs.eco?500:10000);cm.setOption('workTime',prefs.eco?20:100)}
 }
 function settings(){try{localStorage.setItem(key+'.prefs',JSON.stringify(prefs))}catch{failed()}}
 scheme.addEventListener('change',appearance);
+window.addEventListener('manual-theme',()=>{if(prefs.auto){prefs.auto=false;settings()}});
 document.addEventListener('click',e=>{
  if(prefs.auto&&e.target.closest('#btnThemeToggle,[onclick="toggleAppTheme()"],[data-theme].th-btn,[data-palette]')){
    prefs.auto=false;settings();
@@ -5733,7 +5880,11 @@ function init(){
  cm=CodeMirror(slot,{lineNumbers:true,lineWrapping:true,foldGutter:true,gutters:['CodeMirror-linenumbers','CodeMirror-foldgutter'],
    inputStyle:'textarea',indentUnit:2,tabSize:2,extraKeys:{'Ctrl-Q':c=>c.foldCode(c.getCursor()),'Tab':c=>c.execCommand('insertSoftTab')}});
  cm.on('change',()=>{
-   if(current){current.edited=true;current.node.classList.add('edited')}
+   if(current){
+     current.edited=current.initialEdit||!current.doc.isClean(current.generation);
+     current.node.classList.toggle('edited',current.edited);
+     current.close.disabled=docs.length===1&&!!current.placeholder&&!current.edited;
+   }
    report();changed();
  });
  cm.on('cursorActivity',showPosition);
@@ -5769,7 +5920,7 @@ function listTabs(){
      const pick=btn(row,(d===current?'✓ ':'')+d.name,()=>{menu.close();select(d)});
      pick.dir='auto';pick.setAttribute('aria-pressed',String(d===current));
      btn(row,'✎',()=>rename(d),tr('Rename')+' · '+d.name);
-     btn(row,'×',()=>{menu.close();closeDoc(d)},tr('Close tab')+' · '+d.name);
+     btn(row,'×',()=>{menu.close();closeDoc(d)},tr('Close tab')+' · '+d.name).disabled=d.close.disabled;
    }
    if(!list.children.length)make(list,'p',tr('No matches'));
  };
@@ -5804,6 +5955,7 @@ function render(){
      };
    }
    d.pick.title=d.pick.ariaLabel=d.pick.textContent=d.name;
+   d.close.disabled=docs.length===1&&!!d.placeholder&&!d.edited;
    d.close.title=d.close.ariaLabel=tr('Close tab')+' · '+d.name;
    d.node.classList.toggle('edited',!!d.edited);
    d.pick.setAttribute('aria-pressed',String(d===current));
@@ -5813,6 +5965,7 @@ function render(){
  if(current)current.node.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function closeDoc(d=current){
+ if(!d||!docs.includes(d)||d.close.disabled)return;
  const remove=()=>{
    const index=docs.indexOf(d);
    if(index<0)return;
@@ -5821,10 +5974,12 @@ function closeDoc(d=current){
      closed.push({d,index});
      if(closed.length>5)closed.shift();
    }
-   if(!docs.length){add();current.placeholder=true}
+   if(!docs.length){add();current.placeholder=true;render()}
    else if(d===current)select(docs[Math.min(index,docs.length-1)]);
    else{render();changed()}
    current.pick.focus({preventScroll:true});
+   report(tr('Tab closed'));
+   btn(note,tr('Restore tab'),undoClose).className='undoTab';
    persist();
  };
  if(d.edited)confirmAction(tr('Close tab?'),d.name+' · '+tr('Export important changes first.'),remove);
@@ -5853,7 +6008,9 @@ function add(text='',name='',mode='',cursor,edited=false,defer=false){
  if(!mode)mode=/\.json$/i.test(name)?'JSON':/\.ya?ml$/i.test(name)?'YAML':/^\s*[{[]/.test(text)?'JSON':/\.txt$/i.test(name)?'TXT':builder?'YAML':'JSON';
  text=text.replace(/^\uFEFF/,'');
  if(!name)name=tr('Document ')+n+'.'+mode.toLowerCase();
- const d={name,mode,edited,doc:new CodeMirror.Doc(text,modeFor(mode))};
+ const d={name,mode,edited,initialEdit:edited,doc:new CodeMirror.Doc(text,modeFor(mode))};
+ d.generation=d.doc.changeGeneration();
+ if(docs.length===1&&docs[0].placeholder&&!docs[0].edited)docs.pop();
  docs.push(d);if(cursor)d.doc.setCursor(cursor);if(!defer)select(d);
 }
 async function open(incoming){
@@ -6050,7 +6207,10 @@ function options(){
  const option=(id,title,run)=>{
   check(menu,title,prefs[id],v=>{prefs[id]=v;settings();run(v)});
  };
- option('auto',tr('Device theme'),appearance);
+ option('auto',tr('Device theme'),on=>{
+   if(!on)(builder?choosePalette:setTheme)(themeMemory.saved(),false);
+   appearance();
+ });
  option('eco',tr('Low resource mode'),appearance);
  if(!privateLink){
   option('backup',tr('Local backups'),v=>{
@@ -6082,6 +6242,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.19.4',tr('New themes, day and night memory, improved tab closing.')],
   ['17.19.3',tr('Close, reopen, duplicate and find tabs. Compact mobile toolbar.')],
   ['17.19.2',tr('Translations and optional Frutiger Aero theme.')],
   ['17.19.1',tr('Faster clearing, font zoom and compact tab view.')],
