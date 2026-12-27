@@ -1,15 +1,118 @@
+<a name="top"></a>
+
 [Русский](./README.md) · [English](./README.en.md) · [Español](./README.es.md) · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md) · **فارسی**
 
 # Network Builder & INCY Tool
 
-**[دانلود برنامه‌ها](https://github.com/JINXPIL/flclash-converter/releases/latest)** · [پروفایل‌ها](https://jinxpil.github.io/flclash-converter/install.html?lang=fa) · [گزارش اشکال](https://github.com/JINXPIL/flclash-converter/issues/new)
+**پروفایل آمادهٔ JINXPIL می‌خواهید؟** [صفحهٔ پروفایل‌ها](https://jinxpil.github.io/flclash-converter/install.html?lang=fa) را باز کنید. برای کار با فایل‌های خودتان یا تغییر تنظیمات، یکی از ویرایشگرهای زیر را انتخاب کنید.
+
+**[دانلود برنامه‌ها](https://github.com/JINXPIL/flclash-converter/releases/latest)** · [پروفایل‌ها](#profiles) · [گزارش اشکال](https://github.com/JINXPIL/flclash-converter/issues/new)
 
 | باز کردن در مرورگر | کاربرد |
 | --- | --- |
 | **[Network Builder ↗](https://jinxpil.github.io/flclash-converter/)** | پیوندها یا فایل‌ها را ترکیب کنید، فهرست گره‌ها را بررسی کنید و برای FlClash خروجی YAML یا برای Xray خروجی JSON بگیرید. |
 | **[INCY Tool ↗](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)** | پروفایل INCY یا HAPP را باز کنید، JSON را ویرایش کنید و نتیجه را به صورت فایل یا پیوند ذخیره کنید. |
 
-**Network Builder · قالب‌های ورودی** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
+[شروع سریع](#start) · [‏ویرایش فایل](#editor) · [‏انتخاب فایل دانلود](#download) · [قالب‌های ورودی](#formats) · [پرسش‌ها](#faq)
+
+### تفاوت ابزارها
+
+برای تغییر سادهٔ قالب، یک مبدل کافی است. وقتی چند فایل ورودی‌های مشترک دارند، در **Network Builder** می‌توانید موارد تکراری را حذف کنید، تأخیر را بسنجید و پیش از خروجی گرفتن نتیجه را ببینید.
+
+با ویرایشگر متن می‌توانید JSON را تغییر دهید. **INCY Tool** پیوند پروفایل را هم باز می‌کند و پس از ویرایش دوباره می‌سازد. هر دو ابزار فایل آماده می‌کنند. اتصال را برنامه‌ای مثل FlClash، INCY یا Happ برقرار می‌کند.
+
+گره یک ورودی سرور است. اشتراک نشانی دریافت فهرست گره‌ها برای برنامه است. پروفایل قواعد برنامه را مشخص می‌کند و به‌تنهایی دسترسی به سرور نمی‌دهد.
+
+<a name="profiles"></a>
+
+## چرا صفحهٔ پروفایل‌ها؟
+
+با یک پیوند نام و تاریخ پروفایل را ببینید، برنامه را انتخاب کنید و از رایانه به گوشی بروید. اگر نویسنده پروفایل را در همان نشانی به‌روز کند، کافی است دوباره صفحه را باز کنید. پیش از ورود پروفایل تاریخ را بررسی کنید.
+
+زبان را بالای صفحهٔ نصب INCY و Happ انتخاب کنید. کد QR و پیوند اشتراک‌گذاری، زبان و برنامهٔ انتخابی را حفظ می‌کنند.
+
+| سامانه | عملیات |
+| --- | --- |
+| INCY / Happ | [INCY](https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=fa) · [Happ](https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=fa) |
+| Throne | [Throne · نمایه‌ها و راهنماها](./Throne/Throne.fa.md) |
+| Mihomo / Clash Meta | [ULTIMATE.yml](./MIHOMO/ULTIMATE.yml) · [routing.yaml](./MIHOMO/routing.yaml) |
+| ویرایشگر نمایه | [ویرایش نمایهٔ INCY یا Happ](https://jinxpil.github.io/flclash-converter/INCY_Tool.html) |
+
+**اشتراک‌گذاری** · اشتراک‌گذاری پیوند این صفحه
+
+**کپی** · کپی پیوند نمایه برای ورود دستی
+
+**QR** · کد را با دوربین گوشی اسکن کنید. ابتدا این صفحه و سپس برنامه باز می‌شود. کد حاوی نشانی صفحه است، پس از اسکنر داخل INCY یا Happ استفاده نکنید.
+
+**Windows** · اگر ویندوز نتواند پیوند بلند را باز کند، دکمهٔ سبز نمایه را کپی می‌کند. آن را در برنامه جای‌گذاری کنید.
+
+اگر دانلود انجام نشود، آخرین نسخهٔ ذخیره‌شده در این دستگاه استفاده می‌شود.
+
+<details>
+<summary><b>کپی نشانی نمایه یا فایل</b></summary>
+
+**INCY**
+
+```text
+https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=fa
+```
+
+**Happ**
+
+```text
+https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=fa
+```
+
+**Mihomo · ULTIMATE.yml**
+
+```text
+https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/ULTIMATE.yml
+```
+
+**Mihomo · routing.yaml**
+
+```text
+https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.yaml
+```
+
+</details>
+
+<a name="start"></a>
+
+## 🚀 شروع سریع
+
+### Network Builder
+
+<a href="./media/builder-pc-fa.png"><img src="./media/builder-pc-fa.png" alt="Network Builder · رایانه" width="100%"></a>
+
+فایل را در کادر ورودی رها کنید یا در هر خط یک پیوند وارد کنید. برای پیوند ریشهٔ مخزن، شاخه و مسیر فایل را مشخص کنید.
+
+| چه کاری می‌خواهید انجام دهید؟ | حالت پردازش پیوندها | نتیجه |
+| --- | --- | --- |
+| انتخاب و ویرایش گره‌ها | **دانلود و استخراج گره‌ها**<br>► شناسایی و افزودن گره‌ها | فهرستی از گره‌ها برای آزمایش، مرتب‌سازی و خروجی گرفتن |
+| نگه داشتن اشتراک برای به‌روزرسانی | **افزودن اشتراک به پیکربندی**<br>► افزودن اشتراک‌ها | نشانی منبع در YAML ذخیره می‌شود. از الگوی داخلی FlClash استفاده کنید. |
+
+دکمهٔ زیر کادر ورودی را بزنید. گزارش را بخوانید، قالب خروجی را انتخاب کنید و پیش از دانلود نتیجه را بررسی کنید.
+
+<details>
+<summary><b>شاخه و مسیر فایل</b></summary>
+
+اگر نشانی ریشهٔ مخزن را وارد کرده‌اید، شاخه و مسیر فایل را جداگانه بنویسید. نمونهٔ زیر مربوط به فایلی در پوشهٔ configs از شاخهٔ main است.
+
+- شاخه → `main`
+- مسیر فایل از ریشهٔ مخزن → `configs/list.txt`
+
+اگر پیوند مستقیم فایل را دارید، آن را کامل وارد کنید.
+
+</details>
+
+### INCY Tool
+
+<a href="./media/incy-pc-fa.png"><img src="./media/incy-pc-fa.png" alt="INCY Tool · رایانه" width="100%"></a>
+
+پیوند، Base64 یا JSON را در کادر ورودی بچسبانید و تشخیص را اجرا کنید. نام را بررسی کنید، تغییر دهید و ذخیره کنید. در بخش خروجی INCY یا HAPP را انتخاب کنید. پیوند کامل را برای برنامه کپی کنید. پیوند کوتاه MINI در INCY Tool باز می‌شود. برای پشتیبان‌گیری فایل JSON را دانلود کنید.
+
+<a name="editor"></a>
 
 ## ‏ویرایش فایل
 
@@ -22,6 +125,32 @@
 برای مقایسهٔ تغییرات یا بازیابی نسخهٔ قبلی، تاریخچهٔ نسخه‌ها را کنار دکمهٔ زبانه‌ها باز کنید.
 
 ‏**تنظیمات ویرایشگر** · با **Aa** اندازهٔ متن و با **⚙** نوار ابزار و پشتیبان‌گیری را تنظیم کنید. در منوی پوسته‌ها می‌توانید AMOLED یا Frutiger Aero را انتخاب کنید.
+
+<details>
+<summary><b>نمونهٔ بدون اطلاعات شخصی</b></summary>
+
+در زبانه‌ها سند JSON تازه‌ای بسازید و نمونه را وارد کنید. Demo را به نام دلخواه تغییر دهید، بررسی کنید و یک نسخه ذخیره کنید. سند اصلی دست‌نخورده می‌ماند.
+
+```json
+{
+  "Name": "Demo"
+}
+```
+
+</details>
+
+### بزرگ‌نمایی و کار با گوشی
+
+روی درصد یا **Aa** بزنید. **نسخهٔ دسکتاپ سایت** صفحهٔ عریض را با نمایشگر هماهنگ می‌کند. اندازهٔ رابط و متن را جداگانه تنظیم کنید یا **تناسب با عرض** را بزنید.
+
+در اندروید با «اشتراک‌گذاری» متن یا فایل بفرستید. با × زبانه را ببندید و با ↶ کنار زبانه‌ها آخرین زبانهٔ بسته‌شده را باز کنید. سندهای باز به‌طور پیش‌فرض بدون رمزگذاری روی دستگاه ذخیره می‌شوند.
+
+<p align="center">
+<a href="./media/builder-phone-fa.png"><img src="./media/builder-phone-fa.png" alt="Network Builder · گوشی · AMOLED" width="38%"></a>
+<a href="./media/incy-phone-fa.png"><img src="./media/incy-phone-fa.png" alt="INCY Tool · گوشی · Frutiger Aero" width="38%"></a>
+</p>
+
+<a name="download"></a>
 
 ## ‏انتخاب فایل دانلود
 
@@ -41,6 +170,82 @@
 
 ‏در پوشهٔ پروژه اجرا کنید `docker compose up -d --build --wait` ← [localhost:8080](http://localhost:8080/)
 
+<details>
+<summary><b>نصب و به‌روزرسانی</b></summary>
+
+از نسخهٔ 17.17، دکمهٔ **به‌روزرسانی** در رایانه GitHub Releases را بررسی می‌کند. پیش از تأیید تغییرات را ذخیره کنید. برنامه SHA-256 را با مقدار گیت‌هاب مقایسه و MSI، DMG یا DEB را باز می‌کند. نصب را در سیستم تمام کنید. برای AppImage پوشهٔ فایل جدید باز می‌شود.
+
+از نسخهٔ 17.18.0 نسخهٔ قابل حمل ویندوز پس از تأیید، فایل EXE بررسی‌شده را در همان مسیر جایگزین و برنامه را دوباره اجرا می‌کند. برای ارتقا از 17.17.x یک بار فایل را دستی دانلود کنید. نام فایل تغییر نمی‌کند، نسخه را در برنامه ببینید.
+
+</details>
+
+<details>
+<summary><b>فایل‌های انتشار</b></summary>
+
+برای باز کردن صفحه در مرورگر، فایل HTML آن را از بخش **Assets** دریافت کنید. فایل ZIP شامل هر سه صفحه، نمایه‌ها، شش فایل README و راهنماهای Throne است.
+
+- `Network-Builder-X.Y.Z.html` · Network Builder
+- `INCY_Tool.html` · INCY Tool
+- `install.html` · INCY / Happ
+- `Network-Builder-vX.Y.Z.zip` · HTML + JSON + YAML + README
+
+نمایه‌های JSON، فایل‌های DEEPLINK، پیکربندی‌های Mihomo و بایگانی کد منبع Tauri جداگانه هم در دسترس‌اند. مقادیر صحت‌سنجی در `SHA256SUMS.txt` آمده‌اند. فقط نصب‌کننده‌های آماده‌شده برای همان نسخه پیوست می‌شوند.
+
+[راهنمای انتشار (RU)](./RELEASING.md)
+
+</details>
+
+<a name="formats"></a>
+
+## 📂 قالب‌های ورودی
+
+- **پیوند فایل‌ها** · GitHub, GitLab, Codeberg, Gitea, SourceHut, Bitbucket
+- **منابع دیگر** · GitHub Gist, Pastebin, Rentry, Dropbox
+- **فایل و متن** · TXT, Base64, HTML, YAML (Clash), JSON (Xray)
+
+| پروتکل | آغاز پیوند |
+| --- | --- |
+| VLESS / VMess | `vless://` · `vmess://` |
+| Trojan | `trojan://` |
+| Hysteria2 | `hysteria2://` · `hy2://` |
+| Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
+
+<details>
+<summary><b>برنامه‌ها</b></summary>
+
+**💻 نسخه دسکتاپ (ویندوز / مک / لینوکس)** · [Throne](https://github.com/throneproj/Throne) · [Happ](https://www.happ.su/main) · [v2RayTun](https://v2raytun.com/) · [v2rayN](https://github.com/2dust/v2rayN) · [FlClash](https://github.com/chen08209/FlClash) · [Karing](https://github.com/KaringX/karing) · [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
+
+**🤖 نسخه اندروید** · [v2RayTun](https://v2raytun.com/) · [FlClash](https://github.com/chen08209/FlClash) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Exclave](https://github.com/ExclaveNetwork/Exclave) · [Sing-box](https://github.com/SagerNet/sing-box) · [Hiddify App](https://github.com/hiddify/hiddify-app) · [v2rayNG](https://github.com/2dust/v2rayNG) · [Karing](https://github.com/KaringX/karing) · [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)
+
+**🍏 نسخه iOS** · [v2RayTun](https://v2raytun.com/) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Karing](https://apps.apple.com/us/app/karing/id6472431552) · [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968) · [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) · [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475) · [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
+
+</details>
+
+<a name="faq"></a>
+
+## 💡 پرسش‌ها
+
+<details>
+<summary><b>چرا پیوند بارگیری نمی‌شود؟</b></summary>
+
+حجم هر فایل راه دور حداکثر ۱۲ مگابایت و مهلت دانلود ۱۵ ثانیه است. اگر مرورگر به دلیل CORS درخواست را مسدود کرد، فایل را دستی دانلود و در برنامه باز کنید.
+
+</details>
+
+<details>
+<summary><b>چرا تعداد گره‌ها از تعداد موجود در فایل کمتر است؟</b></summary>
+
+گره‌هایی با پروتکل، سرور و درگاه یکسان تکراری محسوب می‌شوند. فقط ۳۰۰ کارت نخست در پیش‌نمایش دیده می‌شوند و فهرست کامل باقی می‌ماند.
+
+</details>
+
+<details>
+<summary><b>اگر گره پاسخ نداد چه کنم؟</b></summary>
+
+برخی سرورها به درخواست مرورگر پاسخ نمی‌دهند. پیش از حذف، گره را در برنامهٔ خود آزمایش کنید.
+
+</details>
+
 ## ‏به‌روزرسانی و داده‌ها
 
 ‏**پیش از به‌روزرسانی** سندهای مهم را در فایل ذخیره کنید. نسخهٔ جدید را روی نسخهٔ قبلی نصب کنید. حذف برنامه یا پاک کردن داده‌های سایت ممکن است پیش‌نویس‌ها و تاریخچهٔ محلی را حذف کند.
@@ -49,6 +254,10 @@
 
 ‏**حریم خصوصی.** مرورگر متن را روی دستگاه پردازش می‌کند. بررسی به‌روزرسانی به GitHub و دانلود و آزمایش گره‌ها به سرورهای مربوط متصل می‌شود. برای تشخیص کشور، نشانی گره به GeoJS فرستاده می‌شود. کلیدها، پیوندهای خصوصی و کدهای QR را از گزارش اشکال حذف کنید.
 
----
-
 [JINXPIL](https://github.com/JINXPIL) · [تاریخچهٔ نسخه‌ها](https://github.com/JINXPIL/flclash-converter/releases) · [راهنمای انتشار](./RELEASING.md)
+
+## ⭐ تاریخچهٔ ستاره‌ها
+
+[![تاریخچهٔ ستاره‌ها](https://api.star-history.com/svg?repos=JINXPIL/flclash-converter&type=Date)](https://star-history.com/#JINXPIL/flclash-converter&Date)
+
+[↑ بازگشت به بالا](#top)
