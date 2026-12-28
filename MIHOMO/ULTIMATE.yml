@@ -427,6 +427,7 @@ proxy-groups:
 # RULES
 # ─────────────────────────────────────────────
 rules:
+  - DOMAIN-SUFFIX,funpay.com,DIRECT
   # ================================================================
   # 0.0 СИСТЕМНЫЕ ПРОЦЕССЫ ИБ / АНАЛИЗАТОРЫ ТРАФИКА (Сброс из TUN)
   # ================================================================
@@ -623,7 +624,6 @@ rules:
   - DOMAIN-SUFFIX,sutochno.ru,DIRECT
   - DOMAIN-SUFFIX,crashlytics.com,DIRECT
   - DOMAIN-SUFFIX,appsflyer.com,DIRECT
-  - DOMAIN,connectivitycheck.gstatic.com,DIRECT
   - DOMAIN,api.ipify.org,DIRECT
   - DOMAIN-SUFFIX,uxfeedback.ru,DIRECT
   - DOMAIN-SUFFIX,dbankcloud.ru,DIRECT
@@ -649,9 +649,6 @@ rules:
   - DOMAIN,doh.pub,DIRECT                        
   - DOMAIN-SUFFIX,doh.pub,DIRECT 
   - IP-CIDR,120.53.53.53/32,DIRECT,no-resolve               
-  - DOMAIN,vpushonrt-stsdk.vivo.com.cn,DIRECT    
-  - DOMAIN,accountinfo.vivo.com.cn,DIRECT        
-  - DOMAIN-SUFFIX,vivo.com.cn,DIRECT
   - DOMAIN-SUFFIX,yandex.net,DIRECT
   - DOMAIN-SUFFIX,yandex.ru,DIRECT
   - DOMAIN-SUFFIX,yastatic.net,DIRECT
@@ -782,7 +779,6 @@ rules:
   - DOMAIN-SUFFIX,genbank.ru,DIRECT
   - DOMAIN-SUFFIX,abr.ru,DIRECT
   - DOMAIN-SUFFIX,pochta.ru,DIRECT
-  - DOMAIN-SUFFIX,vk.com,DIRECT          
   - DOMAIN-SUFFIX,vk.ru,DIRECT           
   - DOMAIN-SUFFIX,userapi.com,DIRECT
   - DOMAIN-SUFFIX,vkvideo.ru,DIRECT
@@ -814,14 +810,10 @@ rules:
   - DOMAIN-SUFFIX,dzen.ru,DIRECT
   - DOMAIN-SUFFIX,max.ru,DIRECT              
   - DOMAIN-SUFFIX,vkontakte.ru,DIRECT
-  - DOMAIN-SUFFIX,api.vk.com,DIRECT
-  - DOMAIN-SUFFIX,oauth.vk.com,DIRECT
   - DOMAIN-SUFFIX,login.vk.com,DIRECT
   - DOMAIN-SUFFIX,static.vk.com,DIRECT
   - DOMAIN-SUFFIX,im.vk.com,DIRECT
   - DOMAIN-SUFFIX,chat.vk.com,DIRECT
-  - DOMAIN-SUFFIX,yandex.ru,DIRECT
-  - DOMAIN-SUFFIX,yandex.net,DIRECT
   - DOMAIN-SUFFIX,ya.ru,DIRECT
   - DOMAIN-SUFFIX,kinopoisk.ru,DIRECT
   - DOMAIN-SUFFIX,rutube.ru,DIRECT
@@ -843,7 +835,6 @@ rules:
   - DOMAIN-SUFFIX,magnit.ru,DIRECT
   - DOMAIN-SUFFIX,5ka.ru,DIRECT
   - DOMAIN-SUFFIX,vkusvill.ru,DIRECT
-  - DOMAIN-SUFFIX,yandex.com,DIRECT
   - DOMAIN-SUFFIX,passport.yandex.ru,DIRECT
   - DOMAIN-SUFFIX,esia.gosuslugi.ru,DIRECT
   - DOMAIN-SUFFIX,sber.ru,DIRECT
@@ -912,7 +903,6 @@ rules:
   - DOMAIN-SUFFIX,releases.githubusercontent.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,objects.githubusercontent.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,media.githubusercontent.com,🚀 Выбор сервера
-  - DOMAIN,ipv6.msftconnecttest.com,REJECT
   - DOMAIN,www.msftconnecttest.com,DIRECT
 
   # TIKTOK

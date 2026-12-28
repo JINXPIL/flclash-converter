@@ -69,3 +69,5 @@
 - {host: kaspi.kz,       expect: DIRECT, why: "GEOIP KZ использует IP из резолва RU"}
 # --- 5.0 ---
 - {host: example.org, expect: PROXY}
+- {host: funpay.com, expect: DIRECT, why: "FunPay"}
+- {host: www.funpay.com, expect: DIRECT, why: "FunPay subdomain"}

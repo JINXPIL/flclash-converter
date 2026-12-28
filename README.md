@@ -1,19 +1,42 @@
 <a name="top"></a>
 
-**Русский** · [English](./README.en.md) · [Español](./README.es.md) · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md) · [فارسی](./README.fa.md)
+<p align="center">
+  <a href="./README.en.md">🇺🇸 English</a> •
+  <a href="./README.md"><b>🇷🇺 Русский</b></a> •
+  <a href="./README.zh.md">🇨🇳 简体中文</a> •
+  <a href="./README.zh-TW.md">🇹🇼 繁體中文</a> •
+  <a href="./README.fa.md">🇮🇷 فارسی</a> •
+  <a href="./README.es.md">🇪🇸 Español</a>
+</p>
 
-# Network Builder & INCY Tool
+<h1 align="center">⚡ Network Builder &amp; INCY Tool</h1>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D0%B2%20%D0%B1%D1%80%D0%B0%D1%83%D0%B7%D0%B5%D1%80%D0%B5-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Открыть в браузере"></a>
+  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%BB%D0%B8%D0%B7-263244?style=for-the-badge&logo=github&logoColor=white" alt="Скачать релиз"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=ru"><img src="https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8C-08795C?style=for-the-badge&logo=github&logoColor=white" alt="Установить профиль"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F" alt="Версия"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8" alt="Загрузки"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B" alt="Звёзды"></a>
+</p>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=ru">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=ru">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">Все релизы</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">Сообщить об ошибке</a>
+</p>
+
+<p align="center">
+  <a href="#profiles">Профили</a> · <a href="#start">Быстрый старт</a> · <a href="#editor">Как отредактировать файл</a> · <a href="#download">Какой файл скачать</a><br>
+  <a href="#formats">Форматы</a> · <a href="#clients">Клиенты</a> · <a href="#faq">Вопросы</a> · <a href="#changes">Обновления и данные</a> · <a href="#stars">⭐ История звёзд</a>
+</p>
 
 **Хотите использовать готовый профиль JINXPIL?** Откройте [страницу профилей](https://jinxpil.github.io/flclash-converter/install.html?lang=ru). Если у вас свои файлы или нужно изменить настройки, выберите редактор ниже.
-
-**[Скачать приложения](https://github.com/JINXPIL/flclash-converter/releases/latest)** · [Профили](#profiles) · [Сообщить об ошибке](https://github.com/JINXPIL/flclash-converter/issues/new)
 
 | Открыть в браузере | Когда выбрать |
 | --- | --- |
 | **[Network Builder ↗](https://jinxpil.github.io/flclash-converter/)** | Собрать конфигурацию из ссылок или файлов, проверить список узлов и выгрузить YAML для FlClash или JSON для Xray. |
 | **[INCY Tool ↗](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)** | Открыть профиль INCY или HAPP, отредактировать JSON и сохранить файл или ссылку. |
-
-[Быстрый старт](#start) · [Как отредактировать файл](#editor) · [Какой файл скачать](#download) · [Форматы импорта](#formats) · [Вопросы](#faq)
 
 ### Чем отличаются инструменты
 
@@ -25,7 +48,21 @@
 
 <a name="profiles"></a>
 
-## Зачем отдельная страница профилей
+## Что даёт пресет JINXPIL для INCY и Happ
+
+**Пресет — готовый набор правил для клиента.** Подписка даёт список серверов, а пресет определяет, как приложение обрабатывает обращения к разным адресам. Он полезен, если вы хотите перенести знакомые настройки на другой телефон или использовать одинаковые правила в INCY и Happ без ручного ввода каждого адреса.
+
+| Что меняется | Пример из текущего профиля |
+| --- | --- |
+| Локальная сеть | Для адресов вроде `localhost` и `home.arpa` задан прямой маршрут. Это полезно, когда вы открываете домашнюю панель управления. |
+| Фильтрация | Часть рекламных доменов попадает под блокировку. Реклама с того же адреса, что и содержимое страницы, может остаться. |
+| DNS | Профиль задаёт службы, которые переводят имена сайтов в IP-адреса. После применения их выбор может отличаться от ваших прежних настроек. |
+
+**Устанавливать необязательно.** Если у вас свои правила или рабочий DNS, сначала сохраните текущий профиль и сравните настройки. При проблемах вернитесь к сохранённой копии. Пресет не предоставляет сервер и не гарантирует прирост скорости.
+
+**Посмотреть правила до импорта** · [INCY JSON](./INCY/DEFAULT.json) · [Happ JSON](./HAPP/DEFAULT.json)
+
+### Зачем отдельная страница профилей
 
 По одной ссылке можно посмотреть название и дату профиля, выбрать приложение и передать страницу с ПК на телефон. Если автор обновит профиль по тому же адресу, вам не придётся искать новое вложение в переписке. Проверьте дату перед импортом.
 
@@ -76,6 +113,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 ```
 
 </details>
+
+[↑ Наверх](#top)
 
 <a name="start"></a>
 
@@ -145,10 +184,14 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 На Android отправьте текст или файл через «Поделиться». В редакторе нажмите × на вкладке, чтобы закрыть её, или ↶ рядом с вкладками, чтобы вернуть последнюю закрытую. Открытые документы по умолчанию сохраняются локально без шифрования.
 
+На телефоне кнопка **Aa** внизу меняет шрифт, перенос и нумерацию строк. **⛶** скрывает панели, а **☰** открывает команды и список документов даже при открытой клавиатуре.
+
 <p align="center">
 <a href="./media/builder-phone-ru.png"><img src="./media/builder-phone-ru.png" alt="Network Builder · Телефон · AMOLED" width="38%"></a>
 <a href="./media/incy-phone-ru.png"><img src="./media/incy-phone-ru.png" alt="INCY Tool · Телефон · Frutiger Aero" width="38%"></a>
 </p>
+
+[↑ Наверх](#top)
 
 <a name="download"></a>
 
@@ -210,6 +253,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 | Hysteria2 | `hysteria2://` · `hy2://` |
 | Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
 
+<a name="clients"></a>
+
 <details>
 <summary><b>Клиенты</b></summary>
 
@@ -220,6 +265,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 **🍏 iOS** · [v2RayTun](https://v2raytun.com/) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Karing](https://apps.apple.com/us/app/karing/id6472431552) · [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968) · [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) · [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475) · [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 
 </details>
+
+[↑ Наверх](#top)
 
 <a name="faq"></a>
 
@@ -246,6 +293,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 </details>
 
+<a name="changes"></a>
+
 ## Обновления и данные
 
 **Перед обновлением** сохраните важные документы в файлы. Устанавливайте новую версию поверх старой. Удаление приложения или очистка данных сайта может стереть локальные черновики и историю.
@@ -255,6 +304,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 **Конфиденциальность.** Браузер обрабатывает текст локально. Проверка обновлений обращается к GitHub, загрузка ссылок и проверка узлов — к соответствующим серверам. При определении страны адрес узла передаётся GeoJS. Перед отправкой отчёта скройте ключи, частные ссылки и QR-коды.
 
 [JINXPIL](https://github.com/JINXPIL) · [История выпусков](https://github.com/JINXPIL/flclash-converter/releases) · [Подготовка релиза](./RELEASING.md)
+
+<a name="stars"></a>
 
 ## ⭐ История звёзд
 

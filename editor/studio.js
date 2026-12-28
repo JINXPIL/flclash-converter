@@ -17,6 +17,7 @@ function lang(){
  return ['ru','es','zh','zh-TW','fa','en'].includes(code)?code:'en';
 }
 function tr(key){return words[key]?.[['ru','es','zh','zh-TW','fa'].indexOf(lang())]??key}
+/* MOBILE_PALETTE */
 const bindings=[];
 function live(fn){bindings.push(fn);fn()}
 function caption(node,key){
@@ -515,6 +516,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.19.6',tr('Mobile color palette and updated presets.')],
   ['17.19.5',tr('AMOLED mode and additional desktop architectures.')],
   ['17.19.4',tr('New themes, day and night memory, improved tab closing.')],
   ['17.19.3',tr('Close, reopen, duplicate and find tabs. Compact mobile toolbar.')],

@@ -1,19 +1,42 @@
 <a name="top"></a>
 
-[Русский](./README.md) · [English](./README.en.md) · [Español](./README.es.md) · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md) · **فارسی**
+<p align="center">
+  <a href="./README.en.md">🇺🇸 English</a> •
+  <a href="./README.md">🇷🇺 Русский</a> •
+  <a href="./README.zh.md">🇨🇳 简体中文</a> •
+  <a href="./README.zh-TW.md">🇹🇼 繁體中文</a> •
+  <a href="./README.fa.md"><b>🇮🇷 فارسی</b></a> •
+  <a href="./README.es.md">🇪🇸 Español</a>
+</p>
 
-# Network Builder & INCY Tool
+<h1 align="center">⚡ Network Builder &amp; INCY Tool</h1>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/%D8%A8%D8%A7%D8%B2%20%DA%A9%D8%B1%D8%AF%D9%86%20%D8%AF%D8%B1%20%D9%85%D8%B1%D9%88%D8%B1%DA%AF%D8%B1-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="باز کردن در مرورگر"></a>
+  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%20%D9%86%D8%B3%D8%AE%D9%87-263244?style=for-the-badge&logo=github&logoColor=white" alt="دانلود نسخه"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=fa"><img src="https://img.shields.io/badge/%D9%86%D8%B5%D8%A8%20%D9%86%D9%85%D8%A7%DB%8C%D9%87-08795C?style=for-the-badge&logo=github&logoColor=white" alt="نصب نمایه"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%D9%86%D8%B3%D8%AE%D9%87" alt="نسخه"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D9%87%D8%A7" alt="دانلودها"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%D8%B3%D8%AA%D8%A7%D8%B1%D9%87%E2%80%8C%D9%87%D8%A7" alt="ستاره‌ها"></a>
+</p>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=fa">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=fa">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">همهٔ نسخه‌ها</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">گزارش خطا</a>
+</p>
+
+<p align="center">
+  <a href="#profiles">نمایه‌ها</a> · <a href="#start">شروع سریع</a> · <a href="#editor">‏ویرایش فایل</a> · <a href="#download">‏انتخاب فایل دانلود</a><br>
+  <a href="#formats">قالب‌ها</a> · <a href="#clients">برنامه‌ها</a> · <a href="#faq">پرسش‌ها</a> · <a href="#changes">‏به‌روزرسانی و داده‌ها</a> · <a href="#stars">⭐ تاریخچهٔ ستاره‌ها</a>
+</p>
 
 **پروفایل آمادهٔ JINXPIL می‌خواهید؟** [صفحهٔ پروفایل‌ها](https://jinxpil.github.io/flclash-converter/install.html?lang=fa) را باز کنید. برای کار با فایل‌های خودتان یا تغییر تنظیمات، یکی از ویرایشگرهای زیر را انتخاب کنید.
-
-**[دانلود برنامه‌ها](https://github.com/JINXPIL/flclash-converter/releases/latest)** · [پروفایل‌ها](#profiles) · [گزارش اشکال](https://github.com/JINXPIL/flclash-converter/issues/new)
 
 | باز کردن در مرورگر | کاربرد |
 | --- | --- |
 | **[Network Builder ↗](https://jinxpil.github.io/flclash-converter/)** | پیوندها یا فایل‌ها را ترکیب کنید، فهرست گره‌ها را بررسی کنید و برای FlClash خروجی YAML یا برای Xray خروجی JSON بگیرید. |
 | **[INCY Tool ↗](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)** | پروفایل INCY یا HAPP را باز کنید، JSON را ویرایش کنید و نتیجه را به صورت فایل یا پیوند ذخیره کنید. |
-
-[شروع سریع](#start) · [‏ویرایش فایل](#editor) · [‏انتخاب فایل دانلود](#download) · [قالب‌های ورودی](#formats) · [پرسش‌ها](#faq)
 
 ### تفاوت ابزارها
 
@@ -25,7 +48,21 @@
 
 <a name="profiles"></a>
 
-## چرا صفحهٔ پروفایل‌ها؟
+## کاربرد پیش‌تنظیم JINXPIL در INCY و Happ
+
+**پیش‌تنظیم مجموعه‌ای از قواعد آماده برای برنامه است.** اشتراک فهرست سرورها را فراهم می‌کند و پیش‌تنظیم مشخص می‌کند برنامه با درخواست‌های هر نشانی چه کند. هنگام تعویض گوشی یا استفاده از قواعد یکسان در INCY و Happ، لازم نیست تک‌تک نشانی‌ها را دوباره وارد کنید.
+
+| چه چیزی تغییر می‌کند | نمونه‌ای از پروفایل فعلی |
+| --- | --- |
+| شبکهٔ محلی | نشانی‌هایی مانند `localhost` و `home.arpa` مسیر مستقیم دارند. این گزینه برای باز کردن پنل مدیریت محلی کاربرد دارد. |
+| پالایش | برخی دامنه‌های تبلیغاتی مسدود می‌شوند. تبلیغاتی که از همان نشانی محتوای صفحه می‌آیند ممکن است همچنان نمایش داده شوند. |
+| DNS | پروفایل سرویس‌هایی را مشخص می‌کند که نام سایت را به نشانی IP تبدیل می‌کنند. این سرویس‌ها ممکن است با تنظیمات قبلی DNS متفاوت باشند. |
+
+**استفاده از پیش‌تنظیم اختیاری است.** اگر قواعد شخصی یا DNS محل کار دارید، ابتدا پروفایل فعلی را ذخیره و تنظیمات را مقایسه کنید. در صورت بروز مشکل نسخهٔ قبلی را بازگردانید. پیش‌تنظیم سرور ارائه نمی‌دهد و افزایش سرعت را تضمین نمی‌کند.
+
+**بررسی قواعد پیش از ورود** · [INCY JSON](./INCY/DEFAULT.json) · [Happ JSON](./HAPP/DEFAULT.json)
+
+### چرا صفحهٔ پروفایل‌ها؟
 
 با یک پیوند نام و تاریخ پروفایل را ببینید، برنامه را انتخاب کنید و از رایانه به گوشی بروید. اگر نویسنده پروفایل را در همان نشانی به‌روز کند، کافی است دوباره صفحه را باز کنید. پیش از ورود پروفایل تاریخ را بررسی کنید.
 
@@ -76,6 +113,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 ```
 
 </details>
+
+[↑ بازگشت به بالا](#top)
 
 <a name="start"></a>
 
@@ -145,10 +184,14 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 در اندروید با «اشتراک‌گذاری» متن یا فایل بفرستید. با × زبانه را ببندید و با ↶ کنار زبانه‌ها آخرین زبانهٔ بسته‌شده را باز کنید. سندهای باز به‌طور پیش‌فرض بدون رمزگذاری روی دستگاه ذخیره می‌شوند.
 
+در گوشی، **Aa** در پایین صفحه اندازهٔ متن، شکستن سطر و شماره‌گذاری را تنظیم می‌کند. **⛶** نوارها را پنهان می‌کند و **☰** حتی با صفحه‌کلید باز، فرمان‌ها و سندها را نشان می‌دهد.
+
 <p align="center">
 <a href="./media/builder-phone-fa.png"><img src="./media/builder-phone-fa.png" alt="Network Builder · گوشی · AMOLED" width="38%"></a>
 <a href="./media/incy-phone-fa.png"><img src="./media/incy-phone-fa.png" alt="INCY Tool · گوشی · Frutiger Aero" width="38%"></a>
 </p>
+
+[↑ بازگشت به بالا](#top)
 
 <a name="download"></a>
 
@@ -210,6 +253,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 | Hysteria2 | `hysteria2://` · `hy2://` |
 | Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
 
+<a name="clients"></a>
+
 <details>
 <summary><b>برنامه‌ها</b></summary>
 
@@ -220,6 +265,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 **🍏 نسخه iOS** · [v2RayTun](https://v2raytun.com/) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Karing](https://apps.apple.com/us/app/karing/id6472431552) · [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968) · [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) · [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475) · [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 
 </details>
+
+[↑ بازگشت به بالا](#top)
 
 <a name="faq"></a>
 
@@ -246,6 +293,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 </details>
 
+<a name="changes"></a>
+
 ## ‏به‌روزرسانی و داده‌ها
 
 ‏**پیش از به‌روزرسانی** سندهای مهم را در فایل ذخیره کنید. نسخهٔ جدید را روی نسخهٔ قبلی نصب کنید. حذف برنامه یا پاک کردن داده‌های سایت ممکن است پیش‌نویس‌ها و تاریخچهٔ محلی را حذف کند.
@@ -255,6 +304,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 ‏**حریم خصوصی.** مرورگر متن را روی دستگاه پردازش می‌کند. بررسی به‌روزرسانی به GitHub و دانلود و آزمایش گره‌ها به سرورهای مربوط متصل می‌شود. برای تشخیص کشور، نشانی گره به GeoJS فرستاده می‌شود. کلیدها، پیوندهای خصوصی و کدهای QR را از گزارش اشکال حذف کنید.
 
 [JINXPIL](https://github.com/JINXPIL) · [تاریخچهٔ نسخه‌ها](https://github.com/JINXPIL/flclash-converter/releases) · [راهنمای انتشار](./RELEASING.md)
+
+<a name="stars"></a>
 
 ## ⭐ تاریخچهٔ ستاره‌ها
 

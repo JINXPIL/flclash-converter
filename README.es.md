@@ -1,19 +1,42 @@
 <a name="top"></a>
 
-[Русский](./README.md) · [English](./README.en.md) · **Español** · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md) · [فارسی](./README.fa.md)
+<p align="center">
+  <a href="./README.en.md">🇺🇸 English</a> •
+  <a href="./README.md">🇷🇺 Русский</a> •
+  <a href="./README.zh.md">🇨🇳 简体中文</a> •
+  <a href="./README.zh-TW.md">🇹🇼 繁體中文</a> •
+  <a href="./README.fa.md">🇮🇷 فارسی</a> •
+  <a href="./README.es.md"><b>🇪🇸 Español</b></a>
+</p>
 
-# Network Builder & INCY Tool
+<h1 align="center">⚡ Network Builder &amp; INCY Tool</h1>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/Abrir%20en%20el%20navegador-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir en el navegador"></a>
+  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/Descargar%20versi%C3%B3n-263244?style=for-the-badge&logo=github&logoColor=white" alt="Descargar versión"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=es"><img src="https://img.shields.io/badge/Instalar%20perfil-08795C?style=for-the-badge&logo=github&logoColor=white" alt="Instalar perfil"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=Versi%C3%B3n" alt="Versión"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=Descargas" alt="Descargas"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=Estrellas" alt="Estrellas"></a>
+</p>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=es">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=es">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">Todas las versiones</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">Informar de un error</a>
+</p>
+
+<p align="center">
+  <a href="#profiles">Perfiles</a> · <a href="#start">Primeros pasos</a> · <a href="#editor">Editar un archivo</a> · <a href="#download">Qué archivo descargar</a><br>
+  <a href="#formats">Formatos</a> · <a href="#clients">Aplicaciones</a> · <a href="#faq">Preguntas</a> · <a href="#changes">Actualizaciones y datos</a> · <a href="#stars">⭐ Historial de estrellas</a>
+</p>
 
 **¿Buscas un perfil de JINXPIL listo para usar?** Abre la [página de perfiles](https://jinxpil.github.io/flclash-converter/install.html?lang=es). Si tienes archivos propios o quieres cambiar ajustes, elige un editor.
-
-**[Descargar aplicaciones](https://github.com/JINXPIL/flclash-converter/releases/latest)** · [Perfiles](#profiles) · [Informar de un error](https://github.com/JINXPIL/flclash-converter/issues/new)
 
 | Abrir en el navegador | Cuándo usarla |
 | --- | --- |
 | **[Network Builder ↗](https://jinxpil.github.io/flclash-converter/)** | Combina enlaces o archivos, revisa los nodos y exporta YAML para FlClash o JSON para Xray. |
 | **[INCY Tool ↗](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)** | Abre un perfil de INCY o HAPP, edita el JSON y guarda un archivo o enlace. |
-
-[Primeros pasos](#start) · [Editar un archivo](#editor) · [Qué archivo descargar](#download) · [Formatos de entrada](#formats) · [Preguntas](#faq)
 
 ### En qué se diferencian las herramientas
 
@@ -25,7 +48,21 @@ Un nodo es una entrada de servidor. Una suscripción es una URL desde la que el 
 
 <a name="profiles"></a>
 
-## ¿Para qué sirve la página de perfiles?
+## Qué aporta el preajuste de JINXPIL a INCY y Happ
+
+**Un preajuste reúne las reglas del cliente.** La suscripción proporciona la lista de servidores. El preajuste define cómo trata la aplicación las solicitudes a distintas direcciones. Sirve para trasladar tus ajustes a otro móvil o usar las mismas reglas en INCY y Happ sin introducir cada dirección a mano.
+
+| Qué cambia | Ejemplo del perfil actual |
+| --- | --- |
+| Red local | Direcciones como `localhost` y `home.arpa` usan una ruta directa, útil para acceder a un panel local. |
+| Filtrado | Se bloquean algunos dominios publicitarios. Los anuncios que comparten dirección con el contenido pueden seguir apareciendo. |
+| DNS | El perfil define qué servicios traducen los nombres de los sitios en direcciones IP. Pueden diferir de tu configuración DNS anterior. |
+
+**El preajuste es opcional.** Si usas reglas propias o el DNS de tu empresa, guarda tu perfil actual y compara los ajustes. Si algo falla, restaura la copia. El preajuste no proporciona un servidor ni garantiza mayor velocidad.
+
+**Revisar las reglas antes de importar** · [INCY JSON](./INCY/DEFAULT.json) · [Happ JSON](./HAPP/DEFAULT.json)
+
+### ¿Para qué sirve la página de perfiles?
 
 Un solo enlace permite consultar el nombre y la fecha del perfil, elegir la aplicación y pasar del ordenador al móvil. Si el autor actualiza el perfil en la misma dirección, vuelve a abrirla sin buscar otro adjunto en el chat. Comprueba la fecha antes de importar.
 
@@ -76,6 +113,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 ```
 
 </details>
+
+[↑ Volver arriba](#top)
 
 <a name="start"></a>
 
@@ -145,10 +184,14 @@ Pulsa el porcentaje o **Aa**. **Sitio de escritorio** ajusta la página ancha a 
 
 En Android, usa Compartir para enviar texto o un archivo. Pulsa × en la pestaña para cerrarla o ↶ junto a las pestañas para recuperar la última cerrada. Por defecto, los documentos abiertos se guardan localmente sin cifrar.
 
+En el móvil, **Aa** permite ajustar el tamaño, el ajuste de línea y la numeración. **⛶** oculta las barras y **☰** muestra los comandos y documentos incluso con el teclado abierto.
+
 <p align="center">
 <a href="./media/builder-phone-es.png"><img src="./media/builder-phone-es.png" alt="Network Builder · Móvil · AMOLED" width="38%"></a>
 <a href="./media/incy-phone-es.png"><img src="./media/incy-phone-es.png" alt="INCY Tool · Móvil · Frutiger Aero" width="38%"></a>
 </p>
+
+[↑ Volver arriba](#top)
 
 <a name="download"></a>
 
@@ -210,6 +253,8 @@ Los perfiles JSON, los archivos DEEPLINK, las configuraciones de Mihomo y el có
 | Hysteria2 | `hysteria2://` · `hy2://` |
 | Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
 
+<a name="clients"></a>
+
 <details>
 <summary><b>Aplicaciones</b></summary>
 
@@ -220,6 +265,8 @@ Los perfiles JSON, los archivos DEEPLINK, las configuraciones de Mihomo y el có
 **🍏 iOS** · [v2RayTun](https://v2raytun.com/) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Karing](https://apps.apple.com/us/app/karing/id6472431552) · [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968) · [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) · [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475) · [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 
 </details>
+
+[↑ Volver arriba](#top)
 
 <a name="faq"></a>
 
@@ -246,6 +293,8 @@ Algunos servidores ignoran las solicitudes del navegador. Prueba el nodo en tu a
 
 </details>
 
+<a name="changes"></a>
+
 ## Actualizaciones y datos
 
 **Antes de actualizar**, exporta los documentos importantes. Instala la nueva versión sobre la anterior. Desinstalar la aplicación o borrar los datos del sitio puede eliminar los borradores y el historial locales.
@@ -255,6 +304,8 @@ Algunos servidores ignoran las solicitudes del navegador. Prueba el nodo en tu a
 **Privacidad.** El navegador procesa el texto localmente. Las actualizaciones consultan GitHub. Las descargas y pruebas de nodos contactan con los servidores correspondientes. Al identificar el país se envía la dirección del nodo a GeoJS. Oculta claves, enlaces privados y códigos QR en los informes de errores.
 
 [JINXPIL](https://github.com/JINXPIL) · [Historial de versiones](https://github.com/JINXPIL/flclash-converter/releases) · [Guía de publicación](./RELEASING.md)
+
+<a name="stars"></a>
 
 ## ⭐ Historial de estrellas
 
