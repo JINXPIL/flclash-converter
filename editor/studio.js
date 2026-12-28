@@ -74,14 +74,38 @@ function settings(){try{localStorage.setItem(key+'.prefs',JSON.stringify(prefs))
 const inkIdle=make(document.createElement('div'),'label','','inkIdle');
 const idleBox=make(inkIdle,'input');idleBox.type='checkbox';idleBox.checked=!!prefs.inkIdle;
 const idleCaption=make(inkIdle,'span');
-live(()=>idleCaption.textContent=tr('Dim after 90 seconds of inactivity'));
+live(()=>idleCaption.textContent=lang()==='en'?'AMOLED · Dim after 90 seconds, black screen after 3 minutes idle. Tap to resume.':tr('Dim after 90 seconds of inactivity'));
 document.querySelector(builder?'.builder-presets':'#themesGrid').after(inkIdle);
-const idleEvents=['pointerdown','pointermove','keydown','input','wheel','touchstart','scroll','focusin'];
-let idleTimer,watching=false;
+const idleEvents=['pointerdown','pointermove','keydown','input','wheel','touchstart','scroll','focusin','compositionend'];
+const shield=make(document.body,'dialog');
+shield.id='inkShield';
+live(()=>shield.ariaLabel=tr('AMOLED · Tap to resume'));
+let idleTimer,watching=false,previousFocus,holding=false;
+document.addEventListener('pointerdown',()=>holding=true,true);
+for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,()=>{holding=false},true);
+function resume(event){
+ if(event){event.preventDefault();event.stopImmediatePropagation()}
+ if(shield.open){
+  shield.close();previousFocus?.focus?.({preventScroll:true});previousFocus=null;
+ }
+ wake();
+}
+shield.onclick=shield.oncancel=resume;
+shield.onkeydown=e=>{if(!e.repeat)resume(e)};
+function protect(){
+ if(!watching||document.hidden)return;
+ if(holding)return wake();
+ previousFocus=document.activeElement;
+ shield.showModal();
+ document.documentElement.classList.add('inkRest');
+ idleTimer=setTimeout(()=>shield.classList.add('blackout'),90000);
+}
 function wake(){
+ if(shield.open)return;
  clearTimeout(idleTimer);
  document.documentElement.classList.remove('inkRest');
- if(watching&&!document.hidden)idleTimer=setTimeout(()=>document.documentElement.classList.add('inkRest'),90000);
+ shield.classList.remove('blackout');
+ if(watching&&!document.hidden)idleTimer=setTimeout(protect,90000);
 }
 function monitorIdle(){
  const enabled=!!prefs.inkIdle&&document.documentElement.dataset.skin==='ink';
@@ -92,7 +116,8 @@ function monitorIdle(){
      else document.removeEventListener(action,wake,true);
    }
  }
- wake();
+ if(!enabled&&shield.open)resume();
+ else wake();
 }
 idleBox.onchange=()=>{prefs.inkIdle=idleBox.checked;settings();monitorIdle()};
 document.addEventListener('visibilitychange',monitorIdle);
@@ -126,7 +151,7 @@ function persist(){
  clearTimeout(delay);
  if(!enabled()||!dirty)return;
  dirty=false;
- const rows=docs.map(d=>({name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode,edited:!!d.edited}));
+ const rows=docs.map(d=>({id:d.id,name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode,edited:!!d.edited}));
  const data={date:Date.now(),rows,active:docs.indexOf(current)};
  store('readwrite',s=>{
    if(!rows.length)return s.delete('current');
@@ -279,10 +304,10 @@ function select(d){
 function add(text='',name='',mode='',cursor,edited=false,defer=false){
  let n=++serial;
  while(!name&&docs.some(d=>d.name.startsWith(tr('Document ')+n+'.')))n=++serial;
- if(!mode)mode=/\.json$/i.test(name)?'JSON':/\.ya?ml$/i.test(name)?'YAML':/^\s*[{[]/.test(text)?'JSON':/\.txt$/i.test(name)?'TXT':builder?'YAML':'JSON';
+ if(!mode)mode=detect(name,text);
  text=text.replace(/^\uFEFF/,'');
  if(!name)name=tr('Document ')+n+'.'+mode.toLowerCase();
- const d={name,mode,edited,initialEdit:edited,doc:new CodeMirror.Doc(text,modeFor(mode))};
+ const d={id:uid(),name,mode,edited,initialEdit:edited,doc:new CodeMirror.Doc(text,modeFor(mode))};
  d.generation=d.doc.changeGeneration();
  if(docs.length===1&&docs[0].placeholder&&!docs[0].edited)docs.pop();
  docs.push(d);if(cursor)d.doc.setCursor(cursor);if(!defer)select(d);
@@ -294,11 +319,12 @@ async function open(incoming){
  if(!restored){
    restored=true;ready=Promise.resolve(null);
    if(data?.rows?.length){
-     for(const r of data.rows)add(r.text,r.name,r.mode,r.cursor,r.edited!==false,true);
+     for(const r of data.rows){add(r.text,r.name,r.mode,r.cursor,r.edited!==false,true);if(r.id)docs.at(-1).id=r.id}
      select(docs[data.active]||docs[0]);report(tr('Restored tabs from ')+dateText(data.date));
    }
  }
  if(incoming?.length){
+   if(current)checkpoint(false,tr('Open'));
    for(const r of incoming)add(r.text,r.name,r.mode,r.cursor,r.edited??false,true);
    select(docs[docs.length-1]);
  }
@@ -308,9 +334,10 @@ async function open(incoming){
 function leave(){persist();modal.close()}
 modal.onclose=()=>{view.hidden=true;scale.setAttribute('aria-expanded','false');document.body.classList.remove('studioOpen');persist()};
 function sheet(title){
+ menu.dispatchEvent(new Event("reset-view"));
  menu.dataset.screen="";
  menu.replaceChildren();const bar=make(menu,'div','','bar');make(bar,'strong',title);
- btn(bar,'✕',()=>menu.close(),tr('Close'));if(!menu.open)menu.showModal();
+ menu.oncancel=null;btn(bar,'✕',()=>menu.close(),tr('Close'));if(!menu.open)menu.showModal();
 }
 function confirmAction(title,text,run){
  sheet(title);make(menu,'p',text);
@@ -318,16 +345,8 @@ function confirmAction(title,text,run){
  btn(menu,tr('Confirm'),()=>{menu.close();run()});
 }
 function apply(){
- const text=cm.getValue(),old=hostText();
- const commit=()=>{
-  if(hostText()!==old||cm.getValue()!==text)return report(tr('Text changed. Retry.'),true);
-  if(builder)restoreOutputText(text);else{saveEdState(old);host.value=text;saveEdState(text)}
-  host.dispatchEvent(new Event('input',{bubbles:true}));
-  if(!builder){linter();refreshLinks()}
-  leave();
- };
- if(text===old)return leave();
- confirmAction(tr('Apply document?'),tr('Replace main editor text with ')+'⁨'+current.name+'⁩'+(lang()==='fa'?'؟':lang().startsWith('zh')?'？':'?'),commit);
+ if(cm.getValue()===hostText())return leave();
+ review();
 }
 const picker=make(modal,'input');picker.type='file';picker.multiple=true;picker.hidden=true;picker.accept='.json,.yml,.yaml,.txt,.conf,text/plain';
 const unreadable=()=>report(tr('Cannot open UTF-8 text file up to 5 MB.'),true);
@@ -337,12 +356,15 @@ picker.onchange=async()=>{
    if(f.size>5242880)throw Error();
    const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
    if(text.includes('\0'))throw Error();
-   add(text,f.name);
+   if(await preflight(f.name,text,f.size)){
+    checkpoint(false,tr('Open'));add(text,f.name);
+   }
  }catch{bad=true}
  if(bad)unreadable();
 };
-async function save(){
- const name=current.name.replace(/[\\/:*?"<>|]/g,'_'),text=cm.getValue();
+async function save(filename,text){
+ if(typeof filename!=='string'){filename=current.name;text=cm.getValue()}
+ const name=filename.replace(/[\\/:*?"<>|]/g,'_');
  try{
   if(!builder)return await saveFile(name,text);
   const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
@@ -393,6 +415,7 @@ function replaceAll(){
  const value=replacement.value,doc=current,gen=cm.changeGeneration();
  confirmAction(tr('Replace all?'),term.value+' → '+value+' · '+hits.length,()=>{
   if(doc!==current||!cm.isClean(gen))return;
+  checkpoint(false,tr('Replace all?'));
   cm.operation(()=>{for(const r of hits.reverse())cm.replaceRange(value,r.a,r.b,'studio-replace')});
   report(tr('Replaced · ')+hits.length);
  });
@@ -418,34 +441,11 @@ function go(n,col=0){
 const gotoButton=btn(jump,'↵',()=>{report();go(+line.value)});const closeJump=btn(jump,'✕',()=>jump.hidden=true);
 line.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go(+line.value)}};
 function navigate(){search.hidden=true;jump.hidden=false;line.max=cm.lineCount();line.value=cm.getCursor().line+1;line.focus();line.select()}
-function validate(){
- const text=cm.getValue(),json=current.mode==='JSON';
- if(current.mode==='TXT')return report(tr('Choose JSON or YAML to validate.'));
- try{
-  if(json)JSON.parse(text);
-  else jsyaml.load(text,{schema:jsyaml.JSON_SCHEMA});
-  report('✓ '+current.mode+' · '+tr('Valid syntax'));
- }catch(err){
-  let row=err.mark?.line,col=err.mark?.column;
-  if(json){
-   const match=err.message.match(/position (\d+)/i);
-   const prefix=text.slice(0,match?Number(match[1]):text.length).split('\n');
-   row=prefix.length-1;col=prefix.at(-1).length;
-  }
-  row=Math.min(row??0,cm.lastLine());col=Math.min(col??0,cm.getLine(row).length);
-  go(row+1,col);
-  const msg=err.reason||err.message;
-  const help=json?(/property|double-quoted/i.test(msg)?tr('Quote keys and remove trailing commas.'):
-    /colon|':'/.test(msg)?tr('Put a colon after the key.'):
-    tr('Check commas between values, quotes and matching brackets.')):
-    /duplicat/i.test(msg)?tr('Rename the duplicate key.'):tr('Check indentation and spaces after colons.');
-  report((row+1)+':'+(col+1)+' · '+help,true,msg.slice(0,160));
- }
-}
+/* SAFETY */
 const actions=()=>[
  ['new','＋ '+tr('New'),()=>add(),'Alt+N'],
  ['open',tr('Open'),()=>picker.click(),'Ctrl+O'],
- ['import',tr('From editor'),()=>add(hostText())],
+ ['import',tr('From editor'),()=>{checkpoint(false,tr('From editor'));add(hostText())}],
  ['save',tr('Save as'),save,'Ctrl+S'],
  ['search',tr('Find & replace'),showSearch,'Ctrl+F'],
  ['goto',tr('Go to'),navigate,'Ctrl+G'],
@@ -454,6 +454,13 @@ const actions=()=>[
  ['expand',tr('Unfold'),()=>cm.execCommand('unfoldAll')],
  ['undo','↶',()=>cm.undo(),'Ctrl+Z'],['redo','↷',()=>cm.redo(),'Ctrl+Y'],
  ['close',tr('Close tab'),()=>closeDoc(),'Alt+W']
+];
+const safetyCommands=()=>[
+ ['compare',tr('Compare'),()=>review()],
+ ['pretty',tr('Format document'),pretty],
+ ['checkpoint',tr('Backups'),manager],
+ ['rollback',tr('Roll back'),async()=>{await recent().catch(()=>{});if(copies.length)await withText(copies[0],restorePoint);else report(tr('No backup yet'))}],
+ ['status',tr('App status'),statusCenter]
 ];
 function actionText(id,title){return id==='undo'?tr('Undo'):id==='redo'?tr('Redo'):title}
 function toolbar(){
@@ -478,6 +485,7 @@ function toolbar(){
 function options(){
  sheet(tr('Tools'));menu.dataset.screen='options';
  btn(menu,tr('About'),about);
+ btn(menu,tr('Backups'),manager);btn(menu,tr('App status'),statusCenter);
  const option=(id,title,run)=>{
   check(menu,title,prefs[id],v=>{prefs[id]=v;settings();run(v)});
  };
@@ -488,7 +496,7 @@ function options(){
  option('eco',tr('Low resource mode'),appearance);
  if(!privateLink){
   option('backup',tr('Local backups'),v=>{
-   if(v)changed();else{clearTimeout(delay);dirty=false;storage.textContent=tr('Backups off')}
+   resetUndo();copies=[];if(v)changed();else{clearTimeout(delay);dirty=false;storage.textContent=tr('Backups off')}
   });
   make(menu,'p',tr('Tabs are stored unencrypted on this device. Closing this window keeps tabs open.'));
   btn(menu,tr('Previous backup'),async()=>{
@@ -499,7 +507,7 @@ function options(){
     }catch{failed()}
   });
   btn(menu,tr('Clear backups'),()=>confirmAction(tr('Clear backups?'),tr('Tab autosave will be disabled.'),async()=>{
-    prefs.backup=false;settings();dirty=false;clearTimeout(delay);
+    prefs.backup=false;resetUndo();copies=[];settings();dirty=false;clearTimeout(delay);
     try{await store('readwrite',s=>s.clear());storage.textContent=tr('Backups off')}catch{failed()}
   }));
  }
@@ -516,6 +524,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.20.0',tr('Compare')+' · '+tr('Backups')+' · '+tr('App status')],
   ['17.19.6',tr('Mobile color palette and updated presets.')],
   ['17.19.5',tr('AMOLED mode and additional desktop architectures.')],
   ['17.19.4',tr('New themes, day and night memory, improved tab closing.')],
@@ -535,7 +544,7 @@ const commands=btn(header,'☰',()=>{
  sheet(tr('All commands'));
  btn(menu,tr('Tabs')+' · '+docs.length,listTabs);
  if(closed.length)btn(menu,tr('Reopen closed tab'),()=>{menu.close();undoClose()});
- for(const [id,title,run] of actions())btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
+ for(const [id,title,run] of [...actions(),...safetyCommands()])btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
  btn(menu,tr('Rename'),()=>rename());
 },tr('All commands'));
 const format=caption(make(header,'select'),'Format');
@@ -633,10 +642,13 @@ modal.onkeydown=menu.onkeydown=e=>e.stopPropagation();
 async function receive(files){
  if(!Array.isArray(files)||!files.length)return;
  const valid=files.filter(f=>typeof f?.text==='string'&&typeof f.name==='string'&&f.text.length<=5242880&&!f.text.includes('\0'));
- await open(valid.length?valid:null);
+ const accepted=[];
+ for(const f of valid)if(await preflight(f.name,f.text))accepted.push(f);
+ if(accepted.length||!valid.length)await open(accepted);
  if(valid.length!==files.length)unreadable();
 }
 if(location.hostname==='appassets.androidplatform.net')window.addEventListener('message',e=>{
+ if(!e.source&&/^update:(current|ready|error)$/.test(e.data)){checked(e.data.slice(7));return}
  if((e.source&&e.source!==window)||typeof e.data!=='string'||!e.data.startsWith('studio:'))return;
  try{receive(JSON.parse(e.data.slice(7)))}catch{unreadable()}
 });
@@ -670,13 +682,16 @@ window.bindWebUpdate=(read,restore,warn)=>{
    try{
      const options={cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'};
      const response=await fetch('./sw.js',options);
-     if(!response.ok)return;
+     if(!response.ok)return checked('error');
      const next=(await response.text()).match(/cacheName\s*=\s*prefix\s*\+\s*'(\d+\.\d+\.\d+)-/)?.[1];
-     if(!next||next===offered||next.localeCompare(version,'en',{numeric:true})<=0)return;
+     if(!next)return checked('error');
+     if(next.localeCompare(version,'en',{numeric:true})<=0)return checked('current');
+     if(next===offered)return;
+     checked('pending');
      // Only offer the update when the corresponding HTML is also live.
      const html=await fetch('./'+page,{...options,cache:'reload'});
      if(!html.ok||!(await html.text()).includes('<title>'+app+' v'+next+' · JINXPIL</title>'))return;
-     offered=next;
+     checked('ready');offered=next;
      const bar=make(document.body,'aside','','webUpdate');
      bar.setAttribute('role','status');
      const label=make(bar,'strong');
@@ -685,7 +700,7 @@ window.bindWebUpdate=(read,restore,warn)=>{
        try{
          const state={date:Date.now(),path:location.pathname,workspace:read()};
          if(restored){
-           state.rows=docs.map(d=>({name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode,edited:!!d.edited}));
+           state.rows=docs.map(d=>({id:d.id,name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode,edited:!!d.edited}));
            state.active=docs.indexOf(current);
          }
          sessionStorage.setItem(slot,JSON.stringify(state));
@@ -697,7 +712,7 @@ window.bindWebUpdate=(read,restore,warn)=>{
        later.textContent=later.title=later.ariaLabel=tr('Later');
        apply.textContent=apply.title=apply.ariaLabel=tr('Update now');
      });
-   }catch{/* Offline or Pages is being rebuilt. Retry when the app returns. */}
+   }catch{checked('error');/* Offline or Pages is being rebuilt. Retry when the app returns. */}
    finally{busy=false}
  }
  checkVersion();

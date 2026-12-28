@@ -27,9 +27,16 @@ const assert=require('node:assert/strict');
    if(process.env.PREVIEW)await p.screenshot({path:'../amoled-'+file+'.png'});
    await p.tap('#studioBtn');
    await black('#studio');await black('#studio .CodeMirror');await black('#studio .CodeMirror-gutters');
+   await p.clock.runFor(500);
    const dim=()=>p.evaluate(()=>document.documentElement.classList.contains('inkRest'));
    await p.clock.fastForward(91000);assert(await dim());
-   await p.tap('.tabCount');assert(!await dim());await black('#studioMenu');
+   await p.clock.fastForward(91000);await black('#inkShield');
+   const target=await p.locator('.tabCount').boundingBox();
+   await p.touchscreen.tap(target.x+10,target.y+10);
+   assert(!await dim());assert(!await p.isVisible('#studioMenu'));
+   await p.clock.fastForward(91000);assert(await dim());
+   await p.keyboard.press('Escape');assert(!await dim());assert(await p.isVisible('#studio'));
+   await p.tap('.tabCount');await black('#studioMenu');
    await p.tap('#studioMenu .bar button');
    for(const [width,height] of [[320,680],[768,1024],[900,390],[1440,900]]){
     await p.setViewportSize({width,height});

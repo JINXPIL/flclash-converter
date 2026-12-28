@@ -1,0 +1,29 @@
+#studioMenu .metrics{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.35fr);gap:8px;padding:12px;background:var(--raised);border-radius:12px;margin:12px 0}
+#studioMenu .metrics b{text-align:end;color:var(--brand);font-variant-numeric:tabular-nums}
+#studioMenu .point{padding:10px 0;border-top:1px solid var(--line)}
+#studioMenu .point input[type=text],#studioMenu textarea{width:100%;box-sizing:border-box}
+#studioMenu button.accept{background:var(--brand);color:var(--paper)}
+#studioMenu[data-screen=split][open]{display:flex;flex-direction:column;width:98vw;max-width:none;height:95dvh;max-height:95dvh;padding:8px}
+#studioMenu .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:0;flex:1;direction:ltr}
+#studioMenu .pair>div{display:flex;flex-direction:column;min-height:0}
+#studioMenu .pair strong{padding:6px;background:var(--raised)}
+#studioMenu .CodeMirror{flex:1;min-height:0;font:14px/1.5 monospace;background:var(--paper);color:var(--ink)}
+#studioMenu .CodeMirror pre{font:inherit;color:inherit;background:transparent}
+#studioMenu .CodeMirror-gutters{background:var(--raised);border-color:var(--line)}
+#studioMenu .CodeMirror-linenumber{color:var(--muted)}
+#studioMenu .CodeMirror-cursor{border-color:var(--brand)}
+#studioMenu .CodeMirror pre.minus{background:#ff525238;box-shadow:inset 3px 0 #f55}
+#studioMenu .CodeMirror pre.plus{background:#27d99838;box-shadow:inset 3px 0 #2ab982}
+#studioMenu .bar button.flip{display:none}
+@media(max-width:720px){
+ #studioMenu .pair{grid-template-columns:minmax(0,1fr)}
+ #studioMenu .bar button.flip{display:inline-flex}
+ #studioMenu .pair[data-side="1"]>div:first-child,#studioMenu .pair[data-side="0"]>div:last-child{display:none}
+ #studioMenu .point button,#studioMenu .bar button.flip{min-height:44px}
+}
+#mainRollback[hidden]{display:none!important}
+#studioMenu .reviewButtons{display:flex;flex-wrap:wrap;gap:6px}
+#studioMenu .reviewButtons button{flex:1;min-height:42px}
+#studioMenu .reviewButtons button.accept:hover{color:var(--paper);filter:brightness(.93)}
+#studioMenu .point button{margin:3px}
+#studioMenu .metrics b.invalid{color:var(--warn)}

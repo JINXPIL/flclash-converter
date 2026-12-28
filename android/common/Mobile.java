@@ -72,6 +72,13 @@ public final class Mobile {
     }
 
 
+    private final WebView view;
+    private void updateStatus(String state){
+        activity.runOnUiThread(()->{
+            if(alive())view.postWebMessage(new android.webkit.WebMessage("update:"+state),
+                Uri.parse("https://appassets.androidplatform.net"));
+        });
+    }
     private final Activity activity;
     private final FrameLayout frame;
     private boolean full, busy;
@@ -85,7 +92,7 @@ public final class Mobile {
     private static final int MAX=64*1024*1024;
 
     public Mobile(Activity a, WebView web) {
-        activity=a;
+        activity=a;view=web;
         Window window=a.getWindow();
         originalStatus=window.getStatusBarColor();
         originalNavigation=window.getNavigationBarColor();
@@ -241,7 +248,7 @@ public final class Mobile {
                release.getBoolean("draft")||release.getBoolean("prerelease"))throw new IOException();
             String[] v=tag.substring(1).split("\\.");
             int next=Integer.parseInt(v[0])*10000+Integer.parseInt(v[1])*100+(v.length>2?Integer.parseInt(v[2]):0);
-            if(next<=code(installed)){message(words[1]+" · "+installed.versionName);return;}
+            if(next<=code(installed)){updateStatus("current");message(words[1]+" · "+installed.versionName);return;}
             String name=(installed.packageName.equals("io.github.jinxpil.incytool")?"INCY-Tool-":"Network-Builder-")+tag.substring(1)+".apk";
             JSONArray assets=release.getJSONArray("assets");
             for(int i=0;i<assets.length();i++){
@@ -252,6 +259,7 @@ public final class Mobile {
                 if(!digest.matches("sha256:[0-9a-f]{64}")||size<=0||size>MAX)throw new IOException();
                 String url="https://github.com/"+REPO+"/releases/download/"+tag+"/"+name;
                 if(!url.equals(asset.getString("browser_download_url")))throw new IOException();
+                updateStatus("ready");
                 activity.runOnUiThread(()->{
                     if(!alive())return;
                     dismiss();
@@ -264,7 +272,7 @@ public final class Mobile {
                 return;
             }
             throw new IOException();
-        }catch(Exception e){message(words[8]);}
+        }catch(Exception e){updateStatus("error");message(words[8]);}
     }
     private void download(String url,String tag,int next,PackageInfo installed,String digest,long size){
         File file=null;
