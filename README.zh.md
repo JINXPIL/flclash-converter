@@ -1,19 +1,42 @@
 <a name="top"></a>
 
-[Русский](./README.md) · [English](./README.en.md) · [Español](./README.es.md) · **简体中文** · [繁體中文](./README.zh-TW.md) · [فارسی](./README.fa.md)
+<p align="center">
+  <a href="./README.en.md">🇺🇸 English</a> •
+  <a href="./README.md">🇷🇺 Русский</a> •
+  <a href="./README.zh.md"><b>🇨🇳 简体中文</b></a> •
+  <a href="./README.zh-TW.md">🇹🇼 繁體中文</a> •
+  <a href="./README.fa.md">🇮🇷 فارسی</a> •
+  <a href="./README.es.md">🇪🇸 Español</a>
+</p>
 
-# Network Builder & INCY Tool
+<h1 align="center">⚡ Network Builder &amp; INCY Tool</h1>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/%E5%9C%A8%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E6%89%93%E5%BC%80-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="在浏览器中打开"></a>
+  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E7%89%88%E6%9C%AC-263244?style=for-the-badge&logo=github&logoColor=white" alt="下载版本"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=zh-CN"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE-08795C?style=for-the-badge&logo=github&logoColor=white" alt="安装配置"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=%E7%89%88%E6%9C%AC" alt="版本"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0" alt="下载次数"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=%E6%98%9F%E6%A0%87" alt="星标"></a>
+</p>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=zh-CN">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=zh-CN">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">所有版本</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">报告问题</a>
+</p>
+
+<p align="center">
+  <a href="#profiles">配置</a> · <a href="#start">快速上手</a> · <a href="#editor">编辑文件</a> · <a href="#download">选择下载文件</a><br>
+  <a href="#formats">格式</a> · <a href="#clients">客户端</a> · <a href="#faq">常见问题</a> · <a href="#changes">更新与数据</a> · <a href="#stars">⭐ 星标历史</a>
+</p>
 
 **想直接使用 JINXPIL 的现成配置？** 打开[配置页面](https://jinxpil.github.io/flclash-converter/install.html?lang=zh-CN)。如果要处理自己的文件或更改设置，请选择下方的编辑器。
-
-**[下载应用](https://github.com/JINXPIL/flclash-converter/releases/latest)** · [配置文件](#profiles) · [报告问题](https://github.com/JINXPIL/flclash-converter/issues/new)
 
 | 在浏览器中打开 | 适用场景 |
 | --- | --- |
 | **[Network Builder ↗](https://jinxpil.github.io/flclash-converter/)** | 合并链接或文件，检查节点列表，导出 FlClash YAML 或 Xray JSON。 |
 | **[INCY Tool ↗](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)** | 打开 INCY 或 HAPP 配置，编辑 JSON 并保存为文件或链接。 |
-
-[快速上手](#start) · [编辑文件](#editor) · [选择下载文件](#download) · [支持的输入格式](#formats) · [常见问题](#faq)
 
 ### 工具之间有什么区别？
 
@@ -25,7 +48,21 @@
 
 <a name="profiles"></a>
 
-## 为什么使用配置页面？
+## JINXPIL 预设在 INCY 和 Happ 中的作用
+
+**预设是一组现成的客户端规则。** 订阅提供服务器列表，预设决定应用如何处理发往不同地址的请求。换手机或想在 INCY 和 Happ 中使用相同规则时，无需逐条输入地址。
+
+| 变化 | 当前配置示例 |
+| --- | --- |
+| 局域网 | 例如，`localhost` 和 `home.arpa` 使用直连规则，便于访问本地管理面板。 |
+| 过滤 | 规则会拦截部分广告域名。与网页内容共用地址的广告仍可能显示。 |
+| DNS | 预设指定将网站名称解析为 IP 地址的服务，可能与原来的 DNS 设置不同。 |
+
+**预设可选。** 如果有自定义规则或使用公司 DNS，请先保存当前配置并比较设置。遇到问题时恢复备份。预设不提供服务器，也不保证提速。
+
+**导入前查看规则** · [INCY JSON](./INCY/DEFAULT.json) · [Happ JSON](./HAPP/DEFAULT.json)
+
+### 为什么使用配置页面？
 
 通过一个链接就能查看配置名称和日期、选择应用，并从电脑切换到手机。如果作者在原地址更新配置，重新打开页面即可，无需在聊天记录里找新附件。导入前请核对日期。
 
@@ -76,6 +113,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 ```
 
 </details>
+
+[↑ 返回顶部](#top)
 
 <a name="start"></a>
 
@@ -145,10 +184,14 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 在 Android 上使用“分享”发送文本或文件。点标签页上的 × 关闭，点标签栏旁的 ↶ 重新打开上次关闭的标签页。默认情况下，打开的文档未经加密保存在本机。
 
+手机底部的 **Aa** 可调整字号、自动换行和行号。**⛶** 隐藏工具栏。键盘弹出时也可以用 **☰** 查看命令和文档。
+
 <p align="center">
 <a href="./media/builder-phone-zh-CN.png"><img src="./media/builder-phone-zh-CN.png" alt="Network Builder · 手机 · AMOLED" width="38%"></a>
 <a href="./media/incy-phone-zh-CN.png"><img src="./media/incy-phone-zh-CN.png" alt="INCY Tool · 手机 · Frutiger Aero" width="38%"></a>
 </p>
+
+[↑ 返回顶部](#top)
 
 <a name="download"></a>
 
@@ -210,6 +253,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 | Hysteria2 | `hysteria2://` · `hy2://` |
 | Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
 
+<a name="clients"></a>
+
 <details>
 <summary><b>客户端</b></summary>
 
@@ -220,6 +265,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 **🍏 iOS 端** · [v2RayTun](https://v2raytun.com/) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Karing](https://apps.apple.com/us/app/karing/id6472431552) · [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968) · [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) · [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475) · [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 
 </details>
+
+[↑ 返回顶部](#top)
 
 <a name="faq"></a>
 
@@ -246,6 +293,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 </details>
 
+<a name="changes"></a>
+
 ## 更新与数据
 
 **更新前**，请将重要文档导出为文件。直接覆盖安装。卸载应用或清除网站数据可能会删除本地草稿和历史记录。
@@ -255,6 +304,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 **隐私。** 浏览器在本地解析文本。检查更新会访问 GitHub，下载和测试节点会连接相应服务器。查询国家或地区时会将节点地址发送至 GeoJS。报告问题前，请移除密钥、私人链接和二维码。
 
 [JINXPIL](https://github.com/JINXPIL) · [历史版本](https://github.com/JINXPIL/flclash-converter/releases) · [发布指南](./RELEASING.md)
+
+<a name="stars"></a>
 
 ## ⭐ 星标历史
 

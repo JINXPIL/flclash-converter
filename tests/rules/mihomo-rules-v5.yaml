@@ -204,6 +204,7 @@ rule-providers:
     type: inline
     behavior: domain
     payload:
+      - '+.funpay.com'
       # --- Национальные зоны ---
       # Кириллический DOMAIN-SUFFIX,рф НЕ срабатывает (проверено на ядре 1.19.31):
       # в DNS/SNI домен приходит в punycode, поэтому только xn--.

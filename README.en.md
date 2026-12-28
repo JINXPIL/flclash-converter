@@ -1,19 +1,42 @@
 <a name="top"></a>
 
-[Русский](./README.md) · **English** · [Español](./README.es.md) · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md) · [فارسی](./README.fa.md)
+<p align="center">
+  <a href="./README.en.md"><b>🇺🇸 English</b></a> •
+  <a href="./README.md">🇷🇺 Русский</a> •
+  <a href="./README.zh.md">🇨🇳 简体中文</a> •
+  <a href="./README.zh-TW.md">🇹🇼 繁體中文</a> •
+  <a href="./README.fa.md">🇮🇷 فارسی</a> •
+  <a href="./README.es.md">🇪🇸 Español</a>
+</p>
 
-# Network Builder & INCY Tool
+<h1 align="center">⚡ Network Builder &amp; INCY Tool</h1>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/"><img src="https://img.shields.io/badge/Open%20in%20browser-155EEF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open in browser"></a>
+  <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/badge/Download%20release-263244?style=for-the-badge&logo=github&logoColor=white" alt="Download release"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/INCY_Tool.html"><img src="https://img.shields.io/badge/INCY%20Config%20Tool-7545C5?style=for-the-badge&logo=pwa&logoColor=white" alt="INCY Config Tool"></a>
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?lang=en"><img src="https://img.shields.io/badge/Install%20profile-08795C?style=for-the-badge&logo=github&logoColor=white" alt="Install profile"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JINXPIL/flclash-converter/releases"><img src="https://img.shields.io/github/v/release/JINXPIL/flclash-converter?style=flat-square&label=Release" alt="Release"></a> <a href="https://github.com/JINXPIL/flclash-converter/releases/latest"><img src="https://img.shields.io/github/downloads/JINXPIL/flclash-converter/total?style=flat-square&label=Downloads" alt="Downloads"></a> <a href="https://github.com/JINXPIL/flclash-converter/stargazers"><img src="https://img.shields.io/github/stars/JINXPIL/flclash-converter?style=flat-square&label=Stars" alt="Stars"></a>
+</p>
+
+<p align="center">
+  <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=en">INCY</a> · <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=en">Happ</a> · <a href="https://github.com/JINXPIL/flclash-converter/releases">All releases</a> · <a href="https://github.com/JINXPIL/flclash-converter/issues/new">Report a bug</a>
+</p>
+
+<p align="center">
+  <a href="#profiles">Profiles</a> · <a href="#start">Quick start</a> · <a href="#editor">Edit a file</a> · <a href="#download">Choose a download</a><br>
+  <a href="#formats">Formats</a> · <a href="#clients">Clients</a> · <a href="#faq">FAQ</a> · <a href="#changes">Updates and data</a> · <a href="#stars">⭐ Star history</a>
+</p>
 
 **Want a ready-made JINXPIL profile?** Open the [profiles page](https://jinxpil.github.io/flclash-converter/install.html?lang=en). To work with your own files or change settings, choose an editor below.
-
-**[Download apps](https://github.com/JINXPIL/flclash-converter/releases/latest)** · [Profiles](#profiles) · [Report a bug](https://github.com/JINXPIL/flclash-converter/issues/new)
 
 | Open in browser | Best for |
 | --- | --- |
 | **[Network Builder ↗](https://jinxpil.github.io/flclash-converter/)** | Combine links or files, review the node list and export FlClash YAML or Xray JSON. |
 | **[INCY Tool ↗](https://jinxpil.github.io/flclash-converter/INCY_Tool.html)** | Open an INCY or HAPP profile, edit its JSON and save a file or link. |
-
-[Quick start](#start) · [Edit a file](#editor) · [Choose a download](#download) · [Supported inputs](#formats) · [FAQ](#faq)
 
 ### How the tools differ
 
@@ -25,7 +48,21 @@ A node is one server entry. A subscription is a URL the client uses to fetch a l
 
 <a name="profiles"></a>
 
-## Why use the profiles page?
+## What the JINXPIL preset does for INCY and Happ
+
+**A preset is a set of client rules.** A subscription supplies a list of servers. The preset tells the app how to handle requests to different addresses. It helps you move familiar settings to a new phone or use the same rules in INCY and Happ without entering each address by hand.
+
+| What changes | Example from the current profile |
+| --- | --- |
+| Local network | Addresses such as `localhost` and `home.arpa` use a direct route. This is useful when opening a local dashboard. |
+| Filtering | Some advertising domains are blocked. Ads served from the same address as the page content may still appear. |
+| DNS | The preset specifies services that look up IP addresses for site names. These may differ from your previous DNS settings. |
+
+**The preset is optional.** If you have custom rules or use workplace DNS, save your current profile and compare settings first. Restore your copy if something stops working. A preset does not supply a server or guarantee faster speeds.
+
+**Review rules before import** · [INCY JSON](./INCY/DEFAULT.json) · [Happ JSON](./HAPP/DEFAULT.json)
+
+### Why use the profiles page?
 
 One link lets you check the profile name and date, choose an app and move from desktop to phone. When the author updates the same address, you can revisit it instead of searching old messages for a new attachment. Check the date before importing.
 
@@ -76,6 +113,8 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 ```
 
 </details>
+
+[↑ Back to top](#top)
 
 <a name="start"></a>
 
@@ -145,10 +184,14 @@ Click the percentage or **Aa**. **Desktop site** fits a wide page to the screen.
 
 On Android, use Share to send text or a file. Select × on a tab to close it or ↶ beside the tabs to reopen the last one. Open documents are stored locally without encryption by default.
 
+On a phone, **Aa** at the bottom controls text size, wrapping and line numbers. **⛶** hides the bars. **☰** opens commands and documents even when the keyboard is visible.
+
 <p align="center">
 <a href="./media/builder-phone-en.png"><img src="./media/builder-phone-en.png" alt="Network Builder · Phone · AMOLED" width="38%"></a>
 <a href="./media/incy-phone-en.png"><img src="./media/incy-phone-en.png" alt="INCY Tool · Phone · Frutiger Aero" width="38%"></a>
 </p>
+
+[↑ Back to top](#top)
 
 <a name="download"></a>
 
@@ -210,6 +253,8 @@ JSON profiles, DEEPLINK files, Mihomo configurations and the Tauri source archiv
 | Hysteria2 | `hysteria2://` · `hy2://` |
 | Shadowsocks / ShadowsocksR | `ss://` · `ssr://` |
 
+<a name="clients"></a>
+
 <details>
 <summary><b>Clients</b></summary>
 
@@ -220,6 +265,8 @@ JSON profiles, DEEPLINK files, Mihomo configurations and the Tauri source archiv
 **🍏 iOS** · [v2RayTun](https://v2raytun.com/) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Karing](https://apps.apple.com/us/app/karing/id6472431552) · [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968) · [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) · [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475) · [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 
 </details>
+
+[↑ Back to top](#top)
 
 <a name="faq"></a>
 
@@ -246,6 +293,8 @@ Some servers ignore browser requests. Check the node in your client before remov
 
 </details>
 
+<a name="changes"></a>
+
 ## Updates and data
 
 **Before updating**, export important documents to files. Install over the existing app. Uninstalling or clearing site data can erase local drafts and history.
@@ -255,6 +304,8 @@ Some servers ignore browser requests. Check the node in your client before remov
 **Privacy.** The browser parses text locally. Update checks contact GitHub. Downloads and node tests contact the relevant servers. Country lookup sends the node address to GeoJS. Remove keys, private links and QR codes from bug reports.
 
 [JINXPIL](https://github.com/JINXPIL) · [Release history](https://github.com/JINXPIL/flclash-converter/releases) · [Release guide](./RELEASING.md)
+
+<a name="stars"></a>
 
 ## ⭐ Star history
 
