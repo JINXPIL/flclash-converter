@@ -28,9 +28,9 @@ html[data-skin=ink] .CodeMirror-selected{background:#21425d}
 .inkIdle{display:none}
 html[data-skin=ink] .inkIdle{display:flex;align-items:center;gap:10px;min-height:44px;text-transform:none;font:14px/1.35 system-ui;color:#d9e3ed;margin:6px 0;cursor:pointer}
 html[data-skin=ink] .inkIdle input{appearance:auto;width:20px;height:20px;flex:none;margin:0;accent-color:#91c8ff}
-html[data-skin=ink].inkRest body::after,html[data-skin=ink].inkRest dialog[open]::after{
- content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:rgba(0,0,0,.58)
-}
+#inkShield[open]{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:rgba(0,0,0,.62);outline:0;cursor:pointer;touch-action:none;zoom:1}
+#inkShield::backdrop{background:transparent}
+#inkShield.blackout[open]{background:#000;cursor:none}
 @media (pointer:coarse){
  #studio .tabRail .tabClose,#studio .tabRail>button,#studio .foot button{min-width:44px;min-height:44px}
 }

@@ -28,7 +28,7 @@
 
 <p align="center">
   <a href="#profiles">設定檔</a> · <a href="#start">快速入門</a> · <a href="#editor">編輯檔案</a> · <a href="#download">選擇下載檔案</a><br>
-  <a href="#formats">格式</a> · <a href="#clients">用戶端</a> · <a href="#faq">常見問題</a> · <a href="#changes">更新與資料</a> · <a href="#stars">⭐ 星號歷程</a>
+  <a href="#formats">格式</a> · <a href="#clients">用戶端</a> · <a href="#tools">參考資料與其他專案</a> · <a href="#faq">常見問題</a> · <a href="#changes">更新與資料</a> · <a href="#stars">⭐ 星號歷程</a>
 </p>
 
 **想直接使用 JINXPIL 的現成設定檔嗎？** 開啟[設定檔頁面](https://jinxpil.github.io/flclash-converter/install.html?lang=zh-TW)。若要處理自己的檔案或調整設定，請選擇下方的編輯器。
@@ -116,6 +116,77 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 [↑ 回到頂端](#top)
 
+<details>
+<summary><b>安裝詳細說明</b></summary>
+
+<p align="center">
+  <img src="media/install-page.png" alt="設定檔安裝頁面" width="280">
+</p>
+
+* 🔀 **INCY / Happ 切換：** 自動記住您的選擇。也可以直接在連結中指定應用程式 —— `install.html?app=incy` 或 `install.html?app=happ`。
+* 📱 **手機掃碼：** 在電腦上 QR Code 直接顯示 —— 用手機相機掃描即可開啟頁面，隨後自動啟動應用程式。點擊 QR Code 可全螢幕顯示。*（設定連結本身有數十 KB，無法放入 QR Code，因此 QR Code 中存放的是頁面網址。）*
+* 🚀 **手機端自動啟動：** 若連結中已指定應用程式，頁面在載入設定檔後會自動開啟它。未能開啟時，會顯示附有用戶端下載連結的提示。
+* 💾 **無需 GitHub 也能用：** 最近一次下載的版本會快取在裝置上，GitHub 無法連線時自動使用。
+* 🏷️ **安裝內容一目了然：** 直接從設定連結中讀取設定檔名稱與更新日期。
+* 💻 **Windows 電腦透過剪貼簿匯入：** 完整的設定連結超出 Windows 能傳給應用程式的長度上限，因此按鈕會複製設定檔，頁面會提示在應用程式中貼上的位置。手機端依然一鍵完成。也可透過「複製」按鈕和文字框取得完整連結手動匯入。
+
+</details>
+
+<details>
+<summary><b>🔮 INCY Config Tool (終極 PWA 環境)</b></summary>
+
+在 INCY Tool 開啟 JSON 或設定檔連結，核對規則，選擇 INCY 或 Happ 並複製連結。透過訊息傳送可選 INCY-MINI，再用 INCY Tool 解壓縮。
+
+</details>
+
+<details>
+<summary><b>🎯 官方精選預設</b></summary>
+
+<table width="100%">
+<thead><tr><th align="left">平台</th><th align="left">設定類型</th><th align="left">匯入連結</th></tr></thead>
+<tbody>
+<tr>
+  <td>👑 <b>Throne</b><br><i>(桌面客戶端)</i></td>
+  <td>智慧分流（本地服務與銀行直連，受限資源走代理），內建去廣告規則。</td>
+  <td>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/Throne/Throne_INSTALL.DEEPLINK">Throne · Deep Link</a><br>
+    <a href="./Throne/Throne.zh-TW.md">📄 檢視說明文件</a>
+  </td>
+</tr>
+<tr>
+  <td>📱 <b>Happ (分流路由)</b></td>
+  <td>最佳化路由規則，整合去廣告。</td>
+  <td>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=zh-TW">⚡ 一鍵快速安裝</a><br>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/HAPP/DEFAULT.json">📄 檢視 JSON 原始碼</a>
+  </td>
+</tr>
+<tr>
+  <td>📱 <b>INCY (分流路由)</b></td>
+  <td>最佳化路由規則，整合去廣告。</td>
+  <td>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=zh-TW">⚡ 一鍵快速安裝</a><br>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/INCY/DEFAULT.json">📄 檢視 JSON 原始碼</a>
+  </td>
+</tr>
+<tr>
+  <td>⚙️ <b>Mihomo / Clash Meta</b><br><i>(VPS 路由規則)</i></td>
+  <td>乾淨的直連、代理、阻擋規則區塊，適用於 VPS 伺服器端部署。</td>
+  <td>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.yaml">⚡ 複製 RAW (routing.yaml)</a><br>
+    <a href="https://github.com/JINXPIL/flclash-converter/blob/main/MIHOMO/routing.yaml">📄 檢視檔案</a>
+  </td>
+</tr>
+<tr>
+  <td>⚙️ <b>Mihomo / Clash Meta</b><br><i>(完整設定)</i></td>
+  <td>v79.0 Ultimate（深度防 DPI 偵測，嚴格 TLS 規範）。</td>
+  <td><a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/ULTIMATE.yml">🔗 匯入 YML 完整設定</a></td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
 <a name="start"></a>
 
 ## 🚀 快速入門
@@ -151,6 +222,27 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 將連結、Base64 或 JSON 貼到輸入欄並辨識。核對名稱，編輯後儲存。在匯出區選擇 INCY 或 HAPP。給用戶端使用時請複製完整連結。MINI 短連結僅適用於 INCY Tool。下載 JSON 可保留備份。
 
+<details>
+<summary><b>介面截圖</b></summary>
+
+<p align="center">
+  <a href="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png">
+      <img alt="JSON to YAML" src="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" width="48%">
+    </picture>
+  </a>
+
+  <a href="./media/firefox_DHEZPiG4oz.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/firefox_DHEZPiG4oz.png">
+      <img alt="Converter" src="./media/firefox_DHEZPiG4oz.png" width="48%">
+    </picture>
+  </a>
+</p>
+
+</details>
+
 <a name="editor"></a>
 
 ## 編輯檔案
@@ -164,6 +256,16 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 若要比較變更或還原舊版本，請開啟「分頁」旁的版本記錄。
 
 **編輯器設定** · 用 **Aa** 調整字級，用 **⚙** 設定工具列和備份。可在佈景主題選單中選擇 AMOLED 或 Frutiger Aero。
+
+### ☰ · 17.20.0
+
+在 **☰** 選擇 **比較**。左側為主編輯器原文，右側可編輯結果。手機上可一鍵切換。返回後檢查統計與語法，再套用。取消會保留原文。
+
+**復原** 可回到最近的檢查點。在 **備份** 中用 ★ 釘選或下載副本。關閉本機備份後，只能在關閉頁面前復原。格式化 YAML 會移除註解。
+
+透過 **☰ → 應用程式狀態 → 複製診斷資訊** 取得報告，不含檔名和文件內容。
+
+在外觀選擇 **AMOLED** 並啟用保護。閒置 90 秒後頁面變暗，3 分鐘後黑屏。輕觸返回，不改變裝置亮度。
 
 <details>
 <summary><b>不含個人資料的範例</b></summary>
@@ -216,6 +318,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 <details>
 <summary><b>安裝與更新</b></summary>
 
+### 📱 Android 8 以上版本
+
+切換到**電腦版**後，從左側選擇面板。寬螢幕上，面板與編輯器會並排顯示。點選**程式碼**可收合面板。Builder 的**自動換行**只會改變顯示方式。編輯器也可單獨全螢幕顯示。儲存變更後，點選 **更新** 並在 Android 確認安裝。若版本低於 17.15，請先手動覆蓋安裝新版 APK。
+
 從 17.17 起，桌面版的**更新**會檢查 GitHub Releases。請儲存後再確認。程式會比對 GitHub 提供的 SHA-256 並開啟 MSI、DMG 或 DEB。請在系統中完成安裝。AppImage 會開啟新檔案所在的資料夾。
 
 從 17.18.0 起，Windows 可攜版確認後會在原位替換已驗證的 EXE 並重新啟動。從 17.17.x 升級需手動下載一次 EXE。檔名不變，請在應用程式內查看版本。
@@ -255,18 +361,105 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 <a name="clients"></a>
 
+## 📱 用戶端
+
 <details>
-<summary><b>用戶端</b></summary>
+<summary><b>💻 桌面端 (Win/Mac/Linux)</b></summary>
 
-**💻 桌面端 (Win/Mac/Linux)** · [Throne](https://github.com/throneproj/Throne) · [Happ](https://www.happ.su/main) · [v2RayTun](https://v2raytun.com/) · [v2rayN](https://github.com/2dust/v2rayN) · [FlClash](https://github.com/chen08209/FlClash) · [Karing](https://github.com/KaringX/karing) · [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
+* [Throne](https://github.com/throneproj/Throne) — 👑 NekoRay 的現代化跨平台繼承者。 **(推薦)**
+* [Happ](https://www.happ.su/main) — 跨平台桌面客戶端。
+* [v2RayTun](https://v2raytun.com/) — 基於 Xray 核心的高速客戶端。
+* [v2rayN](https://github.com/2dust/v2rayN) — Windows 端老牌客戶端。
+* [FlClash](https://github.com/chen08209/FlClash) — 輕量跨平台客戶端。
+* [Karing](https://github.com/KaringX/karing)
+* [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
+* ~~[NekoRay](https://github.com/MatsuriDayo/nekoray)~~ *(已棄用)*
+</details>
 
-**🤖 Android 安卓端** · [v2RayTun](https://v2raytun.com/) · [FlClash](https://github.com/chen08209/FlClash) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Exclave](https://github.com/ExclaveNetwork/Exclave) · [Sing-box](https://github.com/SagerNet/sing-box) · [Hiddify App](https://github.com/hiddify/hiddify-app) · [v2rayNG](https://github.com/2dust/v2rayNG) · [Karing](https://github.com/KaringX/karing) · [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)
+<details>
+<summary><b>🤖 Android 安卓端</b></summary>
 
-**🍏 iOS 端** · [v2RayTun](https://v2raytun.com/) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Karing](https://apps.apple.com/us/app/karing/id6472431552) · [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968) · [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) · [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475) · [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
+* [v2RayTun](https://v2raytun.com/) — 基於 Xray 核心的高速客戶端。
+* [FlClash](https://github.com/chen08209/FlClash) — 跨平台客戶端。
+* [Incy](https://incy.cc/) — 極速匯入的行動客戶端。
+* [Happ](https://www.happ.su/main) — 代理管理工具。
+* [Exclave](https://github.com/ExclaveNetwork/Exclave) — 維護活躍的 NekoBox 現代分支。
+* [Sing-box](https://github.com/SagerNet/sing-box) — 官方純淨核心。
+* [Hiddify App](https://github.com/hiddify/hiddify-app) — 通用多協定客戶端。
+* [v2rayNG](https://github.com/2dust/v2rayNG) — 穩定老牌工具。
+* [Karing](https://github.com/KaringX/karing)
+* [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)
+* ~~[NekoBox For Android](https://github.com/MatsuriDayo/NekoBoxForAndroid)~~ *(已棄用)*
+</details>
 
+<details>
+<summary><b>🍏 iOS 端</b></summary>
+
+* [v2RayTun](https://v2raytun.com/) — iOS 高速安全客戶端。
+* [Incy](https://incy.cc/) — App Store 上架客戶端。
+* [Happ](https://www.happ.su/main) — 便捷代理工具。
+* [Karing](https://apps.apple.com/us/app/karing/id6472431552)
+* [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968)
+* [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349)
+* [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475)
+* [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 </details>
 
 [↑ 回到頂端](#top)
+
+<a name="tools"></a>
+
+## 🧰 參考資料與其他專案
+
+[JSON-YAML-AI](https://github.com/JINXPIL/json-yaml-ai)
+
+<details>
+<summary><b>🚦 分流策略邏輯</b></summary>
+
+| 🔴 BLOCK | 🟢 DIRECT | 🔵 PROXY |
+| --- | --- | --- |
+| BlockSites | DirectSites | ProxySites |
+
+[INCY](./INCY/DEFAULT.json) · [Happ](./HAPP/DEFAULT.json) · [Mihomo](./MIHOMO/routing.yaml)
+
+</details>
+
+<details>
+<summary><b>🛡️ DNS 架構</b></summary>
+
+直連請查看 DomesticDNS，遠端連線請查看 RemoteDNS。YAML 請查看 dns 區段。實際取決於設定檔和用戶端。
+
+[Yandex DNS](https://dns.yandex.ru/) · [Cloudflare](https://developers.cloudflare.com/1.1.1.1/) · [Google](https://developers.google.com/speed/public-dns/)
+
+</details>
+
+<details>
+<summary><b>🤝 社群開源分流規則集推薦</b></summary>
+
+[Roscomvpn-routing](https://github.com/hydraponique/roscomvpn-routing)
+
+</details>
+
+<details>
+<summary><b>🖥️ 伺服器基礎架構：xui-bootstrap</b></summary>
+
+[xui-bootstrap](https://github.com/JINXPIL/xui-bootstrap)
+
+</details>
+
+<details>
+<summary><b>🛡️ 深度封包檢測 (DPI) 繞過工具</b></summary>
+
+[Zapret](https://github.com/bol-van/zapret) · [Zapret2](https://github.com/bol-van/zapret2) · [Zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) · [ByeByeDPI](https://github.com/romanvht/ByeByeDPI) · [tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy)
+
+</details>
+
+<details>
+<summary><b>🌐 極嚴白名單穿透工具 (TURN 與 WebRTC 隧道)</b></summary>
+
+[csqtt](https://github.com/amurcanov/csqtt) · [olcrtc](https://github.com/openlibrecommunity/olcrtc) · [vk-turn-proxy](https://github.com/cacggghp/vk-turn-proxy) · [proxy-turn-vk-android](https://github.com/amurcanov/proxy-turn-vk-android)
+
+</details>
 
 <a name="faq"></a>
 
@@ -293,6 +486,20 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 </details>
 
+<details>
+<summary><b>FlClash 該選哪個檔案？</b></summary>
+
+手機或電腦請選擇啟用 TUN 的 YAML，路由器請選擇停用 TUN 的 YAML。匯入前請檢查檔案內容。
+
+</details>
+
+<details>
+<summary><b>內建訂閱去哪了？</b></summary>
+
+手動加入自己的來源，更新前儲存網址。
+
+</details>
+
 <a name="changes"></a>
 
 ## 更新與資料
@@ -304,6 +511,10 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 **隱私。** 瀏覽器在本機解析文字。檢查更新會連線至 GitHub，下載及測試節點會連線至對應的伺服器。查詢國家或地區時會將節點位址傳給 GeoJS。回報問題前，請移除金鑰、私人連結和 QR 碼。
 
 [JINXPIL](https://github.com/JINXPIL) · [歷次版本](https://github.com/JINXPIL/flclash-converter/releases) · [發布指南](./RELEASING.md)
+
+<p align="center">
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square" alt="CSS3"> <img src="https://img.shields.io/badge/JavaScript-544500?style=flat-square" alt="JavaScript"> <img src="https://img.shields.io/badge/JSON-263244?style=flat-square" alt="JSON"> <img src="https://img.shields.io/badge/YAML-CB171E?style=flat-square" alt="YAML">
+</p>
 
 <a name="stars"></a>
 

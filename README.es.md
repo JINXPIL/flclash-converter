@@ -28,7 +28,7 @@
 
 <p align="center">
   <a href="#profiles">Perfiles</a> · <a href="#start">Primeros pasos</a> · <a href="#editor">Editar un archivo</a> · <a href="#download">Qué archivo descargar</a><br>
-  <a href="#formats">Formatos</a> · <a href="#clients">Aplicaciones</a> · <a href="#faq">Preguntas</a> · <a href="#changes">Actualizaciones y datos</a> · <a href="#stars">⭐ Historial de estrellas</a>
+  <a href="#formats">Formatos</a> · <a href="#clients">Aplicaciones</a> · <a href="#tools">Referencia y otros proyectos</a> · <a href="#faq">Preguntas</a> · <a href="#changes">Actualizaciones y datos</a> · <a href="#stars">⭐ Historial de estrellas</a>
 </p>
 
 **¿Buscas un perfil de JINXPIL listo para usar?** Abre la [página de perfiles](https://jinxpil.github.io/flclash-converter/install.html?lang=es). Si tienes archivos propios o quieres cambiar ajustes, elige un editor.
@@ -116,6 +116,77 @@ https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.
 
 [↑ Volver arriba](#top)
 
+<details>
+<summary><b>Detalles de instalación</b></summary>
+
+<p align="center">
+  <img src="media/install-page.png" alt="Página de instalación del perfil" width="280">
+</p>
+
+* 🔀 **Selector INCY / Happ:** Su elección se recuerda. La aplicación puede indicarse directamente en el enlace — `install.html?app=incy` o `install.html?app=happ`.
+* 📱 **Código QR para el móvil:** En el ordenador el código se muestra de inmediato: apunte la cámara del teléfono, se abrirá la página y después la aplicación. Al tocar el código se muestra a pantalla completa. *(El enlace de configuración pesa decenas de kilobytes y no cabe en un QR, por eso el código contiene la dirección de la página.)*
+* 🚀 **Apertura automática en el móvil:** Si la aplicación viene indicada en el enlace, la página la abre sola tras cargar el perfil. Si no se abre, aparece un aviso con un enlace para instalar el cliente.
+* 💾 **Funciona sin GitHub:** La última versión descargada se guarda en el dispositivo y se usa si GitHub no está disponible.
+* 🏷️ **Sepa lo que instala:** El nombre del perfil y la fecha de actualización se leen directamente del enlace de configuración.
+* 💻 **En PC con Windows, por el portapapeles:** El enlace completo del perfil es más largo de lo que Windows puede pasar a una aplicación, así que el botón copia el perfil y la página indica dónde pegarlo en la aplicación. En el móvil sigue siendo un solo toque. El enlace completo también está disponible con «Copiar» y en un campo para importarlo manualmente.
+
+</details>
+
+<details>
+<summary><b>🔮 INCY Config Tool (Ultimate PWA)</b></summary>
+
+En INCY Tool abre un JSON o enlace de perfil, revisa las reglas, elige INCY o Happ y copia el enlace. Para mensajería usa INCY-MINI y descomprímelo en INCY Tool.
+
+</details>
+
+<details>
+<summary><b>🎯 Ajustes Preestablecidos</b></summary>
+
+<table width="100%">
+<thead><tr><th align="left">Plataforma</th><th align="left">Configuración</th><th align="left">Enlace de Importación</th></tr></thead>
+<tbody>
+<tr>
+  <td>👑 <b>Throne</b><br><i>(Cliente Desktop)</i></td>
+  <td>Separación óptima de tráfico (servicios locales directos, tráfico bloqueado vía VPN) con bloqueador de anuncios.</td>
+  <td>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/Throne/Throne_INSTALL.DEEPLINK">Throne · Deep Link</a><br>
+    <a href="./Throne/Throne.es.md">📄 Ver Descripción</a>
+  </td>
+</tr>
+<tr>
+  <td>📱 <b>Happ (Enrutamiento)</b></td>
+  <td>Reglas optimizadas con bloqueo de publicidad integrado.</td>
+  <td>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=es">⚡ Instalación Rápida (1 Clic)</a><br>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/HAPP/DEFAULT.json">📄 Ver Código JSON</a>
+  </td>
+</tr>
+<tr>
+  <td>📱 <b>INCY (Enrutamiento)</b></td>
+  <td>Reglas optimizadas con bloqueo de publicidad integrado.</td>
+  <td>
+    <a href="https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=es">⚡ Instalación Rápida (1 Clic)</a><br>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/INCY/DEFAULT.json">📄 Ver Código JSON</a>
+  </td>
+</tr>
+<tr>
+  <td>⚙️ <b>Mihomo / Clash Meta</b><br><i>(Enrutamiento VPS)</i></td>
+  <td>Bloque limpio de reglas de enrutamiento (Direct / Proxy / Block) para despliegues en servidores VPS.</td>
+  <td>
+    <a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/routing.yaml">⚡ Copiar RAW (routing.yaml)</a><br>
+    <a href="https://github.com/JINXPIL/flclash-converter/blob/main/MIHOMO/routing.yaml">📄 Ver Archivo</a>
+  </td>
+</tr>
+<tr>
+  <td>⚙️ <b>Mihomo / Clash Meta</b><br><i>(Configuración Completa)</i></td>
+  <td>v79.0 Ultimate (Mitigación de DPI, TLS estricto).</td>
+  <td><a href="https://raw.githubusercontent.com/JINXPIL/flclash-converter/main/MIHOMO/ULTIMATE.yml">🔗 Importar Config YML</a></td>
+</tr>
+</tbody>
+</table>
+
+</details>
+
 <a name="start"></a>
 
 ## 🚀 Primeros pasos
@@ -151,6 +222,27 @@ Si tienes un enlace directo al archivo, pégalo completo.
 
 Pega un enlace, Base64 o JSON en el campo de origen y ejecuta la detección. Revisa el nombre, edita y guarda. Elige INCY o HAPP al exportar. Copia el enlace completo para el cliente. El enlace corto MINI se abre en INCY Tool. Descarga el JSON como copia de seguridad.
 
+<details>
+<summary><b>Capturas de pantalla</b></summary>
+
+<p align="center">
+  <a href="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png">
+      <img alt="JSON to YAML" src="./media/Gemini_Generated_Image_w0ysv7w0ysv7w0ys.png" width="48%">
+    </picture>
+  </a>
+
+  <a href="./media/firefox_DHEZPiG4oz.png" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./media/firefox_DHEZPiG4oz.png">
+      <img alt="Converter" src="./media/firefox_DHEZPiG4oz.png" width="48%">
+    </picture>
+  </a>
+</p>
+
+</details>
+
 <a name="editor"></a>
 
 ## Editar un archivo
@@ -164,6 +256,16 @@ Pega un enlace, Base64 o JSON en el campo de origen y ejecuta la detección. Rev
 Para comparar cambios o recuperar una copia anterior, abre Versiones junto a Pestañas.
 
 **Ajustes del editor** · Usa **Aa** para cambiar el tamaño del texto y **⚙** para configurar la barra de herramientas y las copias de seguridad. En el menú de temas puedes elegir AMOLED o Frutiger Aero.
+
+### ☰ · 17.20.0
+
+Abre **Comparar** en **☰**. El texto principal queda a la izquierda y el resultado editable a la derecha. En el móvil alterna con un botón. Pulsa **Volver**, revisa las cifras y la sintaxis y pulsa **Aplicar**. Cancelar conserva el texto principal.
+
+**Revertir** recupera el último punto de control. En **Copias de seguridad**, usa ★ para fijar una copia o guárdala en un archivo. Sin copias locales, la recuperación dura hasta cerrar la página. Formatear YAML elimina comentarios.
+
+Usa **☰ → Estado de la aplicación → Copiar diagnóstico** para compartir un informe sin nombres de archivo ni contenido.
+
+Elige **AMOLED** y activa la protección. La página se atenúa a los 90 segundos de inactividad y se vuelve negra a los 3 minutos. Toca para volver. El brillo del dispositivo no cambia.
 
 <details>
 <summary><b>Ejemplo sin datos personales</b></summary>
@@ -216,6 +318,10 @@ Desde la carpeta del proyecto, ejecuta `docker compose up -d --build --wait` →
 <details>
 <summary><b>Instalación y actualizaciones</b></summary>
 
+### 📱 Android 8 o posterior
+
+En **Modo PC**, elige un panel a la izquierda. En pantallas anchas se abre junto al editor. Pulsa **Código** para ocultarlo. En Builder, **Ajustar líneas** solo cambia la visualización del texto. Puedes ampliar el editor a pantalla completa. Guarda los cambios, pulsa **Actualizar** y confirma en Android. Si tienes una versión anterior a 17.15, instala primero el nuevo APK manualmente sobre la versión anterior.
+
 Desde 17.17, **Actualizar** en el ordenador consulta GitHub Releases. Guarda los cambios antes de confirmar. La aplicación comprueba el SHA-256 de GitHub y abre el MSI, DMG o DEB. Termina la instalación en el sistema. Para AppImage se abre la carpeta con el nuevo archivo.
 
 Desde 17.18.0, la versión portátil de Windows sustituye el EXE verificado en su ubicación tras confirmar y se reinicia. Desde 17.17.x descarga el EXE manualmente una vez. El nombre se conserva, así que consulta la versión en la aplicación.
@@ -255,18 +361,105 @@ Los perfiles JSON, los archivos DEEPLINK, las configuraciones de Mihomo y el có
 
 <a name="clients"></a>
 
+## 📱 Aplicaciones
+
 <details>
-<summary><b>Aplicaciones</b></summary>
+<summary><b>💻 Desktop (Win/Mac/Linux)</b></summary>
 
-**💻 Desktop (Win/Mac/Linux)** · [Throne](https://github.com/throneproj/Throne) · [Happ](https://www.happ.su/main) · [v2RayTun](https://v2raytun.com/) · [v2rayN](https://github.com/2dust/v2rayN) · [FlClash](https://github.com/chen08209/FlClash) · [Karing](https://github.com/KaringX/karing) · [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
+* [Throne](https://github.com/throneproj/Throne) — 👑 Sucesor moderno de NekoRay con compatibilidad multiplataforma. **(Recomendado)**
+* [Happ](https://www.happ.su/main) — Versión de escritorio.
+* [v2RayTun](https://v2raytun.com/) — Cliente veloz basado en Xray Core.
+* [v2rayN](https://github.com/2dust/v2rayN) — Cliente clásico para Windows.
+* [FlClash](https://github.com/chen08209/FlClash) — Interfaz ligera.
+* [Karing](https://github.com/KaringX/karing)
+* [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
+* ~~[NekoRay](https://github.com/MatsuriDayo/nekoray)~~ *(Obsoleto)*
+</details>
 
-**🤖 Android** · [v2RayTun](https://v2raytun.com/) · [FlClash](https://github.com/chen08209/FlClash) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Exclave](https://github.com/ExclaveNetwork/Exclave) · [Sing-box](https://github.com/SagerNet/sing-box) · [Hiddify App](https://github.com/hiddify/hiddify-app) · [v2rayNG](https://github.com/2dust/v2rayNG) · [Karing](https://github.com/KaringX/karing) · [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)
+<details>
+<summary><b>🤖 Android</b></summary>
 
-**🍏 iOS** · [v2RayTun](https://v2raytun.com/) · [Incy](https://incy.cc/) · [Happ](https://www.happ.su/main) · [Karing](https://apps.apple.com/us/app/karing/id6472431552) · [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968) · [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) · [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475) · [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
+* [v2RayTun](https://v2raytun.com/) — Cliente optimizado para Xray Core.
+* [FlClash](https://github.com/chen08209/FlClash) — Interfaz multiplataforma.
+* [Incy](https://incy.cc/) — Cliente con importación en un toque.
+* [Happ](https://www.happ.su/main) — Utilidad para administración de servidores.
+* [Exclave](https://github.com/ExclaveNetwork/Exclave) — Derivado moderno y activo de NekoBox.
+* [Sing-box](https://github.com/SagerNet/sing-box) — Núcleo oficial y versátil.
+* [Hiddify App](https://github.com/hiddify/hiddify-app) — Cliente universal.
+* [v2rayNG](https://github.com/2dust/v2rayNG) — Cliente clásico.
+* [Karing](https://github.com/KaringX/karing)
+* [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)
+* ~~[NekoBox For Android](https://github.com/MatsuriDayo/NekoBoxForAndroid)~~ *(Obsoleto)*
+</details>
 
+<details>
+<summary><b>🍏 iOS</b></summary>
+
+* [v2RayTun](https://v2raytun.com/) — Cliente para iOS con soporte Xray.
+* [Incy](https://incy.cc/) — Disponible en App Store.
+* [Happ](https://www.happ.su/main) — Utilidad de proxy.
+* [Karing](https://apps.apple.com/us/app/karing/id6472431552)
+* [Clash.MI](https://apps.apple.com/us/app/clash-mi/id6744321968)
+* [Stash](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349)
+* [Clash Lite](https://apps.apple.com/us/app/clash-lite/id6761357475)
+* [V2Lite VPN](https://apps.apple.com/us/app/v2lite-vpn-super-vpn-proxy/id6444585377)
 </details>
 
 [↑ Volver arriba](#top)
+
+<a name="tools"></a>
+
+## 🧰 Referencia y otros proyectos
+
+[JSON-YAML-AI](https://github.com/JINXPIL/json-yaml-ai)
+
+<details>
+<summary><b>🚦 Lógica de Enrutamiento</b></summary>
+
+| 🔴 BLOCK | 🟢 DIRECT | 🔵 PROXY |
+| --- | --- | --- |
+| BlockSites | DirectSites | ProxySites |
+
+[INCY](./INCY/DEFAULT.json) · [Happ](./HAPP/DEFAULT.json) · [Mihomo](./MIHOMO/routing.yaml)
+
+</details>
+
+<details>
+<summary><b>🛡️ Configuración de DNS</b></summary>
+
+Consulta DomesticDNS para conexiones directas y RemoteDNS para remotas. En YAML revisa la sección dns. Depende del perfil y del cliente.
+
+[Yandex DNS](https://dns.yandex.ru/) · [Cloudflare](https://developers.cloudflare.com/1.1.1.1/) · [Google](https://developers.google.com/speed/public-dns/)
+
+</details>
+
+<details>
+<summary><b>🤝 Bases de Enrutamiento Alternativas de la Comunidad</b></summary>
+
+[Roscomvpn-routing](https://github.com/hydraponique/roscomvpn-routing)
+
+</details>
+
+<details>
+<summary><b>🖥️ Infraestructura de Servidor: xui-bootstrap</b></summary>
+
+[xui-bootstrap](https://github.com/JINXPIL/xui-bootstrap)
+
+</details>
+
+<details>
+<summary><b>🛡️ Herramientas de Evasión de DPI</b></summary>
+
+[Zapret](https://github.com/bol-van/zapret) · [Zapret2](https://github.com/bol-van/zapret2) · [Zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) · [ByeByeDPI](https://github.com/romanvht/ByeByeDPI) · [tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy)
+
+</details>
+
+<details>
+<summary><b>🌐 Evasión de Listas Blancas (Túneles TURN y WebRTC)</b></summary>
+
+[csqtt](https://github.com/amurcanov/csqtt) · [olcrtc](https://github.com/openlibrecommunity/olcrtc) · [vk-turn-proxy](https://github.com/cacggghp/vk-turn-proxy) · [proxy-turn-vk-android](https://github.com/amurcanov/proxy-turn-vk-android)
+
+</details>
 
 <a name="faq"></a>
 
@@ -293,6 +486,20 @@ Algunos servidores ignoran las solicitudes del navegador. Prueba el nodo en tu a
 
 </details>
 
+<details>
+<summary><b>¿Qué archivo elijo para FlClash?</b></summary>
+
+Elige YAML con TUN para móvil o PC y YAML sin TUN para el router. Revisa el archivo antes de importarlo.
+
+</details>
+
+<details>
+<summary><b>¿Dónde están las suscripciones integradas?</b></summary>
+
+Añade tus fuentes manualmente. Guarda sus URL antes de actualizar.
+
+</details>
+
 <a name="changes"></a>
 
 ## Actualizaciones y datos
@@ -304,6 +511,10 @@ Algunos servidores ignoran las solicitudes del navegador. Prueba el nodo en tu a
 **Privacidad.** El navegador procesa el texto localmente. Las actualizaciones consultan GitHub. Las descargas y pruebas de nodos contactan con los servidores correspondientes. Al identificar el país se envía la dirección del nodo a GeoJS. Oculta claves, enlaces privados y códigos QR en los informes de errores.
 
 [JINXPIL](https://github.com/JINXPIL) · [Historial de versiones](https://github.com/JINXPIL/flclash-converter/releases) · [Guía de publicación](./RELEASING.md)
+
+<p align="center">
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square" alt="CSS3"> <img src="https://img.shields.io/badge/JavaScript-544500?style=flat-square" alt="JavaScript"> <img src="https://img.shields.io/badge/JSON-263244?style=flat-square" alt="JSON"> <img src="https://img.shields.io/badge/YAML-CB171E?style=flat-square" alt="YAML">
+</p>
 
 <a name="stars"></a>
 
