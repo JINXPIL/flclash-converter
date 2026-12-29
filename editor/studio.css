@@ -145,3 +145,13 @@ body.studioOpen{overflow:hidden!important}
 #studioMenu .docRow button:first-child{white-space:normal;overflow-wrap:anywhere}
 #studio .tabRail .tabCount{padding-inline:5px}
 @media(max-width:440px){#studio .tabRail .docTab button:first-child{max-width:calc(100vw - 235px)}}
+
+#studioMenu .listTools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px}
+#studioMenu .listTools .listPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#studioMenu .listTools label{flex-wrap:wrap;padding:0;min-height:36px}
+#studioMenu .listTools input[type=text],#studioMenu .listTools select{box-sizing:border-box;width:100%;min-height:44px;font-size:16px}
+#studioMenu .listTools input[type=text]{cursor:text}
+#studioMenu .listTools pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:18vh;overflow:auto;background:var(--raised);padding:8px;border-radius:8px;margin:0}
+#studioMenu .listTools button{min-height:44px;color:var(--brand)}
+#studioMenu .listTools button{position:sticky;bottom:0;background:var(--brand);color:var(--paper);box-shadow:0 6px 0 6px var(--paper)}
+#studioMenu[data-screen=lists]{scroll-padding-bottom:62px}

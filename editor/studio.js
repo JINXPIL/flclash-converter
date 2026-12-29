@@ -535,6 +535,7 @@ line.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go(+line.value)}};
 function navigate(){search.hidden=true;jump.hidden=false;line.max=cm.lineCount();line.value=cm.getCursor().line+1;line.focus();line.select()}
 /* SAFETY */
 /* NAVIGATION */
+/* LISTS */
 const actions=()=>[
  ['new','＋ '+tr('New'),()=>add(),'Alt+N'],
  ['open',tr('Open'),()=>picker.click(),'Ctrl+O'],
@@ -552,6 +553,7 @@ const safetyCommands=()=>[
  ['spaces',tr('Workspace'),spaces],
  ['tabActions',tr('Tab actions'),()=>tabActions(current)],
  ['allFind',tr('Search all tabs'),globalFind],
+ ['lists',tr('List tools'),listTools],
  ['outline',tr('Structure'),outline],
  ['marks',tr('Bookmarks'),bookmarks],
  ['map',tr('Minimap'),minimap],
@@ -624,6 +626,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.22.0',tr('List tools')+' · '+tr('Natural sort')],
   ['17.21.0',tr('Workspace')+' · '+tr('Bookmarks')+' · '+tr('Structure')+' · '+tr('Minimap')],
   ['17.20.1',tr('Tab navigation and AMOLED wake fixes.')],
   ['17.20.0',tr('Compare')+' · '+tr('Backups')+' · '+tr('App status')],

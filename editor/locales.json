@@ -1104,5 +1104,89 @@
     "显示更多",
     "顯示更多",
     "نمایش بیشتر"
+  ],
+  "List tools": [
+    "Обработка списков",
+    "Procesar listas",
+    "列表处理",
+    "清單處理",
+    "پردازش فهرست"
+  ],
+  "Select a smaller section": [
+    "Выделите меньший фрагмент",
+    "Selecciona una sección más pequeña",
+    "请缩小选区",
+    "請縮小選取範圍",
+    "بخش کوچک‌تری انتخاب کنید"
+  ],
+  "Select plain lines or open a string list": [
+    "Выделите строки текста или откройте массив строк JSON или YAML",
+    "Selecciona texto o abre una lista de cadenas JSON o YAML",
+    "请选择文本行或打开 JSON 或 YAML 字符串列表",
+    "請選取文字行或開啟 JSON 或 YAML 字串清單",
+    "خطوط متن را انتخاب کنید یا فهرست رشته‌های JSON یا YAML را باز کنید"
+  ],
+  "Selection only": [
+    "Только выделение",
+    "Solo selección",
+    "仅选区",
+    "僅選取範圍",
+    "فقط بخش انتخابی"
+  ],
+  "Separate alternatives with |": [
+    "Разделяйте варианты знаком |. Исключения имеют приоритет.",
+    "Separa opciones con |. Excluir tiene prioridad.",
+    "用 | 分隔选项，优先排除。",
+    "用 | 分隔選項，優先排除。",
+    "گزینه‌ها را با | جدا کنید. حذف اولویت دارد."
+  ],
+  "Keep containing": [
+    "Оставить строки, содержащие",
+    "Conservar si contiene",
+    "保留包含以下内容的行",
+    "保留包含以下內容的行",
+    "نگه داشتن موارد شامل"
+  ],
+  "Exclude containing": [
+    "Исключить строки, содержащие",
+    "Excluir si contiene",
+    "排除包含以下内容的行",
+    "排除包含以下內容的行",
+    "حذف موارد شامل"
+  ],
+  "Remove exact duplicates": [
+    "Убрать точные дубликаты",
+    "Eliminar duplicados exactos",
+    "删除完全重复项",
+    "移除完全重複項",
+    "حذف موارد کاملاً تکراری"
+  ],
+  "Natural sort": [
+    "Сортировать по имени с учётом чисел",
+    "Orden natural",
+    "自然排序",
+    "自然排序",
+    "مرتب‌سازی طبیعی"
+  ],
+  "Open result in new tab": [
+    "Открыть результат в новой вкладке",
+    "Abrir resultado en otra pestaña",
+    "在新标签页中打开结果",
+    "在新分頁開啟結果",
+    "باز کردن نتیجه در زبانه جدید"
+  ],
+  "Preview": [
+    "Предпросмотр",
+    "Vista previa",
+    "预览",
+    "預覽",
+    "پیش‌نمایش"
+  ],
+  "Use JSON or YAML for multiline values": [
+    "Для многострочных значений выберите JSON или YAML",
+    "Para varias líneas usa JSON o YAML",
+    "多行值请选择 JSON 或 YAML",
+    "多行值請選 JSON 或 YAML",
+    "برای مقادیر چندخطی JSON یا YAML را انتخاب کنید"
   ]
 }
