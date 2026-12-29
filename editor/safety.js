@@ -65,11 +65,12 @@ mainUndo.hidden=true;mainUndo.id='mainRollback';
 live(()=>mainUndo.textContent=mainUndo.title=mainUndo.ariaLabel='↶ '+tr('Roll back'));
 function hideUndo(){mainUndo.hidden=true;mainPoint=null}
 function resetUndo(){epoch++;volatile=false;hideUndo()}
-function checkpoint(main=false,reason=tr('Backups')){
- const text=main?hostText():current.doc.getValue();
+function checkpointTab(d){checkpoint(false,tr('Close others'),d)}
+function checkpoint(main=false,reason=tr('Backups'),d=current){
+ const text=main?hostText():d.doc.getValue();
  const b={id:uid(),date:Date.now(),text,size:bytes(text),main,reason,
-  name:main?app:current.name,mode:main?detect('',text):current.mode,
-  tab:main?null:current.id,cursor:main?null:current.doc.getCursor()};
+  name:main?app:d.name,mode:main?detect('',text):d.mode,
+  tab:main?null:d.id,cursor:main?null:d.doc.getCursor()};
  if(main){mainPoint=b;mainUndo.hidden=false}
  modify(list=>[b,...list]);
  return b;
