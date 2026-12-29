@@ -1,0 +1,19 @@
+
+#studioMenu .docRow{grid-template-columns:minmax(0,1fr) repeat(3,40px)}
+#studio .docTab.landing{outline:2px solid var(--brand);outline-offset:-2px}
+#studio .docTab button:first-child{touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
+#studio .CodeMirror pre.starredLine{box-shadow:inset 4px 0 var(--brand);background:color-mix(in srgb,var(--brand) 13%,transparent)}
+#studioMenu .spaceList>div,#studioMenu .branch{display:flex;align-items:center;gap:4px}
+#studioMenu .spaceList button:first-child,#studioMenu .branch button:last-child,#studioMenu button.lineHit{flex:1;justify-content:flex-start;text-align:start;min-width:0;white-space:normal;overflow-wrap:anywhere;margin:2px}
+#studioMenu button.lineHit{width:98%}
+#studioMenu .outline section section{margin-inline-start:10px;border-inline-start:1px solid var(--line)}
+#studioMenu .codeMap{display:block;width:100%;height:50dvh;background:var(--raised);cursor:crosshair;margin-block:8px}
+#studioMenu .codeMap+input[type=range]{width:100%;padding:0}
+#studioMenu[data-screen=actions] button,#studioMenu[data-screen=spaces] button{margin:3px;min-height:42px}
+.inkTimes{display:none}
+html[data-skin=ink] .inkTimes:not([hidden]){display:grid;gap:6px;margin-block:10px}
+.inkTimes label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.inkTimes label select{width:auto;min-width:110px;min-height:42px}
+#studioMenu[data-screen=commands] button[data-command]{margin:3px;min-height:40px}
+#studioMenu[data-screen=commands] button:is([data-command=spaces],[data-command=allFind],[data-command=outline]){border-color:var(--brand)}
+#studioMenu .outline section section section section section section section{margin-inline-start:0}

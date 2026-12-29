@@ -74,8 +74,10 @@ function settings(){try{localStorage.setItem(key+'.prefs',JSON.stringify(prefs))
 const inkIdle=make(document.createElement('div'),'label','','inkIdle');
 const idleBox=make(inkIdle,'input');idleBox.type='checkbox';idleBox.checked=!!prefs.inkIdle;
 const idleCaption=make(inkIdle,'span');
-live(()=>idleCaption.textContent=lang()==='en'?'AMOLED · Dim after 90 seconds, black screen after 3 minutes idle. Tap to resume.':tr('Dim after 90 seconds of inactivity'));
+live(()=>idleCaption.textContent=tr('AMOLED protection'));
 document.querySelector(builder?'.builder-presets':'#themesGrid').after(inkIdle);
+function dimTime(){return Number(prefs.dimSeconds)||90}
+function blackTime(){return Number(prefs.blackSeconds)||180}
 // A non-modal top layer preserves editor focus and avoids leaving the app inert.
 const shield=make(document.body,'div');
 shield.id='inkShield';
@@ -93,7 +95,7 @@ function wake(){
   document.documentElement.classList.remove('inkRest');
   shield.classList.remove('blackout');
  }
- if(watching&&!document.hidden)idleTimer=setTimeout(protect,90000);
+ if(watching&&!document.hidden)idleTimer=setTimeout(protect,dimTime()*1000);
 }
 function protect(){
  if(!watching||document.hidden)return;
@@ -103,7 +105,7 @@ function protect(){
  shield.hidden=false;
  if(topLayer)shield.showPopover();
  document.documentElement.classList.add('inkRest');
- idleTimer=setTimeout(()=>shield.classList.add('blackout'),90000);
+ idleTimer=setTimeout(()=>shield.classList.add('blackout'),(blackTime()-dimTime())*1000);
 }
 const typeCanCancel=new Set(['pointerdown','touchstart','keydown','mousedown','click']);
 function activity(e){
@@ -141,7 +143,7 @@ function monitorIdle(){
 window.addEventListener('blur',()=>{holding=false});
 window.addEventListener('focus',monitorIdle);
 window.addEventListener('pageshow',monitorIdle);
-idleBox.onchange=()=>{prefs.inkIdle=idleBox.checked;settings();monitorIdle()};
+idleBox.onchange=()=>{prefs.inkIdle=idleBox.checked;timerSettings();settings();monitorIdle()};
 document.addEventListener('visibilitychange',monitorIdle);
 window.addEventListener('amoled-change',monitorIdle);
 monitorIdle();
@@ -171,10 +173,10 @@ function store(mode,work){
 }
 function persist(){
  clearTimeout(delay);
- if(!enabled()||!dirty)return;
+ if(!enabled()||!dirty||movingSpace)return;
  dirty=false;
- const rows=docs.map(d=>({id:d.id,name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode,edited:!!d.edited}));
- const data={date:Date.now(),rows,active:docs.indexOf(current)};
+ const rows=rowsForSave();
+ const data={space,date:Date.now(),rows,active:docs.indexOf(current)};
  store('readwrite',s=>{
    const prev=s.get('current');
    prev.onsuccess=()=>{
@@ -206,7 +208,11 @@ function init(){
    }
    report();changed();
  });
- cm.on('cursorActivity',showPosition);
+ cm.on('cursorActivity',()=>{showPosition();if(current)changed()});
+ cm.on('scroll',()=>{if(current&&modal.open)changed()});
+ cm.on('renderLine',(editor,line,node)=>{
+  if(current?.bookmarks?.length&&current.bookmarks.some(m=>m.find()?.line===editor.getLineNumber(line)))node.classList.add('starredLine');
+ });
  appearance();
 }
 const rail=make(modal,'div','','tabRail');
@@ -216,7 +222,7 @@ overview.className='tabCount';
 rail.append(tabs);
 const createTab=caption(btn(rail,'＋',()=>add()),'New');
 createTab.className='addTab';
-const closed=[];
+let closed=[];
 const reopen=caption(btn(rail,'↶',undoClose),'Reopen closed tab');
 reopen.className='reopenTab';reopen.hidden=true;
 const empty=make(modal,'section','','emptyTabs');
@@ -224,6 +230,8 @@ const emptyTitle=make(empty,'h2');
 const emptyNew=btn(empty,'',()=>add());
 const emptyOpen=btn(empty,'',()=>picker.click());
 const emptyImport=btn(empty,'',()=>add(hostText()));
+const emptySpaces=btn(empty,'',()=>spaces());
+live(()=>emptySpaces.textContent=emptySpaces.title=emptySpaces.ariaLabel=tr('Workspace'));
 const emptyRecent=make(empty,'div','','recentDocs');
 empty.hidden=true;
 live(()=>{
@@ -256,7 +264,7 @@ function undoClose(entry){
  select(item.d);
 }
 function listTabs(){
- sheet(tr('Tabs')+' · '+docs.length);
+ sheet(space.name+' · '+tr('Tabs')+' · '+docs.length);
  menu.dataset.screen='tabs';
  const filter=field(menu,'Find');filter.className='tabFilter';
  filter.placeholder=filter.ariaLabel=tr('Find tab by name or #number');
@@ -270,7 +278,8 @@ function listTabs(){
      const pick=btn(row,(d===current?'✓ ':'')+(i+1)+' · '+(d.edited?'● ':'')+d.name,()=>{menu.close();select(d)});
      pick.dir='auto';pick.setAttribute('aria-pressed',String(d===current));
      btn(row,'✎',()=>rename(d),tr('Rename')+' · '+d.name);
-     btn(row,'×',()=>{menu.close();closeDoc(d)},tr('Close tab')+' · '+d.name);
+     btn(row,'⋯',()=>tabActions(d),tr('Tab actions'));
+     btn(row,d.pinned?'★':'×',()=>{if(d.pinned)return tabActions(d);menu.close();closeDoc(d)},(d.pinned?tr('Unpin'):tr('Close tab'))+' · '+d.name);
    }
    if(!list.children.length)make(list,'p',tr('No matches'));
  };
@@ -316,6 +325,7 @@ function render(){
      d.pick.dir='auto';d.pick.ondblclick=()=>rename(d);
      d.close=btn(d.node,'×',()=>closeDoc(d));d.close.className='tabClose';
      d.node.onauxclick=e=>{if(e.button===1){e.preventDefault();closeDoc(d)}};
+     bindTab(d);
      d.pick.onkeydown=e=>{
        const step=({ArrowRight:1,ArrowLeft:-1})[e.key];
        if(!step)return;
@@ -325,8 +335,10 @@ function render(){
        current.pick.focus({preventScroll:true});
      };
    }
-   d.pick.title=d.pick.ariaLabel=d.pick.textContent=d.name;
-   d.close.title=d.close.ariaLabel=tr('Close tab')+' · '+d.name;
+   d.pick.title=d.pick.ariaLabel=d.name;d.pick.textContent=(d.pinned?'★ ':'')+d.name;
+   d.close.textContent=d.pinned?'⋯':'×';
+   d.close.onclick=()=>d.pinned?tabActions(d):closeDoc(d);
+   d.close.title=d.close.ariaLabel=(d.pinned?tr('Tab actions'):tr('Close tab'))+' · '+d.name;
    d.node.classList.toggle('edited',!!d.edited);
    d.pick.setAttribute('aria-pressed',String(d===current));
    return d.node;
@@ -336,6 +348,7 @@ function render(){
 }
 function closeDoc(d=current){
  if(!d||!docs.includes(d))return;
+ if(d.pinned)return tabActions(d);
  const remove=()=>{
    const index=docs.indexOf(d);
    if(index<0)return;
@@ -369,8 +382,11 @@ function showPosition(){
  pos.textContent=(p.line+1)+':'+(p.ch+1)+' / '+cm.lineCount();
 }
 function select(d){
+ rememberPosition();
+ const saved=d.scroll;
  current=d;if(cm.getDoc()!==d.doc)cm.swapDoc(d.doc);
  format.value=d.mode;render();report();cm.refresh();showPosition();changed();
+ restoreScroll(saved);
 }
 function add(text='',name='',mode='',cursor,edited=false,defer=false){
  let n=1;
@@ -390,9 +406,9 @@ async function open(incoming){
  if(!restored){
    restored=true;ready=Promise.resolve(null);
    if(!data?.rows&&!incoming?.length)add(hostText());
+   if(data?.space)space=data.space;
    if(data?.rows?.length){
-     for(const r of data.rows){add(r.text,r.name,r.mode,r.cursor,r.edited!==false,true);if(r.id)docs.at(-1).id=r.id}
-     select(docs[data.active]||docs[0]);report(tr('Restored tabs from ')+dateText(data.date));
+     restoreRows(data);report(tr('Restored tabs from ')+dateText(data.date));
    }
  }
  if(incoming?.length){
@@ -401,9 +417,11 @@ async function open(incoming){
    select(docs[docs.length-1]);
  }
  if(!docs.length)emptyWorkspace();
+ const active=current,saved=current?.scroll;
  cm.refresh();refreshView();
+ if(saved)requestAnimationFrame(()=>{if(active===current)restoreScroll(saved)});
 }
-function leave(){persist();modal.close()}
+function leave(){rememberPosition();persist();modal.close()}
 modal.onclose=()=>{view.hidden=true;scale.setAttribute('aria-expanded','false');document.body.classList.remove('studioOpen');persist()};
 function sheet(title){
  menu.dispatchEvent(new Event("reset-view"));
@@ -516,6 +534,7 @@ const gotoButton=btn(jump,'↵',()=>{report();go(+line.value)});const closeJump=
 line.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go(+line.value)}};
 function navigate(){search.hidden=true;jump.hidden=false;line.max=cm.lineCount();line.value=cm.getCursor().line+1;line.focus();line.select()}
 /* SAFETY */
+/* NAVIGATION */
 const actions=()=>[
  ['new','＋ '+tr('New'),()=>add(),'Alt+N'],
  ['open',tr('Open'),()=>picker.click(),'Ctrl+O'],
@@ -530,6 +549,12 @@ const actions=()=>[
  ['close',tr('Close tab'),()=>closeDoc(),'Alt+W']
 ];
 const safetyCommands=()=>[
+ ['spaces',tr('Workspace'),spaces],
+ ['tabActions',tr('Tab actions'),()=>tabActions(current)],
+ ['allFind',tr('Search all tabs'),globalFind],
+ ['outline',tr('Structure'),outline],
+ ['marks',tr('Bookmarks'),bookmarks],
+ ['map',tr('Minimap'),minimap],
  ['compare',tr('Compare'),()=>review()],
  ['pretty',tr('Format document'),pretty],
  ['checkpoint',tr('Backups'),manager],
@@ -581,11 +606,12 @@ function options(){
     }catch{failed()}
   });
   btn(menu,tr('Clear backups'),()=>confirmAction(tr('Clear backups?'),tr('Tab autosave will be disabled.'),async()=>{
-    prefs.backup=false;resetUndo();copies=[];settings();dirty=false;clearTimeout(delay);
+    prefs.backup=false;localSpaces.clear();resetUndo();copies=[];settings();dirty=false;clearTimeout(delay);
     try{await store('readwrite',s=>s.clear());storage.textContent=tr('Backups off')}catch{failed()}
   }));
  }
  make(menu,'h3',tr('Toolbar & shortcuts'));
+ make(menu,'p','Ctrl+Shift+F · '+tr('Search all tabs')+' / Ctrl+F2 · ★ / F2 · '+tr('Bookmarks'));
  for(const [id,title,run,k] of actions())check(menu,actionText(id,title)+(k?' · '+k:''),!prefs.hidden.includes(id),v=>{
    prefs.hidden=v?prefs.hidden.filter(x=>x!==id):[...prefs.hidden,id];settings();toolbar();
  });
@@ -598,6 +624,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.21.0',tr('Workspace')+' · '+tr('Bookmarks')+' · '+tr('Structure')+' · '+tr('Minimap')],
   ['17.20.1',tr('Tab navigation and AMOLED wake fixes.')],
   ['17.20.0',tr('Compare')+' · '+tr('Backups')+' · '+tr('App status')],
   ['17.19.6',tr('Mobile color palette and updated presets.')],
@@ -616,10 +643,19 @@ function about(){
 const credit=document.querySelector('.appCredit');
 credit.tabIndex=0;credit.role='button';credit.style.cursor='pointer';credit.onclick=about;credit.onkeydown=e=>{if(['Enter',' '].includes(e.key))about()};
 const commands=btn(header,'☰',()=>{
- sheet(tr('All commands'));
+ sheet(tr('All commands'));menu.dataset.screen='commands';
+ const filter=field(menu,'Find');filter.className='tabFilter';
+ const options=()=>[...menu.querySelectorAll(':scope > button')];
+ filter.oninput=()=>{
+  const text=filter.value.trim().toLowerCase();
+  for(const item of options())item.hidden=!item.textContent.toLowerCase().includes(text);
+ };
+ filter.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();options().find(b=>!b.hidden)?.click()}
+ };
  btn(menu,tr('Tabs')+' · '+docs.length,listTabs);
  if(closed.length)btn(menu,tr('Reopen closed tab'),()=>{menu.close();undoClose()});
- for(const [id,title,run] of [...actions(),...safetyCommands()])if(current||['new','open','import','checkpoint','rollback','status'].includes(id))btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
+ for(const [id,title,run] of [...safetyCommands(),...actions()])if(current||['spaces','new','open','import','checkpoint','rollback','status'].includes(id))btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
  if(current)btn(menu,tr('Rename'),()=>rename());
 },tr('All commands'));
 const format=caption(make(header,'select'),'Format');
@@ -704,6 +740,8 @@ refreshView();
 
 
 modal.addEventListener('keydown',e=>{
+ if(current&&e.key==='F2'){e.preventDefault();if(e.ctrlKey||e.metaKey)toggleMark();else bookmarks();return}
+ if(current&&(e.ctrlKey||e.metaKey)&&e.shiftKey&&e.code==='KeyF'){e.preventDefault();globalFind();return}
  if(e.altKey&&e.code==='KeyP'){e.preventDefault();listTabs();return}
  if(current&&e.altKey&&['PageUp','PageDown'].includes(e.key)){
   e.preventDefault();
@@ -780,7 +818,7 @@ window.bindWebUpdate=(read,restore,warn)=>{
        try{
          const state={date:Date.now(),path:location.pathname,workspace:read()};
          if(restored){
-           state.rows=docs.map(d=>({id:d.id,name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode,edited:!!d.edited}));
+           state.rows=rowsForSave();state.space=space;
            state.active=docs.indexOf(current);
          }
          sessionStorage.setItem(slot,JSON.stringify(state));

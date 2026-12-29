@@ -62,6 +62,20 @@ start = "pub fn run() {"
 if rust.count(start) != 1:
     raise ValueError("Unexpected Tauri entry point")
 rust = rust.replace(start, start + "\n    #[cfg(windows)] portable::wait_for_previous();")
+if app == "Network-Builder":
+    # Keep the JS opener plugin blocked. Only these two built-in destinations are valid.
+    rust += """
+#[tauri::command]
+fn open_release_page(app: tauri::AppHandle, rules: bool) -> Result<(), String> {
+    let url = if rules {
+        "https://github.com/MetaCubeX/meta-rules-dat/releases"
+    } else {
+        "https://github.com/MetaCubeX/mihomo/releases"
+    };
+    app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
+}
+"""
+    rust = rust.replace("tauri::generate_handler![", "tauri::generate_handler![open_release_page,")
 entry = ".invoke_handler(tauri::generate_handler!["
 if rust.count(entry) != 1:
     raise ValueError("Unexpected Tauri command registration")

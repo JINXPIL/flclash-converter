@@ -50,7 +50,11 @@ const assert=require('node:assert/strict');
     assert(await p.evaluate(()=>studio.scrollWidth<=studio.clientWidth+1&&studio.querySelector('.CodeMirror').clientHeight>80));
    }
    await p.locator('#studio .bar').first().locator('button').last().click();
-   await p.click(open);await p.click(skin('light'));await p.click(close);
+   await p.click(open);await p.locator('.inkTimes select').first().selectOption('30');
+   await p.locator('.inkTimes select').last().selectOption('60');await p.click(close);
+   await p.reload();await p.clock.runFor(500);await p.clock.fastForward(31000);assert(await dim());
+   await p.clock.fastForward(31000);await black('#inkShield');
+   await p.keyboard.press('Escape');await p.click(open);await p.click(skin('light'));await p.click(close);
    await p.clock.fastForward(91000);assert(!await dim());
    assert.equal(await meta(),original);
    assert.deepEqual(errors,[]);console.log(file,'AMOLED passed');await p.close();
