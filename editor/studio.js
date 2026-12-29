@@ -57,7 +57,7 @@ const launcher=btn(document.getElementById('versionsBtn').parentElement,'',()=>o
 launcher.id='studioBtn';
 let noticeTimer;
 const label=()=>{launcher.textContent='▤ '+tr('Tabs')+(docs.length?' · '+docs.length:'');launcher.title=launcher.ariaLabel=tr('Document editor')};
-let cm,current,docs=[],serial=0,delay,dirty=false,restored=false;
+let cm,current,docs=[],delay,dirty=false,restored=false;
 label();
 
 const scheme=matchMedia('(prefers-color-scheme: light)');
@@ -76,49 +76,71 @@ const idleBox=make(inkIdle,'input');idleBox.type='checkbox';idleBox.checked=!!pr
 const idleCaption=make(inkIdle,'span');
 live(()=>idleCaption.textContent=lang()==='en'?'AMOLED · Dim after 90 seconds, black screen after 3 minutes idle. Tap to resume.':tr('Dim after 90 seconds of inactivity'));
 document.querySelector(builder?'.builder-presets':'#themesGrid').after(inkIdle);
-const idleEvents=['pointerdown','pointermove','keydown','input','wheel','touchstart','scroll','focusin','compositionend'];
-const shield=make(document.body,'dialog');
+// A non-modal top layer preserves editor focus and avoids leaving the app inert.
+const shield=make(document.body,'div');
 shield.id='inkShield';
-live(()=>shield.ariaLabel=tr('AMOLED · Tap to resume'));
-let idleTimer,watching=false,previousFocus,holding=false;
-document.addEventListener('pointerdown',()=>holding=true,true);
-for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,()=>{holding=false},true);
-function resume(event){
- if(event){event.preventDefault();event.stopImmediatePropagation()}
- if(shield.open){
-  shield.close();previousFocus?.focus?.({preventScroll:true});previousFocus=null;
+shield.hidden=true;
+shield.setAttribute('aria-hidden','true');
+const topLayer=typeof shield.showPopover==='function';
+if(topLayer)shield.popover='manual';
+let idleTimer,watching=false,holding=false,consumeClick=false;
+function wake(){
+ clearTimeout(idleTimer);
+ if(!shield.hidden){
+  if(topLayer&&shield.matches(':popover-open'))shield.hidePopover();
+  shield.hidden=true;
+  document.body.append(shield);
+  document.documentElement.classList.remove('inkRest');
+  shield.classList.remove('blackout');
  }
- wake();
+ if(watching&&!document.hidden)idleTimer=setTimeout(protect,90000);
 }
-shield.onclick=shield.oncancel=resume;
-shield.onkeydown=e=>{if(!e.repeat)resume(e)};
 function protect(){
  if(!watching||document.hidden)return;
  if(holding)return wake();
- previousFocus=document.activeElement;
- shield.showModal();
+ const dialogs=document.querySelectorAll('dialog[open]');
+ (dialogs[dialogs.length-1]||document.body).append(shield);
+ shield.hidden=false;
+ if(topLayer)shield.showPopover();
  document.documentElement.classList.add('inkRest');
  idleTimer=setTimeout(()=>shield.classList.add('blackout'),90000);
 }
-function wake(){
- if(shield.open)return;
- clearTimeout(idleTimer);
- document.documentElement.classList.remove('inkRest');
- shield.classList.remove('blackout');
- if(watching&&!document.hidden)idleTimer=setTimeout(protect,90000);
+const typeCanCancel=new Set(['pointerdown','touchstart','keydown','mousedown','click']);
+function activity(e){
+ if(!watching)return;
+ if(e.type==='pointerdown'||e.type==='keydown')consumeClick=false;
+ if(consumeClick&&['touchstart','mousedown','click'].includes(e.type)){
+  if(e.cancelable)e.preventDefault();
+  e.stopImmediatePropagation();
+  if(e.type==='click')consumeClick=false;
+  return;
+ }
+ if(e.type==='pointerdown')holding=true;
+ if(e.type==='pointerup'||e.type==='pointercancel')holding=false;
+ if(!shield.hidden){
+  if(e.type==='pointerdown')consumeClick=true;
+  if(e.type==='pointermove'&&(e.pointerType!=='mouse'||e.buttons))return;
+  if(e.type==='scroll'||e.type==='focusin')return;
+  if(e.cancelable&&typeCanCancel.has(e.type))e.preventDefault();
+  e.stopImmediatePropagation();
+ }
+ wake();
 }
+const idleEvents=['pointerdown','pointerup','pointercancel','pointermove','touchstart','mousedown','click','keydown','input','wheel','scroll','focusin','compositionend'];
 function monitorIdle(){
  const enabled=!!prefs.inkIdle&&document.documentElement.dataset.skin==='ink';
  if(enabled!==watching){
-   watching=enabled;
-   for(const action of idleEvents){
-     if(enabled)document.addEventListener(action,wake,{capture:true,passive:true});
-     else document.removeEventListener(action,wake,true);
-   }
+  watching=enabled;consumeClick=false;
+  for(const type of idleEvents){
+   if(enabled)window.addEventListener(type,activity,{capture:true,passive:!typeCanCancel.has(type)});
+   else window.removeEventListener(type,activity,true);
+  }
  }
- if(!enabled&&shield.open)resume();
- else wake();
+ holding=false;wake();
 }
+window.addEventListener('blur',()=>{holding=false});
+window.addEventListener('focus',monitorIdle);
+window.addEventListener('pageshow',monitorIdle);
 idleBox.onchange=()=>{prefs.inkIdle=idleBox.checked;settings();monitorIdle()};
 document.addEventListener('visibilitychange',monitorIdle);
 window.addEventListener('amoled-change',monitorIdle);
@@ -154,7 +176,6 @@ function persist(){
  const rows=docs.map(d=>({id:d.id,name:d.name,text:d.doc.getValue(),cursor:d.doc.getCursor(),mode:d.mode,edited:!!d.edited}));
  const data={date:Date.now(),rows,active:docs.indexOf(current)};
  store('readwrite',s=>{
-   if(!rows.length)return s.delete('current');
    const prev=s.get('current');
    prev.onsuccess=()=>{
      const last=prev.result;
@@ -182,7 +203,6 @@ function init(){
    if(current){
      current.edited=current.initialEdit||!current.doc.isClean(current.generation);
      current.node.classList.toggle('edited',current.edited);
-     current.close.disabled=docs.length===1&&!!current.placeholder&&!current.edited;
    }
    report();changed();
  });
@@ -199,10 +219,39 @@ createTab.className='addTab';
 const closed=[];
 const reopen=caption(btn(rail,'↶',undoClose),'Reopen closed tab');
 reopen.className='reopenTab';reopen.hidden=true;
-function undoClose(){
- const item=closed.pop();
+const empty=make(modal,'section','','emptyTabs');
+const emptyTitle=make(empty,'h2');
+const emptyNew=btn(empty,'',()=>add());
+const emptyOpen=btn(empty,'',()=>picker.click());
+const emptyImport=btn(empty,'',()=>add(hostText()));
+const emptyRecent=make(empty,'div','','recentDocs');
+empty.hidden=true;
+live(()=>{
+ emptyTitle.textContent=tr('No open documents');
+ for(const [b,key] of [[emptyNew,'New'],[emptyOpen,'Open'],[emptyImport,'From editor']])
+  b.textContent=b.title=b.ariaLabel=tr(key);
+ if(!empty.hidden)showRecent(emptyRecent);
+});
+function showRecent(parent){
+ parent.replaceChildren();
+ if(!closed.length)return;
+ make(parent,'strong',tr('Recently closed'));
+ for(const item of [...closed].reverse()){
+  const b=btn(parent,'↶ '+item.d.name,()=>{if(menu.open)menu.close();undoClose(item)});
+  b.dir='auto';
+ }
+}
+function emptyWorkspace(){
+ current=null;cm.swapDoc(new CodeMirror.Doc(''));
+ search.hidden=jump.hidden=view.hidden=true;
+ scale.setAttribute('aria-expanded','false');
+ report();render();emptyNew.focus({preventScroll:true});
+}
+function undoClose(entry){
+ const index=closed.includes(entry)?closed.indexOf(entry):closed.length-1;
+ const item=closed.splice(index,1)[0];
  if(!item)return;
- if(docs.length===1&&current.placeholder&&!current.edited)docs.pop();
+ if(docs.some(d=>d.name===item.d.name))item.d.name=copyName(item.d.name);
  docs.splice(Math.min(item.index,docs.length),0,item.d);
  select(item.d);
 }
@@ -210,22 +259,40 @@ function listTabs(){
  sheet(tr('Tabs')+' · '+docs.length);
  menu.dataset.screen='tabs';
  const filter=field(menu,'Find');filter.className='tabFilter';
+ filter.placeholder=filter.ariaLabel=tr('Find tab by name or #number');
  const list=make(menu,'div','','docList');
  const update=()=>{
    list.replaceChildren();
-   for(const d of docs){
-     if(!d.name.toLowerCase().includes(filter.value.trim().toLowerCase()))continue;
+   const query=filter.value.trim().toLowerCase();
+   for(const [i,d] of docs.entries()){
+     if(/^#\d+$/.test(query)?query!=='#'+(i+1):!d.name.toLowerCase().includes(query))continue;
      const row=make(list,'div','','docRow');
-     const pick=btn(row,(d===current?'✓ ':'')+d.name,()=>{menu.close();select(d)});
+     const pick=btn(row,(d===current?'✓ ':'')+(i+1)+' · '+(d.edited?'● ':'')+d.name,()=>{menu.close();select(d)});
      pick.dir='auto';pick.setAttribute('aria-pressed',String(d===current));
      btn(row,'✎',()=>rename(d),tr('Rename')+' · '+d.name);
-     btn(row,'×',()=>{menu.close();closeDoc(d)},tr('Close tab')+' · '+d.name).disabled=d.close.disabled;
+     btn(row,'×',()=>{menu.close();closeDoc(d)},tr('Close tab')+' · '+d.name);
    }
    if(!list.children.length)make(list,'p',tr('No matches'));
  };
  filter.oninput=update;update();
- if(closed.length)btn(menu,tr('Reopen closed tab'),()=>{menu.close();undoClose()});
- btn(menu,tr('Duplicate tab'),()=>{menu.close();add(current.doc.getValue(),copyName(current.name),current.mode,current.doc.getCursor())});
+ const recent=make(menu,'div','','recentDocs');showRecent(recent);
+ filter.addEventListener('input',()=>recent.hidden=!!filter.value.trim());
+ menu.onkeydown=e=>{
+  e.stopPropagation();
+  const picks=[...list.querySelectorAll('.docRow button:first-child')];
+  if(!picks.length)return;
+  if(e.target===filter&&e.key==='Enter'&&!e.isComposing){e.preventDefault();picks[0].click();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();
+  const i=picks.indexOf(e.target);
+  if(i===0&&e.key==='ArrowUp')filter.focus();
+  else picks[i<0?(e.key==='ArrowDown'?0:picks.length-1):(i+(e.key==='ArrowDown'?1:-1))%picks.length].focus();
+ };
+ if(matchMedia('(pointer:fine)').matches){
+  filter.focus();
+  make(menu,'p','Alt+P · '+tr('Tabs')+'   /   Alt+PgUp · Alt+PgDn');
+ }
+ if(current)btn(menu,tr('Duplicate tab'),()=>{menu.close();add(current.doc.getValue(),copyName(current.name),current.mode,current.doc.getCursor())});
 }
 function copyName(name){
  const ext=name.match(/\.[^.]+$/)?.[0]||'';
@@ -235,7 +302,12 @@ function copyName(name){
  return stem+' ('+n+')'+ext;
 }
 function render(){
- label();overview.textContent='▤ '+docs.length;
+ label();
+ empty.hidden=!!current;
+ modal.classList.toggle('noDocs',!current);
+ if(!current)showRecent(emptyRecent);else emptyRecent.replaceChildren();
+ overview.textContent='☷ '+(current?(docs.indexOf(current)+1)+'/'+docs.length:'0');
+ overview.title=overview.ariaLabel=tr('Find tab by name or #number')+' · Alt+P';
  reopen.hidden=!closed.length;
  const items=docs.map(d=>{
    if(!d.node){
@@ -254,7 +326,6 @@ function render(){
      };
    }
    d.pick.title=d.pick.ariaLabel=d.pick.textContent=d.name;
-   d.close.disabled=docs.length===1&&!!d.placeholder&&!d.edited;
    d.close.title=d.close.ariaLabel=tr('Close tab')+' · '+d.name;
    d.node.classList.toggle('edited',!!d.edited);
    d.pick.setAttribute('aria-pressed',String(d===current));
@@ -264,21 +335,21 @@ function render(){
  if(current)current.node.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function closeDoc(d=current){
- if(!d||!docs.includes(d)||d.close.disabled)return;
+ if(!d||!docs.includes(d))return;
  const remove=()=>{
    const index=docs.indexOf(d);
    if(index<0)return;
    docs.splice(index,1);
-   if(!d.placeholder||d.edited){
-     closed.push({d,index});
-     if(closed.length>5)closed.shift();
+   closed.push({d,index});
+   if(closed.length>5)closed.shift();
+   if(!docs.length){emptyWorkspace();changed()}
+   else{
+    if(d===current)select(docs[Math.min(index,docs.length-1)]);
+    else{render();changed()}
+    current.pick.focus({preventScroll:true});
+    report(tr('Tab closed'));
+    btn(note,tr('Restore tab'),undoClose).className='undoTab';
    }
-   if(!docs.length){add();current.placeholder=true;render()}
-   else if(d===current)select(docs[Math.min(index,docs.length-1)]);
-   else{render();changed()}
-   current.pick.focus({preventScroll:true});
-   report(tr('Tab closed'));
-   btn(note,tr('Restore tab'),undoClose).className='undoTab';
    persist();
  };
  if(d.edited)confirmAction(tr('Close tab?'),d.name+' · '+tr('Export important changes first.'),remove);
@@ -289,7 +360,7 @@ function rename(d=current){
  sheet(tr('Document name'));
  const title=field(menu,'Name');title.value=d.name;
  title.maxLength=120;
- const done=()=>{if(!title.value.trim())return;d.name=title.value.trim();d.placeholder=false;menu.close();render();changed()};
+ const done=()=>{if(!title.value.trim())return;d.name=title.value.trim();menu.close();render();changed()};
  btn(menu,'✓',done);title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done()}};
  title.focus();title.select();
 }
@@ -302,14 +373,14 @@ function select(d){
  format.value=d.mode;render();report();cm.refresh();showPosition();changed();
 }
 function add(text='',name='',mode='',cursor,edited=false,defer=false){
- let n=++serial;
- while(!name&&docs.some(d=>d.name.startsWith(tr('Document ')+n+'.')))n=++serial;
+ let n=1;
+ while(!name&&docs.some(d=>d.name.startsWith(tr('Document ')+n+'.')))n++;
  if(!mode)mode=detect(name,text);
  text=text.replace(/^\uFEFF/,'');
  if(!name)name=tr('Document ')+n+'.'+mode.toLowerCase();
  const d={id:uid(),name,mode,edited,initialEdit:edited,doc:new CodeMirror.Doc(text,modeFor(mode))};
  d.generation=d.doc.changeGeneration();
- if(docs.length===1&&docs[0].placeholder&&!docs[0].edited)docs.pop();
+
  docs.push(d);if(cursor)d.doc.setCursor(cursor);if(!defer)select(d);
 }
 async function open(incoming){
@@ -318,6 +389,7 @@ async function open(incoming){
  init();
  if(!restored){
    restored=true;ready=Promise.resolve(null);
+   if(!data?.rows&&!incoming?.length)add(hostText());
    if(data?.rows?.length){
      for(const r of data.rows){add(r.text,r.name,r.mode,r.cursor,r.edited!==false,true);if(r.id)docs.at(-1).id=r.id}
      select(docs[data.active]||docs[0]);report(tr('Restored tabs from ')+dateText(data.date));
@@ -328,13 +400,14 @@ async function open(incoming){
    for(const r of incoming)add(r.text,r.name,r.mode,r.cursor,r.edited??false,true);
    select(docs[docs.length-1]);
  }
- if(!docs.length)add(hostText());
+ if(!docs.length)emptyWorkspace();
  cm.refresh();refreshView();
 }
 function leave(){persist();modal.close()}
 modal.onclose=()=>{view.hidden=true;scale.setAttribute('aria-expanded','false');document.body.classList.remove('studioOpen');persist()};
 function sheet(title){
  menu.dispatchEvent(new Event("reset-view"));
+ menu.onkeydown=e=>e.stopPropagation();
  menu.dataset.screen="";
  menu.replaceChildren();const bar=make(menu,'div','','bar');make(bar,'strong',title);
  menu.oncancel=null;btn(bar,'✕',()=>menu.close(),tr('Close'));if(!menu.open)menu.showModal();
@@ -357,7 +430,8 @@ picker.onchange=async()=>{
    const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
    if(text.includes('\0'))throw Error();
    if(await preflight(f.name,text,f.size)){
-    checkpoint(false,tr('Open'));add(text,f.name);
+    if(current)checkpoint(false,tr('Open'));
+    add(text,f.name);
    }
  }catch{bad=true}
  if(bad)unreadable();
@@ -445,7 +519,7 @@ function navigate(){search.hidden=true;jump.hidden=false;line.max=cm.lineCount()
 const actions=()=>[
  ['new','＋ '+tr('New'),()=>add(),'Alt+N'],
  ['open',tr('Open'),()=>picker.click(),'Ctrl+O'],
- ['import',tr('From editor'),()=>{checkpoint(false,tr('From editor'));add(hostText())}],
+ ['import',tr('From editor'),()=>{if(current)checkpoint(false,tr('From editor'));add(hostText())}],
  ['save',tr('Save as'),save,'Ctrl+S'],
  ['search',tr('Find & replace'),showSearch,'Ctrl+F'],
  ['goto',tr('Go to'),navigate,'Ctrl+G'],
@@ -524,6 +598,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.20.1',tr('Tab navigation and AMOLED wake fixes.')],
   ['17.20.0',tr('Compare')+' · '+tr('Backups')+' · '+tr('App status')],
   ['17.19.6',tr('Mobile color palette and updated presets.')],
   ['17.19.5',tr('AMOLED mode and additional desktop architectures.')],
@@ -544,13 +619,13 @@ const commands=btn(header,'☰',()=>{
  sheet(tr('All commands'));
  btn(menu,tr('Tabs')+' · '+docs.length,listTabs);
  if(closed.length)btn(menu,tr('Reopen closed tab'),()=>{menu.close();undoClose()});
- for(const [id,title,run] of [...actions(),...safetyCommands()])btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
- btn(menu,tr('Rename'),()=>rename());
+ for(const [id,title,run] of [...actions(),...safetyCommands()])if(current||['new','open','import','checkpoint','rollback','status'].includes(id))btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
+ if(current)btn(menu,tr('Rename'),()=>rename());
 },tr('All commands'));
 const format=caption(make(header,'select'),'Format');
 for(const m of ['JSON','YAML','TXT'])make(format,'option',m);
 format.onchange=()=>{
- current.placeholder=false;current.name=current.name.replace(/\.(json|ya?ml|txt)$/i,'.'+format.value.toLowerCase());
+ current.name=current.name.replace(/\.(json|ya?ml|txt)$/i,'.'+format.value.toLowerCase());
  render();current.mode=format.value;cm.setOption('mode',modeFor(format.value));changed();report()};
 const settingsButton=btn(header,'⚙',options,tr('Settings'));
 const applyButton=btn(header,'',apply);applyButton.className='primary';
@@ -619,7 +694,7 @@ live(()=>{
 });
 new MutationObserver(()=>{
  for(const apply of bindings)apply();
- label();toolbar();if(current)render();
+ label();toolbar();if(restored)render();
  if(menu.open&&menu.dataset.screen==='tabs')listTabs();
  if(menu.open&&menu.dataset.screen==='options')options();
  if(menu.open&&menu.dataset.screen==='about')about();
@@ -629,6 +704,11 @@ refreshView();
 
 
 modal.addEventListener('keydown',e=>{
+ if(e.altKey&&e.code==='KeyP'){e.preventDefault();listTabs();return}
+ if(current&&e.altKey&&['PageUp','PageDown'].includes(e.key)){
+  e.preventDefault();
+  select(docs[(docs.indexOf(current)+docs.length+(e.key==='PageUp'?-1:1))%docs.length]);return;
+ }
  if(e.altKey&&e.shiftKey&&e.code==='KeyT'){
    e.preventDefault();e.stopPropagation();undoClose();return;
  }
@@ -636,7 +716,7 @@ modal.addEventListener('keydown',e=>{
  const mod=e.ctrlKey||e.meta;
  const shortcut=(mod?'Ctrl+':e.altKey?'Alt+':'')+(e.altKey&&/^Key[A-Z]$/.test(e.code)?e.code.slice(3):e.key.length===1?e.key.toUpperCase():e.key);
  const action=actions().find(a=>a[3]===shortcut);
- if(action){e.preventDefault();e.stopPropagation();action[2]()}
+ if(action&&(current||['new','open'].includes(action[0]))){e.preventDefault();e.stopPropagation();action[2]()}
 },true);
 modal.onkeydown=menu.onkeydown=e=>e.stopPropagation();
 async function receive(files){
