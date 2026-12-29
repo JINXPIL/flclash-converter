@@ -24,38 +24,38 @@ function library(parent,kind,getData,loadData){
  const recipes=kind==='recipes',id=key+'.'+kind;
  const valid=data=>recipes?validRecipe(data):data&&formats.includes(data.mode)&&typeof data.text==='string'&&data.text.length<=200000;
  const group=make(parent,'details','','library');make(group,'summary',recipes?tr('Presets'):tr('Templates'));
- const note=make(group,'small',enabled()?tr('Stored locally, unencrypted'):tr('Memory only'));
+ const note=make(group,'small',enabled()?(seal?tr('Encrypted'):tr('Stored locally, unencrypted')):tr('Memory only'));
  const name=editField(group,tr('Name'),'',()=>{},60);
  const row=make(group,'div','','flowRow'),status=make(group,'small'),items=make(group,'div');
  parent.addEventListener('input',()=>{status.textContent=''});
  parent.addEventListener('click',e=>{if(!group.contains(e.target))status.textContent=''});
  status.role='status';
  function read(){
-  const data=enabled()?JSON.parse(localStorage.getItem(id)||'[]'):memoryLibrary[id]||[];
+  const data=readLibrary(id);
   if(!Array.isArray(data)||data.some(x=>!x||typeof x.name!=='string'||!valid(x.data)))throw Error();
   return data;
  }
- function write(data){
+ async function write(data){
   const json=JSON.stringify(data);
   if(data.length>50||json.length>1000000)throw Error();
-  if(enabled())localStorage.setItem(id,json);else memoryLibrary[id]=data;
+  await writeLibrary(id,data);
   render();
  }
- function safe(fn){try{fn()}catch{status.textContent=tr('⚠ Not saved')}}
+ async function safe(fn){try{await fn()}catch{status.textContent=tr('⚠ Not saved')}}
  function storeItem(){
   const title=name.value.trim(),data=getData();
   if(!title||!valid(data)){status.textContent=tr('Check name and fields');return}
-  safe(()=>{
+  safe(async()=>{
    const all=read(),i=all.findIndex(item=>item.name===title);
    if(i!==-1){
-    const confirm=btn(status,tr('Confirm')+' · '+title,()=>safe(()=>{
+    const confirm=btn(status,tr('Confirm')+' · '+title,()=>safe(async()=>{
      const latest=read();
-     write([...latest.filter(item=>item.name!==title),{name:title,data}]);
+     await write([...latest.filter(item=>item.name!==title),{name:title,data}]);
      status.textContent='✓ '+title;
     }));
     status.replaceChildren(confirm);return;
    }
-   write([...all,{name:title,data}]);status.textContent='✓ '+title;
+   await write([...all,{name:title,data}]);status.textContent='✓ '+title;
   });
  }
  btn(row,tr('Save copy'),storeItem);
@@ -88,8 +88,8 @@ function library(parent,kind,getData,loadData){
    if(recipes)btn(r,'▶',()=>{name.value=item.name;group.open=false;loadData(copyPreset(item.data),true)},tr('Preview'));
    btn(r,'×',()=>{
     status.replaceChildren();
-    btn(status,tr('Delete')+' · '+item.name,()=>safe(()=>{
-     write(read().filter(x=>x.name!==item.name));status.textContent='';
+    btn(status,tr('Delete')+' · '+item.name,()=>safe(async()=>{
+     await write(read().filter(x=>x.name!==item.name));status.textContent='';
      if(name.value===item.name)name.value='';
     }));
    },tr('Delete'));
