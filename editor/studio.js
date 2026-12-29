@@ -24,6 +24,16 @@ function caption(node,key){
  live(()=>{node.title=node.ariaLabel=tr(key)});
  return node;
 }
+if(!builder){
+ const pin=document.getElementById('pinTools'),fold=document.getElementById('foldTools');
+ function toolLabels(){
+  const pinned=pin.getAttribute('aria-pressed')==='true';
+  pin.title=pin.ariaLabel=tr(pinned?'Unpin':'Pin');
+  pin.textContent=pinned?'📌':'📌 '+tr('Pin');
+  fold.title=fold.ariaLabel=tr('Collapse toolbar');
+ }
+ live(toolLabels);window.addEventListener('tools-state',toolLabels);
+}
 const get=(name,def)=>{try{return JSON.parse(localStorage.getItem(key+name))??def}catch{return def}};
 const prefs=get('.prefs',{hidden:[],backup:true,auto:false,eco:false});
 const make=(parent,tag,text='',cls='')=>{
@@ -157,8 +167,9 @@ document.addEventListener('click',e=>{
 },true);
 appearance();
 function failed(){storage.textContent=tr('⚠ Not saved');launcher.title=storage.textContent}
-const enabled=()=>!privateLink&&prefs.backup;
-function store(mode,work){
+/* VAULT */
+const enabled=()=>!privateLink&&prefs.backup&&!locked();
+function rawStore(mode,work){
  return new Promise((resolve,reject)=>{
   const req=indexedDB.open(key,1);
   req.onupgradeneeded=()=>req.result.createObjectStore('sessions');
@@ -173,7 +184,7 @@ function store(mode,work){
 }
 function persist(){
  clearTimeout(delay);
- if(!enabled()||!dirty||movingSpace)return;
+ if(!enabled()||!dirty||movingSpace||locked())return;
  dirty=false;
  const rows=rowsForSave();
  const data={space,date:Date.now(),rows,active:docs.indexOf(current)};
@@ -187,7 +198,7 @@ function persist(){
      }
      s.put(data,'current');
    };
- }).then(()=>{if(!dirty)storage.textContent='✓ '+dateText(data.date,true)}).catch(()=>{dirty=true;failed()});
+ }).then(()=>{if(!dirty)storage.textContent=(seal?'🔒 ':'')+'✓ '+dateText(data.date,true)}).catch(()=>{dirty=true;failed()});
 }
 function changed(){
  if(!enabled()){storage.textContent=tr('Backups off');return}
@@ -195,7 +206,11 @@ function changed(){
 }
 addEventListener('pagehide',persist);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
-let ready=enabled()?store('readonly',s=>s.get('current')).catch(()=>{failed();return null}):Promise.resolve(null);
+let ready=privateLink?Promise.resolve(null):serialize(async()=>{
+ seal=await rawStore('readonly',s=>s.get('_vault'));
+ if(seal){prefs.backup=true;return null}
+ if(prefs.backup)return rawStore('readonly',s=>s.get('current'));
+}).catch(()=>{failed();return null});
 ready.then(data=>{if(data?.rows?.length&&!restored)launcher.textContent+=' · ↺ '+data.rows.length});
 function init(){
  if(cm)return;
@@ -344,7 +359,10 @@ function render(){
    return d.node;
  });
  if(tabs.children.length!==items.length||items.some((node,i)=>node!==tabs.children[i]))tabs.replaceChildren(...items);
- if(current)current.node.scrollIntoView({block:'nearest',inline:'nearest'});
+ if(current){
+  const node=current.node;
+  requestAnimationFrame(()=>{if(node.isConnected&&current?.node===node)node.scrollIntoView({block:'nearest',inline:'nearest'})});
+ }
 }
 function closeDoc(d=current){
  if(!d||!docs.includes(d))return;
@@ -401,6 +419,7 @@ function add(text='',name='',mode='',cursor,edited=false,defer=false){
 }
 async function open(incoming){
  const data=await ready;
+ if(locked()){passwordSheet(incoming);return}
  if(!modal.open){modal.showModal();document.body.classList.add('studioOpen')}
  init();
  if(!restored){
@@ -550,6 +569,7 @@ const actions=()=>[
  ['close',tr('Close tab'),()=>closeDoc(),'Alt+W']
 ];
 const safetyCommands=()=>[
+ ...(!privateLink?[['encryption',tr('Encryption'),()=>passwordSheet()]]:[]),
  ['spaces',tr('Workspace'),spaces],
  ['tabActions',tr('Tab actions'),()=>tabActions(current)],
  ['allFind',tr('Search all tabs'),globalFind],
@@ -567,6 +587,7 @@ const safetyCommands=()=>[
 ];
 function actionText(id,title){return id==='undo'?tr('Undo'):id==='redo'?tr('Redo'):title}
 function toolbar(){
+ tools.hidden=!!prefs.hideTools;
  tools.replaceChildren();
  for(const [id,title,run,k] of actions()){
   if(prefs.hidden.includes(id))continue;
@@ -598,10 +619,11 @@ function options(){
  });
  option('eco',tr('Low resource mode'),appearance);
  if(!privateLink){
-  option('backup',tr('Local backups'),v=>{
+  btn(menu,tr('Encryption')+(seal?' · 🔒':''),()=>passwordSheet());
+  if(!seal)option('backup',tr('Local backups'),v=>{
    resetUndo();copies=[];if(v)changed();else{clearTimeout(delay);dirty=false;storage.textContent=tr('Backups off')}
   });
-  make(menu,'p',tr('Tabs are stored unencrypted on this device. Closing this window keeps tabs open.'));
+  make(menu,'p',seal?tr('Encrypted'):tr('Tabs are stored unencrypted on this device. Closing this window keeps tabs open.'));
   btn(menu,tr('Previous backup'),async()=>{
     try{
      const data=await store('readonly',s=>s.get('previous'));
@@ -609,7 +631,7 @@ function options(){
      confirmAction(tr('Open backup in new tabs?'),dateText(data.date),()=>open(data.rows));
     }catch{failed()}
   });
-  btn(menu,tr('Clear backups'),()=>confirmAction(tr('Clear backups?'),tr('Tab autosave will be disabled.'),async()=>{
+  if(!seal)btn(menu,tr('Clear backups'),()=>confirmAction(tr('Clear backups?'),tr('Tab autosave will be disabled.'),async()=>{
     prefs.backup=false;localSpaces.clear();resetUndo();copies=[];settings();dirty=false;clearTimeout(delay);
     try{await store('readwrite',s=>s.clear());storage.textContent=tr('Backups off')}catch{failed()}
   }));
@@ -619,6 +641,7 @@ function options(){
  for(const [id,title,run,k] of actions())check(menu,actionText(id,title)+(k?' · '+k:''),!prefs.hidden.includes(id),v=>{
    prefs.hidden=v?prefs.hidden.filter(x=>x!==id):[...prefs.hidden,id];settings();toolbar();
  });
+ option('hideTools',tr('Collapse toolbar'),v=>{tools.hidden=v;cm?.refresh()});
  make(menu,'p','Ctrl+Q · '+tr('Toggle current block'));
 }
 function about(){
@@ -628,6 +651,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.24.0',tr('Encryption')+' · '+tr('Toolbar & shortcuts')],
   ['17.23.0',tr('Batch processing')+' · '+tr('Presets')+' · '+tr('Templates')],
   ['17.22.0',tr('List tools')+' · '+tr('Natural sort')],
   ['17.21.0',tr('Workspace')+' · '+tr('Bookmarks')+' · '+tr('Structure')+' · '+tr('Minimap')],
@@ -661,7 +685,7 @@ const commands=btn(header,'☰',()=>{
  };
  btn(menu,tr('Tabs')+' · '+docs.length,listTabs);
  if(closed.length)btn(menu,tr('Reopen closed tab'),()=>{menu.close();undoClose()});
- for(const [id,title,run] of [...safetyCommands(),...actions()])if(current||['templates','spaces','new','open','import','checkpoint','rollback','status'].includes(id))btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
+ for(const [id,title,run] of [...safetyCommands(),...actions()])if(current||['encryption','templates','spaces','new','open','import','checkpoint','rollback','status'].includes(id))btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
  if(current)btn(menu,tr('Rename'),()=>rename());
 },tr('All commands'));
 const format=caption(make(header,'select'),'Format');
@@ -820,10 +844,11 @@ window.bindWebUpdate=(read,restore,warn)=>{
      bar.setAttribute('role','status');
      const label=make(bar,'strong');
      const later=btn(bar,'',()=>bar.remove());
-     const apply=btn(bar,'',()=>{
+     const apply=btn(bar,'',async()=>{
        try{
+         if(seal&&secret){await flushProtected();if(dirty||volatile)throw Error()}
          const state={date:Date.now(),path:location.pathname,workspace:read()};
-         if(restored){
+         if(restored&&!seal){
            state.rows=rowsForSave();state.space=space;
            state.active=docs.indexOf(current);
          }

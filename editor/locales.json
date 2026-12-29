@@ -1412,5 +1412,110 @@
     "按 = 前的键",
     "依 = 前的鍵",
     "کلید پیش از ="
+  ],
+  "Collapse toolbar": [
+    "Свернуть панель инструментов",
+    "Contraer barra de herramientas",
+    "折叠工具栏",
+    "收合工具列",
+    "جمع کردن نوار ابزار"
+  ],
+  "Encryption": [
+    "Шифрование",
+    "Cifrado",
+    "加密",
+    "加密",
+    "رمزگذاری"
+  ],
+  "Encryption unavailable": [
+    "Для шифрования нужны Web Crypto и IndexedDB. Откройте приложение или HTTPS-версию.",
+    "Se necesitan Web Crypto e IndexedDB. Abre la app o la versión HTTPS.",
+    "需要 Web Crypto 和 IndexedDB。请使用应用或 HTTPS 版本。",
+    "需要 Web Crypto 和 IndexedDB。請用應用程式或 HTTPS 版本。",
+    "به Web Crypto و IndexedDB نیاز است. از برنامه یا نسخه HTTPS استفاده کنید."
+  ],
+  "Encryption scope": [
+    "AES-256-GCM защищает вкладки, рабочие пространства, копии редактора, шаблоны и наборы на этом устройстве. Основная форма, её история и экспорт остаются открытыми.",
+    "AES-256-GCM protege pestañas, espacios, copias del editor, plantillas y ajustes locales. El formulario principal, su historial y las exportaciones siguen sin cifrar.",
+    "AES-256-GCM 保护本机标签页、工作区、编辑器备份、模板和预设。主表单、历史和导出文件未加密。",
+    "AES-256-GCM 保護本機分頁、工作區、編輯器備份、範本和預設。主表單、歷史和匯出檔未加密。",
+    "AES-256-GCM از زبانه‌ها، فضاها، نسخه‌های ویرایشگر، الگوها و تنظیمات محلی محافظت می‌کند. فرم اصلی، تاریخچه و خروجی‌ها رمزگذاری نمی‌شوند."
+  ],
+  "Keep your password": [
+    "Закройте другие окна программы. Сохраните пароль в надёжном месте. Без него восстановить данные нельзя.",
+    "Cierra las otras ventanas. Guarda la contraseña. Sin ella los datos no se pueden recuperar.",
+    "请关闭其他窗口并保管好密码。没有密码无法恢复数据。",
+    "請關閉其他視窗並保管好密碼。沒有密碼無法還原資料。",
+    "پنجره‌های دیگر را ببندید. رمز را نگه دارید. بدون آن بازیابی ممکن نیست."
+  ],
+  "Lock now": [
+    "Заблокировать сейчас",
+    "Bloquear ahora",
+    "立即锁定",
+    "立即鎖定",
+    "اکنون قفل شود"
+  ],
+  "Disable encryption": [
+    "Отключить шифрование",
+    "Desactivar cifrado",
+    "关闭加密",
+    "關閉加密",
+    "غیرفعال کردن رمزگذاری"
+  ],
+  "Enable encryption": [
+    "Включить шифрование",
+    "Activar cifrado",
+    "启用加密",
+    "啟用加密",
+    "فعال کردن رمزگذاری"
+  ],
+  "Unlock": [
+    "Разблокировать",
+    "Desbloquear",
+    "解锁",
+    "解鎖",
+    "باز کردن قفل"
+  ],
+  "Password": [
+    "Пароль",
+    "Contraseña",
+    "密码",
+    "密碼",
+    "رمز عبور"
+  ],
+  "Repeat password": [
+    "Повторите пароль",
+    "Repite la contraseña",
+    "重复密码",
+    "重複密碼",
+    "تکرار رمز"
+  ],
+  "Password requirements": [
+    "Пароли должны совпадать и содержать не менее 12 символов.",
+    "Las contraseñas deben coincidir y tener al menos 12 caracteres.",
+    "两次密码须相同且至少 12 个字符。",
+    "兩次密碼須相同且至少 12 個字元。",
+    "رمزها باید یکسان و حداقل ۱۲ نویسه باشند."
+  ],
+  "Encrypted": [
+    "🔒 Данные редактора зашифрованы",
+    "🔒 Datos del editor cifrados",
+    "🔒 编辑器数据已加密",
+    "🔒 編輯器資料已加密",
+    "🔒 داده‌های ویرایشگر رمزگذاری شدند"
+  ],
+  "Encryption off": [
+    "Шифрование отключено",
+    "Cifrado desactivado",
+    "加密已关闭",
+    "加密已關閉",
+    "رمزگذاری غیرفعال است"
+  ],
+  "Cannot unlock": [
+    "Проверьте пароль и доступ к хранилищу. Данные не перезаписаны.",
+    "Comprueba la contraseña y el almacenamiento. No se sobrescribieron datos.",
+    "请检查密码和存储。数据未被覆盖。",
+    "請檢查密碼和儲存空間。資料未被覆寫。",
+    "رمز و فضای ذخیره‌سازی را بررسی کنید. داده‌ها بازنویسی نشده‌اند."
   ]
 }

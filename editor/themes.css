@@ -51,3 +51,23 @@ html[data-skin=evil] body.theme-evil{--orbit:7vh}
 html[data-skin=evil] :is(#themeModal .modal-content,#modalThemeBuilder .modal-card){background:linear-gradient(145deg,#390c24,#15091b 48%,#25091c)}
 html[data-skin=evil] :is(textarea,input)::placeholder{color:#caa5b7}
 html[data-skin=evil] .tabRail .docTab button:first-child{background:transparent;box-shadow:none;border:0}
+
+/* INCY's wrapper is only a layout grid. Keep the surface on individual cards. */
+html body .container[data-incy-shell]{background:none!important;box-shadow:none!important;border:0!important}
+#extraTools.docked:not([hidden]){position:static;display:flex;flex:0 0 auto;overflow-x:auto;max-height:none;min-width:0;padding:4px;scrollbar-width:thin;align-items:center}
+#extraTools.docked .toolbar-btn{flex:none;white-space:nowrap;min-width:40px}
+#extraTools #pinTools[aria-pressed=true]{color:var(--accent-blue);border-color:currentColor}
+#extraTools:not(.docked) #pinTools{grid-column:span 2}
+#extraTools #foldTools{min-width:40px}
+#extraTools.docked #pinTools{position:sticky;inset-inline-start:0;background:var(--bg-input);z-index:1}
+html body .modal-overlay{backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+#extraTools.docked #foldTools{display:none}
+html body .modal-overlay :is(button,input,select),#studio button,#studioMenu button{touch-action:manipulation}
+@media (max-width:340px){#extraTools:not(.docked) #pinTools{grid-column:1/-1}}
+html body .modal-overlay .modal-card,html body .modal-overlay .modal-content{transition:none;animation:none}
+html body .modal-overlay .modal-card{transform:none}
+html body [data-incy-shell]~.modal-overlay:not(.active){display:none}
+html body :is(.toolbar-btn,.icon-btn,.th-btn,.studio-tools button){touch-action:manipulation;transition-property:color,background-color,border-color;transition-duration:70ms}
+#studioMenu[data-screen=lock] input{display:block;width:100%;margin-block:10px;box-sizing:border-box;font-size:16px;min-height:44px;cursor:text}
+#studioMenu[data-screen=lock] p{white-space:pre-line}
+#studioMenu[data-screen=lock] .warn{color:var(--warn)}
