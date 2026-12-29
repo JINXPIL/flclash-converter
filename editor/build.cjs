@@ -13,7 +13,7 @@ const cm=file=>read('node_modules/codemirror/'+file);
  const start='<!-- document-studio -->',end='<!-- /document-studio -->';
  const words=JSON.parse(read('locales.json'));
  for(const [key,row] of Object.entries(words))if(row.length!==5||row.some(v=>!v.trim()))throw Error(key);
- const studio=read('studio.js').replace('/* NAVIGATION */',()=>read('navigation.js')).replace('/* SAFETY */',()=>read('safety.js')).replace('/* MOBILE_PALETTE */',()=>read('color-picker.js')).replace('/* STUDIO_LOCALES */{}',()=>JSON.stringify(words));
+ const studio=read('studio.js').replace('/* LISTS */',()=>read('lists.js')).replace('/* NAVIGATION */',()=>read('navigation.js')).replace('/* SAFETY */',()=>read('safety.js')).replace('/* MOBILE_PALETTE */',()=>read('color-picker.js')).replace('/* STUDIO_LOCALES */{}',()=>JSON.stringify(words));
  for(const [,key] of studio.matchAll(/\btr\('([^']+)'\)/g))if(!Object.hasOwn(words,key))throw Error('Missing translation: '+key);
  const js=vendor.code+';\n'+read('node_modules/js-yaml/dist/js-yaml.min.js')+';\n'+studio;
  const block=[start,'<style>',css.replace(/[ \t]+$/gm,''),'</style>','<script>','/*',licenses,'*/',js.replace(/<\/script/gi,'<\\/script'),'</script>',end].join('\n');
