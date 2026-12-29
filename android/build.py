@@ -46,7 +46,7 @@ html=re.sub(r'<canvas id="qrCanvas".*?</canvas>', '<div id="qrCanvas" style="max
 start=html.index('if (!qrInstance) {')
 html=html[:start]+"document.getElementById('qrCanvas').innerHTML=QR.toSvg(proxy.rawLink,4);\n                "+html[html.index("openModal('qrModal')",start):]
 html=html.replace('<head>',"""<head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https: wss:; img-src data: blob:; frame-src 'none'; base-uri 'none'; form-action 'none'">""",1)
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src blob:; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https: wss:; img-src data: blob:; frame-src 'none'; base-uri 'none'; form-action 'none'">""",1)
 assert all(f'src="/{n}.js"' in html for n in ('native','qr','yaml')) and 'src="https://' not in html
 if desktop:
     html=re.sub('<meta http-equiv="Content-Security-Policy"[^>]+>', '', html)
