@@ -971,5 +971,33 @@
     "AMOLED · 轻触返回",
     "AMOLED · 輕觸返回",
     "AMOLED · برای بازگشت لمس کنید"
+  ],
+  "No open documents": [
+    "Нет открытых документов",
+    "No hay documentos abiertos",
+    "没有打开的文档",
+    "沒有開啟的文件",
+    "سند بازی وجود ندارد"
+  ],
+  "Recently closed": [
+    "Недавно закрытые",
+    "Cerrados recientemente",
+    "最近关闭",
+    "最近關閉",
+    "به‌تازگی بسته‌شده"
+  ],
+  "Find tab by name or #number": [
+    "Найти вкладку по имени или #номеру",
+    "Buscar por nombre o #número",
+    "按名称或 #编号查找标签页",
+    "依名稱或 #編號搜尋分頁",
+    "یافتن زبانه با نام یا #شماره"
+  ],
+  "Tab navigation and AMOLED wake fixes.": [
+    "Улучшена навигация по вкладкам и исправлен выход из затемнения AMOLED.",
+    "Navegación por pestañas y reactivación de AMOLED corregidas.",
+    "改进标签页导航并修复 AMOLED 唤醒问题。",
+    "改善分頁導覽並修正 AMOLED 喚醒問題。",
+    "بهبود پیمایش زبانه‌ها و رفع مشکل بازگشت از حالت AMOLED."
   ]
 }

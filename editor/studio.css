@@ -134,3 +134,14 @@ body.studioOpen{overflow:hidden!important}
 #studio .tabRail .docTab button.tabClose:not(.primary){background:transparent;box-shadow:none;text-shadow:none}
 #studio .tabRail .docTab button.tabClose:not(.primary):is(:hover,:focus-visible){background:var(--warn);color:var(--paper)}
 #studio .tabRail .docTab:has([aria-pressed=true]){background:color-mix(in srgb,var(--brand) 12%,var(--paper))}
+#studio.noDocs :is(.tabRail,.studio-tools,.CodeMirror,.foot,.bar select,.bar .primary){display:none!important}
+#studio .emptyTabs{align-self:center;box-sizing:border-box;width:min(460px,100%);margin:auto;padding:20px;overflow:auto;text-align:center}
+#studio .emptyTabs h2{color:var(--ink);font:600 19px/1.35 system-ui;margin:0 0 16px}
+#studio .emptyTabs button{margin:3px;min-height:44px}
+#studio .emptyTabs>button:first-of-type{background:var(--brand);color:var(--paper)}
+:is(#studio,#studioMenu) .recentDocs:not(:empty){border-top:1px solid var(--line);margin-top:16px;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:start}
+:is(#studio,#studioMenu) .recentDocs button{display:block;min-height:44px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+#studioMenu .docRow button:first-child[aria-pressed=true]{background:var(--raised);border-inline-start:4px solid var(--brand)}
+#studioMenu .docRow button:first-child{white-space:normal;overflow-wrap:anywhere}
+#studio .tabRail .tabCount{padding-inline:5px}
+@media(max-width:440px){#studio .tabRail .docTab button:first-child{max-width:calc(100vw - 235px)}}
