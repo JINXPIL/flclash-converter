@@ -1,0 +1,29 @@
+#studioMenu:is([data-screen=batch],[data-screen=templates]){width:min(610px,96vw);padding:12px}
+#studioMenu .flow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px}
+#studioMenu .flow :is(details,.flowCard){display:block;min-width:0;background:var(--raised);border:1px solid var(--line);border-radius:11px;padding:9px;margin:6px 0}
+#studioMenu .flow summary{cursor:pointer;color:var(--brand);font-weight:650;line-height:2}
+#studioMenu .flow :is(input[type=text],select,textarea){display:block;width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;min-height:42px;padding:7px;margin:5px 0;border-radius:8px;cursor:text;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#studioMenu .flow select{cursor:pointer}
+#studioMenu .flow textarea{resize:vertical;font:14px/1.5 monospace}
+#studioMenu .flow details textarea{min-height:150px}
+#studioMenu .flow .flowRow{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#studioMenu .flow .flowRow :is(strong,input[type=text],select){flex:1 1 98px;min-width:0}
+#studioMenu .flow button{min-width:38px;min-height:40px;padding:6px 9px;margin:2px;overflow-wrap:anywhere}
+#studioMenu .flow :is(.results,.library) button{max-width:100%}
+#studioMenu .flow .library .flowRow button:first-child{flex:1}
+#studioMenu .flow .visual .flowCard{padding:4px 2px 4px 6px;border:0;border-left:2px solid var(--line);border-radius:0}
+#studioMenu .flow .visual .flowCard:focus-within{border-color:var(--brand)}
+#studioMenu .flow .visual .flowRow select{max-width:110px}
+#studioMenu .flow small{display:block;color:var(--muted);font-size:13px;margin:4px 0}
+#studioMenu .flow .heavy{color:var(--warn)}
+#studioMenu .flow pre{max-height:180px;overflow:auto;background:var(--paper);padding:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+#studioMenu .flow>button:last-child,#studioMenu .flow .results>button:last-child,#studioMenu .flow>.flowRow>button:last-child{background:var(--brand);color:var(--paper);flex:1}
+
+#studioMenu[data-screen=templates] .flow>.flowRow button{flex:1 0 auto;overflow-wrap:normal}
+#studioMenu .flow .flowRow button:disabled{opacity:.45}
+#studioMenu .flow .flowRow button:focus-visible{outline:2px solid var(--brand)}
+#studioMenu .flow .results>button{margin-top:8px}
+#studioMenu .flow .results>button:last-child{width:100%;margin-inline:0}
+#studioMenu .flow .results:empty{display:none}
+#studioMenu .flow .steps .flowCard{border-inline-start:3px solid var(--brand)}
+#studioMenu .flow .visual .flowRow select{max-width:130px}

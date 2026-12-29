@@ -553,6 +553,8 @@ const safetyCommands=()=>[
  ['spaces',tr('Workspace'),spaces],
  ['tabActions',tr('Tab actions'),()=>tabActions(current)],
  ['allFind',tr('Search all tabs'),globalFind],
+ ['batch',tr('Batch processing'),()=>batchTools()],
+ ['templates',tr('Templates'),templateTools],
  ['lists',tr('List tools'),listTools],
  ['outline',tr('Structure'),outline],
  ['marks',tr('Bookmarks'),bookmarks],
@@ -626,6 +628,7 @@ function about(){
  make(menu,'p',builder?tr('YAML and JSON configuration builder'):tr('INCY and HAPP profile and link editor'));
  make(menu,'h3',tr('Release notes'));
  for(const [version,desc] of [
+  ['17.23.0',tr('Batch processing')+' · '+tr('Presets')+' · '+tr('Templates')],
   ['17.22.0',tr('List tools')+' · '+tr('Natural sort')],
   ['17.21.0',tr('Workspace')+' · '+tr('Bookmarks')+' · '+tr('Structure')+' · '+tr('Minimap')],
   ['17.20.1',tr('Tab navigation and AMOLED wake fixes.')],
@@ -658,7 +661,7 @@ const commands=btn(header,'☰',()=>{
  };
  btn(menu,tr('Tabs')+' · '+docs.length,listTabs);
  if(closed.length)btn(menu,tr('Reopen closed tab'),()=>{menu.close();undoClose()});
- for(const [id,title,run] of [...safetyCommands(),...actions()])if(current||['spaces','new','open','import','checkpoint','rollback','status'].includes(id))btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
+ for(const [id,title,run] of [...safetyCommands(),...actions()])if(current||['templates','spaces','new','open','import','checkpoint','rollback','status'].includes(id))btn(menu,actionText(id,title),()=>{menu.close();run()}).dataset.command=id;
  if(current)btn(menu,tr('Rename'),()=>rename());
 },tr('All commands'));
 const format=caption(make(header,'select'),'Format');

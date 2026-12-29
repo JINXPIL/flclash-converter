@@ -30,7 +30,7 @@ def change(old,new):
     if html.count(old)!=1: raise RuntimeError("INCY HTML changed: "+old)
     html=html.replace(old,new)
 change('<head>',"""<head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; connect-src https:; img-src data: blob: https:; manifest-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; connect-src https:; img-src data: blob: https:; manifest-src data:; base-uri 'none'; form-action 'none'">
 <script src="/native.js"></script>""")
 change("const INCY_WEB_URL = '';","const INCY_WEB_URL = 'https://jinxpil.github.io/flclash-converter/INCY_Tool.html';")
 change('const pageIsWeb = !IN_TAURI && /^https?:$/.test(location.protocol);','const pageIsWeb = false;')
