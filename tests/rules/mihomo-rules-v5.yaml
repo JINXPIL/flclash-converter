@@ -165,7 +165,6 @@ rule-providers:
       - '+.mtalk.google.com'
       - 'firebaseinstallations.googleapis.com'       # нужен для выдачи FCM-токена: REJECT из DEFAULT.json ломал бы push
       - 'mobileconfiguration-pa.googleapis.com'
-      - 'push.clients6.google.com'
       - '+.pool.ntp.org'
       # --- Обновления Windows ---
       - '+.windowsupdate.com'
