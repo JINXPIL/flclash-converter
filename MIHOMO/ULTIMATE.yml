@@ -658,7 +658,6 @@ rules:
   - DOMAIN-SUFFIX,mail.ru,DIRECT
   - DOMAIN-SUFFIX,imgsmail.ru,DIRECT
   - DOMAIN-SUFFIX,appmetrica.yandex.net,DIRECT
-  - DOMAIN,push.clients6.google.com,DIRECT
   - DOMAIN,firebaselogging.googleapis.com,DIRECT
   - DOMAIN,firebaseinstallations.googleapis.com,DIRECT
   - DOMAIN-SUFFIX,appsflyersdk.com,DIRECT
@@ -991,6 +990,8 @@ rules:
   - DOMAIN-SUFFIX,anthropic.com,🤖 Premium AI (Auto)
   
   - DOMAIN-SUFFIX,gemini.google.com,🤖 Premium AI (Auto)
+  - DOMAIN,push.clients6.google.com,🤖 Premium AI (Auto)
+  - DOMAIN,content-push.googleapis.com,🤖 Premium AI (Auto)
   - DOMAIN-SUFFIX,gemini.googleapis.com,🤖 Premium AI (Auto)
   - DOMAIN-SUFFIX,generativeai.google,🤖 Premium AI (Auto)
   - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 Premium AI (Auto)
