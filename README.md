@@ -100,6 +100,14 @@ https://jinxpil.github.io/flclash-converter/install.html?app=incy&lang=ru
 https://jinxpil.github.io/flclash-converter/install.html?app=happ&lang=ru
 ```
 
+### Как проверить маршруты в Clash Verge и FlClash
+
+В расширенном профиле Network Builder и в ULTIMATE группа `MEDIA` по умолчанию использует «🚀 Выбор сервера». Для сравнения каналов можно выбрать другой узел только для YouTube, TikTok и Telegram. Чат Gemini и вложения на `push.clients6.google.com` и `content-push.googleapis.com` используют «🤖 Premium AI (Auto)». Для обычного routing.yaml эти домены входят в общую группу PROXY. Системные уведомления mtalk сохраняют DIRECT.
+
+После обновления шаблона заново экспортируйте профиль или обновите подписку, если её сервер уже использует новые правила. Проверьте раздел соединений при прикреплении небольшого TXT. В старых профилях проверьте, нет ли более раннего исключения DIRECT для адреса загрузки. Локальные правила клиента могут иметь приоритет.
+
+Проверка из корня проекта с установленным PyYAML — `python3 tests/test_mihomo_routes.py`.
+
 **Mihomo · ULTIMATE.yml**
 
 ```text
