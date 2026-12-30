@@ -1173,13 +1173,13 @@ rules:
   # ================================================================
   # 0.7 ПРИНУДИТЕЛЬНОЕ ПРОКСИРОВАНИЕ ДЛЯ ПК (МЕССЕНДЖЕРЫ)
   # ================================================================
-  - PROCESS-NAME,Telegram.exe,🚀 Выбор сервера
+  - PROCESS-NAME,Telegram.exe,MEDIA
   - PROCESS-NAME,AyuGram.exe,🚀 Выбор сервера
   - PROCESS-NAME,Nekogram.exe,🚀 Выбор сервера
   - PROCESS-NAME,64Gram.exe,🚀 Выбор сервера
-  - PROCESS-NAME,org.telegram.messenger,🚀 Выбор сервера
-  - PROCESS-NAME,org.telegram.messenger.web,🚀 Выбор сервера
-  - PROCESS-NAME,org.telegram.plus,🚀 Выбор сервера
+  - PROCESS-NAME,org.telegram.messenger,MEDIA
+  - PROCESS-NAME,org.telegram.messenger.web,MEDIA
+  - PROCESS-NAME,org.telegram.plus,MEDIA
   - PROCESS-NAME,org.thunderdog.challegram,🚀 Выбор сервера
   - PROCESS-NAME,Discord.exe,🚀 Выбор сервера
   - PROCESS-NAME,DiscordPTB.exe,🚀 Выбор сервера
@@ -1288,7 +1288,6 @@ rules:
   - DOMAIN-SUFFIX,mail.ru,DIRECT
   - DOMAIN-SUFFIX,imgsmail.ru,DIRECT
   - DOMAIN-SUFFIX,appmetrica.yandex.net,DIRECT
-  - DOMAIN,push.clients6.google.com,DIRECT
   - DOMAIN,firebaselogging.googleapis.com,DIRECT
   - DOMAIN,firebaseinstallations.googleapis.com,DIRECT
   - DOMAIN-SUFFIX,appsflyersdk.com,DIRECT
@@ -1536,15 +1535,15 @@ rules:
   - DOMAIN,www.msftconnecttest.com,DIRECT
 
   # TIKTOK
-  - PROCESS-NAME,com.zhiliaoapp.musically,🚀 Выбор сервера
+  - PROCESS-NAME,com.zhiliaoapp.musically,MEDIA
   - PROCESS-NAME,com.ss.android.ugc.trill,🚀 Выбор сервера
-  - GEOSITE,tiktok,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktok.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokv.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokcdn.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokcdn-us.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokcdn-eu.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokd.org,🚀 Выбор сервера
+  - GEOSITE,tiktok,MEDIA
+  - DOMAIN-SUFFIX,tiktok.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokv.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokcdn.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokcdn-eu.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokd.org,MEDIA
   - DOMAIN-SUFFIX,byteoversea.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,byteoversea.net,🚀 Выбор сервера
   - DOMAIN-SUFFIX,ibyteimg.com,🚀 Выбор сервера
@@ -1552,7 +1551,7 @@ rules:
   - DOMAIN-SUFFIX,snssdk.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,musically.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,musical.ly,🚀 Выбор сервера
-  - DOMAIN-KEYWORD,tiktokcdn,🚀 Выбор сервера
+  - DOMAIN-KEYWORD,tiktokcdn,MEDIA
 
   # ================================================================
   # 3. УМНАЯ БЛОКИРОВКА QUIC (UDP 443) ТОЛЬКО ДЛЯ ЗАБУГОРА (БЕЗ TELEGRAM)
@@ -1587,19 +1586,19 @@ rules:
   - DOMAIN-SUFFIX,meta.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,threads.net,🚀 Выбор сервера
 
-  - GEOSITE,youtube,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,youtube.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,youtu.be,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,googlevideo.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,ytimg.com,🚀 Выбор сервера
+  - GEOSITE,youtube,MEDIA
+  - DOMAIN-SUFFIX,youtube.com,MEDIA
+  - DOMAIN-SUFFIX,youtu.be,MEDIA
+  - DOMAIN-SUFFIX,googlevideo.com,MEDIA
+  - DOMAIN-SUFFIX,ytimg.com,MEDIA
   - DOMAIN-SUFFIX,ggpht.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,yt3.ggpht.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,youtubei.googleapis.com,🚀 Выбор сервера
+  - DOMAIN-SUFFIX,youtubei.googleapis.com,MEDIA
   - DOMAIN-SUFFIX,jnn-pa.googleapis.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,youtube-nocookie.com,🚀 Выбор сервера
+  - DOMAIN-SUFFIX,youtube-nocookie.com,MEDIA
   - DOMAIN-SUFFIX,yt.be,🚀 Выбор сервера
   - DOMAIN-SUFFIX,widevine.com,🚀 Выбор сервера
-  - DOMAIN-KEYWORD,youtube,🚀 Выбор сервера
+  - DOMAIN-KEYWORD,youtube,MEDIA
 
   # ================================================================
   # 5. AI / ЧАТБОТЫ / НЕЙРОСЕТИ (Premium AI Auto)
@@ -1621,6 +1620,8 @@ rules:
   - DOMAIN-SUFFIX,anthropic.com,🤖 Premium AI (Auto)
   
   - DOMAIN-SUFFIX,gemini.google.com,🤖 Premium AI (Auto)
+  - DOMAIN,push.clients6.google.com,🤖 Premium AI (Auto)
+  - DOMAIN,content-push.googleapis.com,🤖 Premium AI (Auto)
   - DOMAIN-SUFFIX,gemini.googleapis.com,🤖 Premium AI (Auto)
   - DOMAIN-SUFFIX,generativeai.google,🤖 Premium AI (Auto)
   - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 Premium AI (Auto)
@@ -1684,8 +1685,8 @@ rules:
   # ================================================================
   # 7. TELEGRAM, SIGNAL, VOIP + Оптимизация no-resolve
   # ================================================================
-  - GEOSITE,telegram,🚀 Выбор сервера
-  - GEOIP,telegram,🚀 Выбор сервера
+  - GEOSITE,telegram,MEDIA
+  - GEOIP,telegram,MEDIA
   
   - IP-CIDR,91.108.4.0/22,🚀 Выбор сервера,no-resolve
   - IP-CIDR,91.108.8.0/22,🚀 Выбор сервера,no-resolve
@@ -1700,16 +1701,16 @@ rules:
   - IP-CIDR6,2001:67c:4e8::/48,🚀 Выбор сервера,no-resolve
   - IP-CIDR6,2a0a:f280::/29,🚀 Выбор сервера,no-resolve 
   
-  - DOMAIN-SUFFIX,t.me,🚀 Выбор сервера
+  - DOMAIN-SUFFIX,t.me,MEDIA
   - DOMAIN-SUFFIX,tx.me,🚀 Выбор сервера
   - DOMAIN-SUFFIX,tdesktop.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,telegra.ph,🚀 Выбор сервера
   - DOMAIN-SUFFIX,legra.ph,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,telegram.me,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,telegram.org,🚀 Выбор сервера
+  - DOMAIN-SUFFIX,telegram.me,MEDIA
+  - DOMAIN-SUFFIX,telegram.org,MEDIA
   - DOMAIN-SUFFIX,telesco.pe,🚀 Выбор сервера
   - DOMAIN-SUFFIX,fragment.com,🚀 Выбор сервера
-  - DOMAIN-KEYWORD,telegram,🚀 Выбор сервера
+  - DOMAIN-KEYWORD,telegram,MEDIA
 
   - DOMAIN-SUFFIX,signal.org,🚀 Выбор сервера
   - DOMAIN-SUFFIX,signal.me,🚀 Выбор сервера
@@ -4946,7 +4947,7 @@ async function pingAll() {
             subProviders.forEach(p => {
                 const sName = safeYamlStr(p.name);
                 customProvidersNames.push(sName);
-                customProvidersYaml += `  ${sName}:\n    type: http\n    url: "${safeYamlStr(p.url)}"\n    interval: 14400\n    path: ./providers/${sName}.yaml\n    override: {"skip-cert-verify": true, "udp": true, "alpn": ["h2", "http/1.1"]}\n    health-check: {"enable": true, "interval": 600, "timeout": 4000, "lazy": true, "expected-status": 204, "url": "http://cp.cloudflare.com/generate_204"}\n`;
+                customProvidersYaml += `  ${sName}:\n    type: http\n    url: "${safeYamlStr(p.url)}"\n    interval: 14400\n    path: ./providers/${sName}.yaml\n    override: {"skip-cert-verify": true, "udp": true, "alpn": ["h2", "http/1.1"]}\n    health-check: {"enable": true, "interval": 600, "timeout": 4000, "lazy": true, "expected-status": 204, "url": "https://cp.cloudflare.com/generate_204"}\n`;
             }); // <-- ВОТ ЭТУ СКОБКУ Я И ЗАБЫЛ В ПРОШЛЫЙ РАЗ! ИЗ-ЗА НЕЁ ВСЁ СЛОМАЛОСЬ!
 
             const userProxies = normalProxies.length ? normalProxies.map(p => `      - "${safeYamlStr(p.name)}"`).join('\n') : "";
@@ -4969,7 +4970,7 @@ async function pingAll() {
                     if (userProxies) basicGroups += userProxies + "\n";
                     if (customProvidersNames.length) basicGroups += `    use:\n${customProvidersNames.map(n => `      - ${n}`).join('\n')}\n`;
                     
-                    basicGroups += `  - name: "Auto"\n    type: url-test\n    url: "http://cp.cloudflare.com/generate_204"\n    interval: 300\n    tolerance: 50\n`;
+                    basicGroups += `  - name: "Auto"\n    type: url-test\n    url: "https://cp.cloudflare.com/generate_204"\n    interval: 90\n    timeout: 5000\n    max-failed-times: 3\n    tolerance: 50\n`;
                     if (userProxies) basicGroups += `    proxies:\n${userProxies}\n`; else basicGroups += `    proxies:\n      - "DIRECT"\n`;
                     if (customProvidersNames.length) basicGroups += `    use:\n${customProvidersNames.map(n => `      - ${n}`).join('\n')}\n`;
                     
@@ -4983,12 +4984,15 @@ async function pingAll() {
                     let proxyGroups = `proxy-groups:\n  - name: "🚀 Выбор сервера"\n    type: select\n    proxies:\n      - "♻️ Автовыбор"\n      - "🤖 Premium AI (Auto)"\n`;
                     if (userProxies) proxyGroups += userProxies + "\n"; proxyGroups += providerUse + "\n\n";
 
-                    proxyGroups += `  - name: "♻️ Автовыбор"\n    type: url-test\n    url: "http://cp.cloudflare.com/generate_204"\n    interval: 180\n    tolerance: 30\n    timeout: 5000\n    lazy: true\n    exclude-filter: "(?i)Россия|Russia|Украина|Ukraine|Молдова|Moldova|РФ|России"\n`;
+                    proxyGroups += `  - name: "♻️ Автовыбор"\n    type: url-test\n    url: "https://cp.cloudflare.com/generate_204"\n    interval: 90\n    max-failed-times: 3\n    tolerance: 30\n    timeout: 5000\n    lazy: true\n    exclude-filter: "(?i)Россия|Russia|Украина|Ukraine|Молдова|Moldova|РФ|России"\n`;
                     if (userProxies || !providerUse) proxyGroups += `    proxies:\n${userProxies || "      - DIRECT"}\n`; proxyGroups += providerUse + "\n\n";
 
-                    proxyGroups += `  - name: "🤖 Premium AI (Auto)"\n    type: url-test\n    url: "http://cp.cloudflare.com/generate_204"\n    interval: 180\n    tolerance: 30\n    timeout: 5000\n    lazy: true\n`;
+                    proxyGroups += `  - name: "🤖 Premium AI (Auto)"\n    type: url-test\n    url: "https://cp.cloudflare.com/generate_204"\n    interval: 90\n    max-failed-times: 3\n    tolerance: 30\n    timeout: 5000\n    lazy: true\n`;
                     if (userProxies || !providerUse) proxyGroups += `    proxies:\n${userProxies || "      - DIRECT"}\n`; proxyGroups += providerUse;
                     
+                    proxyGroups += "\n\n" + `  - name: "MEDIA"\n    type: select\n    proxies:\n      - "🚀 Выбор сервера"\n      - "♻️ Автовыбор"\n`;
+                    if (userProxies) proxyGroups += userProxies + "\n";
+                    if (providerUse) proxyGroups += "\n" + providerUse;
                     let finalBaseYaml = AppState.baseYaml;
                     if (customProvidersYaml) finalBaseYaml += '\n\nproxy-providers:\n'+customProvidersYaml;
 
