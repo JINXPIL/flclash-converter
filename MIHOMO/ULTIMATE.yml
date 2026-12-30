@@ -36,7 +36,7 @@ proxy-providers:
     interval: 14400
     path: ./providers/igareck_mobile_black.yaml
     override: {"skip-cert-verify": true, "udp": true, "alpn": ["h2", "http/1.1"], "client-fingerprint": "chrome"}
-    health-check: {"enable": true, "interval": 600, "timeout": 4000, "lazy": true, "expected-status": 204, "url": "http://cp.cloudflare.com/generate_204"}
+    health-check: {"enable": true, "interval": 600, "timeout": 4000, "lazy": true, "expected-status": 204, "url": "https://cp.cloudflare.com/generate_204"}
 
   igareck_white_1:
     type: http
@@ -52,7 +52,7 @@ proxy-providers:
     interval: 14400
     path: ./providers/zieng2_universal.yaml
     override: {"skip-cert-verify": true, "udp": true, "alpn": ["h2", "http/1.1"], "client-fingerprint": "safari"}
-    health-check: {"enable": true, "interval": 600, "timeout": 4000, "lazy": true, "expected-status": 204, "url": "http://cp.cloudflare.com/generate_204"}
+    health-check: {"enable": true, "interval": 600, "timeout": 4000, "lazy": true, "expected-status": 204, "url": "https://cp.cloudflare.com/generate_204"}
 
   goida_26:
     type: http
@@ -60,7 +60,7 @@ proxy-providers:
     interval: 14400
     path: ./providers/goida_26.yaml
     override: {"skip-cert-verify": true, "udp": true, "alpn": ["h2", "http/1.1"], "client-fingerprint": "firefox"}
-    health-check: {"enable": true, "interval": 600, "timeout": 4000, "lazy": true, "expected-status": 204, "url": "http://cp.cloudflare.com/generate_204"}
+    health-check: {"enable": true, "interval": 600, "timeout": 4000, "lazy": true, "expected-status": 204, "url": "https://cp.cloudflare.com/generate_204"}
 
 rule-providers:
   adblock-rules:
@@ -398,8 +398,9 @@ proxy-groups:
 
   - name: "♻️ Автовыбор"
     type: url-test
-    url: "http://cp.cloudflare.com/generate_204"
-    interval: 180
+    url: "https://cp.cloudflare.com/generate_204"
+    interval: 90
+    max-failed-times: 3
     tolerance: 30
     timeout: 5000
     lazy: true
@@ -410,10 +411,22 @@ proxy-groups:
       - igareck_white_1
       - goida_26
 
+  - name: "MEDIA"
+    type: select
+    proxies:
+      - "🚀 Выбор сервера"
+      - "♻️ Автовыбор"
+    use:
+      - igareck_mobile_black
+      - zieng2_universal
+      - igareck_white_1
+      - goida_26
+
   - name: "🤖 Premium AI (Auto)"
     type: url-test
-    url: "http://cp.cloudflare.com/generate_204"
-    interval: 180
+    url: "https://cp.cloudflare.com/generate_204"
+    interval: 90
+    max-failed-times: 3
     tolerance: 30
     timeout: 5000
     lazy: true
@@ -543,13 +556,13 @@ rules:
   # ================================================================
   # 0.7 ПРИНУДИТЕЛЬНОЕ ПРОКСИРОВАНИЕ ДЛЯ ПК (МЕССЕНДЖЕРЫ)
   # ================================================================
-  - PROCESS-NAME,Telegram.exe,🚀 Выбор сервера
+  - PROCESS-NAME,Telegram.exe,MEDIA
   - PROCESS-NAME,AyuGram.exe,🚀 Выбор сервера
   - PROCESS-NAME,Nekogram.exe,🚀 Выбор сервера
   - PROCESS-NAME,64Gram.exe,🚀 Выбор сервера
-  - PROCESS-NAME,org.telegram.messenger,🚀 Выбор сервера
-  - PROCESS-NAME,org.telegram.messenger.web,🚀 Выбор сервера
-  - PROCESS-NAME,org.telegram.plus,🚀 Выбор сервера
+  - PROCESS-NAME,org.telegram.messenger,MEDIA
+  - PROCESS-NAME,org.telegram.messenger.web,MEDIA
+  - PROCESS-NAME,org.telegram.plus,MEDIA
   - PROCESS-NAME,org.thunderdog.challegram,🚀 Выбор сервера
   - PROCESS-NAME,Discord.exe,🚀 Выбор сервера
   - PROCESS-NAME,DiscordPTB.exe,🚀 Выбор сервера
@@ -905,15 +918,15 @@ rules:
   - DOMAIN,www.msftconnecttest.com,DIRECT
 
   # TIKTOK
-  - PROCESS-NAME,com.zhiliaoapp.musically,🚀 Выбор сервера
+  - PROCESS-NAME,com.zhiliaoapp.musically,MEDIA
   - PROCESS-NAME,com.ss.android.ugc.trill,🚀 Выбор сервера
-  - GEOSITE,tiktok,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktok.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokv.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokcdn.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokcdn-us.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokcdn-eu.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,tiktokd.org,🚀 Выбор сервера
+  - GEOSITE,tiktok,MEDIA
+  - DOMAIN-SUFFIX,tiktok.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokv.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokcdn.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokcdn-eu.com,MEDIA
+  - DOMAIN-SUFFIX,tiktokd.org,MEDIA
   - DOMAIN-SUFFIX,byteoversea.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,byteoversea.net,🚀 Выбор сервера
   - DOMAIN-SUFFIX,ibyteimg.com,🚀 Выбор сервера
@@ -921,7 +934,7 @@ rules:
   - DOMAIN-SUFFIX,snssdk.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,musically.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,musical.ly,🚀 Выбор сервера
-  - DOMAIN-KEYWORD,tiktokcdn,🚀 Выбор сервера
+  - DOMAIN-KEYWORD,tiktokcdn,MEDIA
 
   # ================================================================
   # 3. УМНАЯ БЛОКИРОВКА QUIC (UDP 443) ТОЛЬКО ДЛЯ ЗАБУГОРА (БЕЗ TELEGRAM)
@@ -956,19 +969,19 @@ rules:
   - DOMAIN-SUFFIX,meta.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,threads.net,🚀 Выбор сервера
 
-  - GEOSITE,youtube,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,youtube.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,youtu.be,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,googlevideo.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,ytimg.com,🚀 Выбор сервера
+  - GEOSITE,youtube,MEDIA
+  - DOMAIN-SUFFIX,youtube.com,MEDIA
+  - DOMAIN-SUFFIX,youtu.be,MEDIA
+  - DOMAIN-SUFFIX,googlevideo.com,MEDIA
+  - DOMAIN-SUFFIX,ytimg.com,MEDIA
   - DOMAIN-SUFFIX,ggpht.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,yt3.ggpht.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,youtubei.googleapis.com,🚀 Выбор сервера
+  - DOMAIN-SUFFIX,youtubei.googleapis.com,MEDIA
   - DOMAIN-SUFFIX,jnn-pa.googleapis.com,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,youtube-nocookie.com,🚀 Выбор сервера
+  - DOMAIN-SUFFIX,youtube-nocookie.com,MEDIA
   - DOMAIN-SUFFIX,yt.be,🚀 Выбор сервера
   - DOMAIN-SUFFIX,widevine.com,🚀 Выбор сервера
-  - DOMAIN-KEYWORD,youtube,🚀 Выбор сервера
+  - DOMAIN-KEYWORD,youtube,MEDIA
 
   # ================================================================
   # 5. AI / ЧАТБОТЫ / НЕЙРОСЕТИ (Premium AI Auto)
@@ -1055,8 +1068,8 @@ rules:
   # ================================================================
   # 7. TELEGRAM, SIGNAL, VOIP + Оптимизация no-resolve
   # ================================================================
-  - GEOSITE,telegram,🚀 Выбор сервера
-  - GEOIP,telegram,🚀 Выбор сервера
+  - GEOSITE,telegram,MEDIA
+  - GEOIP,telegram,MEDIA
   
   - IP-CIDR,91.108.4.0/22,🚀 Выбор сервера,no-resolve
   - IP-CIDR,91.108.8.0/22,🚀 Выбор сервера,no-resolve
@@ -1071,16 +1084,16 @@ rules:
   - IP-CIDR6,2001:67c:4e8::/48,🚀 Выбор сервера,no-resolve
   - IP-CIDR6,2a0a:f280::/29,🚀 Выбор сервера,no-resolve 
   
-  - DOMAIN-SUFFIX,t.me,🚀 Выбор сервера
+  - DOMAIN-SUFFIX,t.me,MEDIA
   - DOMAIN-SUFFIX,tx.me,🚀 Выбор сервера
   - DOMAIN-SUFFIX,tdesktop.com,🚀 Выбор сервера
   - DOMAIN-SUFFIX,telegra.ph,🚀 Выбор сервера
   - DOMAIN-SUFFIX,legra.ph,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,telegram.me,🚀 Выбор сервера
-  - DOMAIN-SUFFIX,telegram.org,🚀 Выбор сервера
+  - DOMAIN-SUFFIX,telegram.me,MEDIA
+  - DOMAIN-SUFFIX,telegram.org,MEDIA
   - DOMAIN-SUFFIX,telesco.pe,🚀 Выбор сервера
   - DOMAIN-SUFFIX,fragment.com,🚀 Выбор сервера
-  - DOMAIN-KEYWORD,telegram,🚀 Выбор сервера
+  - DOMAIN-KEYWORD,telegram,MEDIA
 
   - DOMAIN-SUFFIX,signal.org,🚀 Выбор сервера
   - DOMAIN-SUFFIX,signal.me,🚀 Выбор сервера
